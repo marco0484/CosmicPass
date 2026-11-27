@@ -139,12 +139,8 @@ function verificarMPState(state) {
         .update(encodedPayload)
         .digest("base64url");
 
-    const firmaReal =
-      Buffer.from(signature);
-
-    const firmaEsperada =
-      Buffer.from(expectedSignature);
-
+    const firmaReal = Buffer.from(signature);
+    const firmaEsperada = Buffer.from(expectedSignature);
     if (
       firmaReal.length !== firmaEsperada.length ||
       !crypto.timingSafeEqual(
@@ -189,10 +185,7 @@ function verificarMPState(state) {
 async function requerirSesion(req, res, next) {
 
   try {
-
-    const cookieHeader =
-      req.headers.cookie || "";
-
+    const cookieHeader = req.headers.cookie || "";
     const cookies =
       Object.fromEntries(
         cookieHeader
@@ -230,17 +223,10 @@ async function requerirSesion(req, res, next) {
     /* ===================================== */
 
     if (!sesion) {
-
-      return res.redirect(
-        "/login.html?redirect=/generador/"
-      );
-
+      return res.redirect("/login.html?redirect=/generador/");
     }
 
-
-    const userId =
-      Number(sesion.id);
-
+    const userId = Number(sesion.id);
 
     if (!userId) {
 
@@ -282,28 +268,19 @@ async function requerirSesion(req, res, next) {
         "cp_session=; HttpOnly; Secure; SameSite=Strict; Path=/; Max-Age=0"
       );
 
-      return res.redirect(
-        "/login.html?redirect=/generador/"
-      );
-
+      return res.redirect("/login.html?redirect=/generador/");
     }
-
 
     req.usuario = {
       id: Number(usuario.id),
-
-      rol:
-        String(usuario.rol || ""),
-
+      rol: String(usuario.rol || ""),
       id_productora:
         usuario.id_productora
           ? Number(usuario.id_productora)
           : null
     };
 
-
     next();
-
 
   } catch (error) {
 
@@ -311,21 +288,13 @@ async function requerirSesion(req, res, next) {
       "ERROR PROTEGIENDO GENERADOR:",
       error
     );
-
-
-    return res.redirect(
-      "/login.html?redirect=/generador/"
-    );
-
+    return res.redirect("/login.html?redirect=/generador/");
   }
 
 }
 
-function requerirSesionPagina(req, res, next) {
-
-  const cookieHeader =
-    req.headers.cookie || "";
-
+  function requerirSesionPagina(req, res, next) {
+  const cookieHeader = req.headers.cookie || "";
   const cookies =
     Object.fromEntries(
       cookieHeader
@@ -349,30 +318,19 @@ function requerirSesionPagina(req, res, next) {
         })
     );
 
-  const token =
-    cookies.cp_session;
-
-  const sesion =
-    verificarSessionToken(token);
-
+  const token = cookies.cp_session;
+  const sesion =verificarSessionToken(token);
 
   if (!sesion) {
-
-    return res.redirect(
-      "/login.html?redirect=/generador/"
-    );
-
+    return res.redirect("/login.html?redirect=/generador/");
   }
 
   req.usuario = sesion;
-
   next();
 }
-
 app.use(cors());
-/* ========================================= */
+
 /* GENERADOR PROTEGIDO */
-/* ========================================= */
 
 app.use(
   "/generador",
@@ -403,16 +361,9 @@ const {
   Payment
 } = require("mercadopago");
 
-
 const Stripe = require('stripe');
-
-const stripe = Stripe(
-  process.env.STRIPE_TOKEN
-);
-
-const endpointSecret =
-  process.env.STRIPE_WEBHOOK_SECRET;
-
+const stripe = Stripe(process.env.STRIPE_TOKEN);
+const endpointSecret = process.env.STRIPE_WEBHOOK_SECRET;
 
 app.post(
   "/webhook-stripe",
@@ -932,15 +883,10 @@ WhatsApp:
       "ERROR ENVIANDO CORREO STRIPE:",
       mailError
     );
-
   }
-
 }
-
 }
-
       }
-
       return res.json({
         received: true
       });
@@ -952,9 +898,7 @@ WhatsApp:
       return res
         .status(400)
         .send(err.message);
-
     }
-
   }
 );
 
@@ -1224,9 +1168,8 @@ if (
   }
 }
 
-      // =========================================
       // QR: MARCO Y ÁREA BLANCA PARA ESCANEO
-      // =========================================
+
       const qrBase64 = String(qrImage || "").split("base64,").pop();
 
       if (!qrBase64) {
@@ -1234,7 +1177,6 @@ if (
       }
 
       const qrBuffer = Buffer.from(qrBase64, "base64");
-
       const qrSize = 190;
       const qrX = (pageW - qrSize) / 2;
       const qrY = 500;
@@ -1267,9 +1209,8 @@ if (
           align: "center"
         });
 
-      // =========================================
       // INFORMACIÓN DEL EVENTO
-      // =========================================
+
       const infoY = 755;
       const infoW = (pageW - 150) / 2;
 
@@ -1312,9 +1253,8 @@ if (
           ellipsis: true
         });
 
-      // =========================================
       // FOLIO Y AVISO
-      // =========================================
+
       doc.font("Helvetica")
         .fontSize(7)
         .fillColor(muted)
@@ -1577,9 +1517,7 @@ app.post("/scanner/token", requerirSesion, async (req, res) => {
   }
 });
 
-/* =========================================================
-   GENERADOR - CREAR TOKEN
-========================================================= */
+/*   GENERADOR - CREAR TOKEN */
 
 app.post(
   "/generator/token",
@@ -1599,7 +1537,6 @@ app.post(
         });
 
       }
-
 
       const {
         data: user,
@@ -1658,28 +1595,14 @@ app.post(
       } = await supabase
         .from("scanner_sessions")
         .insert({
-
           token,
-
-          user_id:
-            user.id,
-
-          id_productora:
-            user.id_productora,
-
-          id_evento:
-            null,
-
+          user_id: user.id,
+          id_productora: user.id_productora,
+          id_evento: null,
           expires_at,
-
-          used:
-            false,
-
-          id_origen:
-            2
-
+          used:false,
+          id_origen: 2
         });
-
 
       if (insertError) {
 
@@ -1695,7 +1618,6 @@ app.post(
         });
 
       }
-
 
       return res.json({
         success: true,
@@ -1725,13 +1647,10 @@ app.post(
 app.post("/admin/rps", requerirSesion, async (req, res) => {
   try {
     const usuarioSesion = req.usuario;
-
     const rol = String(usuarioSesion.rol || "").toLowerCase();
     const idProductora = Number(usuarioSesion.id_productora);
 
-    // =========================
     // PERMISOS
-    // =========================
 
     if (rol !== "owner" && rol !== "admin") {
       return res.status(403).json({
@@ -1747,9 +1666,7 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
       });
     }
 
-    // =========================
     // DATOS DEL FORMULARIO
-    // =========================
 
     const {
       nombre,
@@ -1766,9 +1683,7 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
 
     const nombreLimpio = String(nombre).trim();
 
-    // =========================
     // GENERAR USUARIO
-    // =========================
 
     const baseUsuario = nombreLimpio
       .normalize("NFD")
@@ -1787,9 +1702,7 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
     let usuarioNormalizado = baseUsuario;
     let contador = 1;
 
-    // =========================
     // EVITAR DUPLICADOS
-    // =========================
 
     while (true) {DASH
 
@@ -2723,15 +2636,9 @@ if (user.id_productora) {
 });
 
   } catch(err){
-
     console.error(err);
-
-    res.status(500).json({
-      success:false
-    });
-
+    res.status(500).json({ success:false });
   }
-
 });
 
 /* =========================================================
@@ -3677,10 +3584,7 @@ if (productoraError || !productora?.stripe_account_id) {
   });
 
 }
-
-    const session =
-  await stripe.checkout.sessions.create({
-
+    const session = await stripe.checkout.sessions.create({
     metadata: {
       ticket_id: String(ticket.id),
       evento_id: String(ticket.id_evento),
@@ -3709,25 +3613,16 @@ if (productoraError || !productora?.stripe_account_id) {
   }
 ],
     mode: "payment",
-    success_url:
-      "https://www.cosmicpass.space/successful.html",
-
-    cancel_url:
-      "https://www.cosmicpass.space/error.html",
-      payment_intent_data: {
-  application_fee_amount: 0,
-  transfer_data: {
-    destination:
-      productora.stripe_account_id
-  }
-},
-
+    success_url:"https://www.cosmicpass.space/successful.html",
+    cancel_url:"https://www.cosmicpass.space/error.html",
+    payment_intent_data: {
+                            application_fee_amount: 0,
+                             transfer_data: {
+                                        destination:productora.stripe_account_id
+                                             }
+                          },
   });
-
-    res.json({
-      checkout_url: session.url
-    });
-
+    res.json({checkout_url: session.url});
   } catch (err) {
 
     console.error(
@@ -3735,9 +3630,7 @@ if (productoraError || !productora?.stripe_account_id) {
       err
     );
 
-    res.status(500).json({
-      error: err.message
-    });
+    res.status(500).json({error: err.message});
 
   }
 
@@ -3875,8 +3768,7 @@ app.get(
     String(usuario.rol || "")
       .toLowerCase();
 
-  const idProductoraUsuario =
-    Number(usuario.id_productora) || null;
+  const idProductoraUsuario =Number(usuario.id_productora) || null;
 
   const esOwner =
     rol === "owner" ||
@@ -3909,19 +3801,11 @@ app.get(
             },
 
             body: JSON.stringify({
-              client_id:
-                process.env.MP_CLIENT_ID,
-
-              client_secret:
-                process.env.MP_CLIENT_SECRET,
-
-              grant_type:
-                "authorization_code",
-
+              client_id:process.env.MP_CLIENT_ID,
+              client_secret:process.env.MP_CLIENT_SECRET,
+              grant_type: "authorization_code",
               code,
-
-              redirect_uri:
-                process.env.MP_REDIRECT_URI
+              redirect_uri: process.env.MP_REDIRECT_URI
             })
           }
         );
@@ -3947,19 +3831,10 @@ app.get(
         await supabase
           .from("cat_productoras")
           .update({
-
-            mp_access_token:
-              tokenData.access_token,
-
-            mp_refresh_token:
-              tokenData.refresh_token,
-
-            mp_user_id:
-              String(tokenData.user_id),
-
-            mp_connected:
-              true,
-
+            mp_access_token: tokenData.access_token,
+            mp_refresh_token: tokenData.refresh_token,
+            mp_user_id: String(tokenData.user_id),
+            mp_connected: true,
             mp_token_expires_at:
               new Date(
                 Date.now() +
@@ -3973,9 +3848,7 @@ app.get(
         throw error;
       }
 
-      return res.redirect(
-        `/productora.html?id=${productoraId}&mp=connected`
-      );
+      return res.redirect(`/productora.html?id=${productoraId}&mp=connected`);
 
     } catch (error) {
 
@@ -5249,6 +5122,7 @@ app.post("/admin/parking/salida", requerirSesion, async (req, res) => {
       success: true,
       registro: data
     });
+
   } catch (error) {
     console.error("Error registrando salida:", error);
     return res.status(500).json({
@@ -5256,6 +5130,4 @@ app.post("/admin/parking/salida", requerirSesion, async (req, res) => {
     });
   }
 });
-
-
 module.exports = app;
