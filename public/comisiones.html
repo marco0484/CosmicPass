@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="author" content="Marco - Cosmic Pass">
+<meta name="author" content="Cosmic Pass">
 <meta name="copyright" content="Cosmic Pass">
 <title>Simulador de Comisiones | Cosmic Pass</title>
 <link rel="icon" type="image/png" sizes="32x32" href="images/cp.webp">
@@ -11,11 +12,10 @@
 <link rel="stylesheet" href="css/calculadora.css">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3PHJK2BYG"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-Q3PHJK2BYG');
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-Q3PHJK2BYG');
 </script>
 </head>
 <body>
@@ -24,9 +24,7 @@
   <div class="logo">
     <a href="index.html">Cosmic Pass</a>
   </div>
-
   <div class="menu-toggle">☰</div>
-
   <ul class="nav-links">
     <li><a href="index.html">Inicio</a></li>
     <li><a href="index.html#comisiones">Comisiones</a></li>
@@ -38,40 +36,40 @@
 <section class="commission-hero">
   <span>TRANSPARENCIA FINANCIERA</span>
   <h1>Comisiones claras antes de vender</h1>
-  <p>Conoce cuánto recibirías realmente por tus boletos según el método de cobro.</p>
+  <p>Conoce cuánto recibirías realmente por tus boletos. Solo se descuentan las tarifas correspondientes al proveedor de pago que elijas.</p>
 </section>
 
 <section class="commission-calculator">
   <div class="calculator-card">
 
-<div class="calculator-head">
-  <span>SIMULADOR</span>
-  <h2>Calcula tu venta</h2>
-  <p>Ingresa el precio, cantidad de boletos y método de cobro para estimar comisión, neto y precio sugerido.</p>
-</div>
+    <div class="calculator-head">
+      <span>SIMULADOR</span>
+      <h2>Calcula tu venta</h2>
+      <p>Ingresa el precio, la cantidad de boletos y el método de cobro para conocer la comisión del proveedor de pago y el importe neto estimado.</p>
+    </div>
 
-<div class="calculator-inputs">
-  <div class="input-group">
-    <label for="ticketAmount">Precio por boleto</label>
-    <input id="ticketAmount" type="number" min="1" placeholder="Ej. 1000">
-  </div>
+    <div class="calculator-inputs">
+      <div class="input-group">
+        <label for="ticketAmount">Precio por boleto</label>
+        <input id="ticketAmount" type="number" min="1" placeholder="Ej. 1000">
+      </div>
 
-  <div class="input-group">
-    <label for="ticketQty">Cantidad de boletos</label>
-    <input id="ticketQty" type="number" min="1" value="1">
-  </div>
+      <div class="input-group">
+        <label for="ticketQty">Cantidad de boletos</label>
+        <input id="ticketQty" type="number" min="1" value="1">
+      </div>
 
-  <div class="input-group wide">
-    <label for="feeMethod">Método de cobro</label>
-    <select id="feeMethod">
-      <option value="mpCardInstant">Mercado Pago tarjeta - al instante</option>
-      <option value="mpCard7">Mercado Pago tarjeta - 7 días</option>
-      <option value="mpCard30">Mercado Pago tarjeta - 30 días</option>
-      <option value="mpCash">Mercado Pago Oxxo / efectivo</option>
-      <option value="stripe">Stripe tarjeta nacional</option>
-    </select>
-  </div>
-</div>
+      <div class="input-group wide">
+        <label for="feeMethod">Método de cobro</label>
+        <select id="feeMethod">
+          <option value="mpCardInstant">Mercado Pago tarjeta - al instante</option>
+          <option value="mpCard7">Mercado Pago tarjeta - 7 días</option>
+          <option value="mpCard30">Mercado Pago tarjeta - 30 días</option>
+          <option value="mpCash">Mercado Pago Oxxo / efectivo</option>
+          <option value="stripe">Stripe tarjeta nacional</option>
+        </select>
+      </div>
+    </div>
 
     <div class="real-results">
       <div class="real-result">
@@ -80,25 +78,20 @@
       </div>
 
       <div class="real-result">
-        <p>Comisión estimada</p>
+        <p>Comisión del proveedor</p>
         <strong id="realFee">$0.00</strong>
       </div>
 
       <div class="real-result featured">
-        <p>Recibirías aprox.</p>
+        <p>Recibirías aproximadamente</p>
         <strong id="realNet">$0.00</strong>
-      </div>
-
-      <div class="real-result">
-        <p>Precio sugerido absorbiendo comisión</p>
-        <strong id="suggestedPrice">$0.00</strong>
       </div>
     </div>
 
     <div class="difference-box">
-      <span>Sin letras chiquitas</span>
+      <span>TRANSPARENCIA TOTAL</span>
       <strong id="bestOption">Ingresa un precio para calcular</strong>
-      <p id="differenceText">Usamos tarifas públicas de Mercado Pago y Stripe. Los montos son estimados.</p>
+      <p id="differenceText">El importe mostrado considera únicamente las tarifas estimadas de Mercado Pago o Stripe, según el método seleccionado.</p>
     </div>
 
   </div>
@@ -106,9 +99,9 @@
 
 <section class="official-fees">
   <div class="fees-header">
-    <span>FUENTES OFICIALES</span>
-    <h2>Tarifas oficiales utilizadas</h2>
-    <p>Estas son las tarifas públicas que usamos como referencia para estimar tus comisiones.</p>
+    <span>PROVEEDORES DE PAGO</span>
+    <h2>Tarifas oficiales</h2>
+    <p>Consulta las comisiones establecidas directamente por los proveedores de pago.</p>
   </div>
 
   <div class="fees-grid fees-grid-compact">
@@ -141,7 +134,7 @@
         </div>
       </div>
 
-      <a href="https://www.mercadopago.com.mx/herramientas-para-vender/link-de-pago" target="_blank" rel="noopener noreferrer">Ver fuente oficial ↗</a>
+      <a href="https://www.mercadopago.com.mx/herramientas-para-vender/link-de-pago" target="_blank" rel="noopener noreferrer">Consultar tarifas oficiales ↗</a>
     </div>
 
     <div class="fee-card premium-fee-card stripe-fee-card">
@@ -157,26 +150,9 @@
       <p class="fixed-fee">+ $3.00</p>
       <small>Tarjeta nacional</small>
 
-      <p>Tarifa estándar publicada para pagos con tarjeta nacional en México.</p>
+      <p>Tarifa de referencia para pagos con tarjeta nacional en México.</p>
 
-      <a href="https://stripe.com/mx/pricing" target="_blank" rel="noopener noreferrer">Ver fuente oficial ↗</a>
-    </div>
-
-    <div class="fee-card premium-fee-card cosmic-fee-card">
-      <div class="fee-top">
-        <span class="cosmic-badge">COSMIC PASS</span>
-        <span class="provider-logo-text">Cosmic Pass</span>
-      </div>
-
-      <div class="fee-icon calculator-icon"></div>
-
-      <h3>¿Cómo calculamos?</h3>
-      <strong>Transparente</strong>
-      <p class="fixed-fee">Sin letras chiquitas</p>
-
-      <p>Tomamos comisión porcentual, cargo fijo, IVA cuando aplica y calculamos el precio sugerido para absorber comisión.</p>
-
-      <a href="index.html#contacto">Resolver dudas ↗</a>
+      <a href="https://stripe.com/mx/pricing" target="_blank" rel="noopener noreferrer">Consultar tarifas oficiales ↗</a>
     </div>
 
   </div>
@@ -184,10 +160,10 @@
   <div class="fees-trust-banner">
     <div>
       <span>🛡️</span>
-      <strong>Transparencia ante todo</strong>
-      <p>Las comisiones mostradas provienen de tarifas públicas de Mercado Pago y Stripe.</p>
+      <strong>Sin comisiones adicionales de Cosmic Pass</strong>
+      <p>Cosmic Pass no cobra porcentajes por boleto vendido ni retiene comisiones de las transacciones. Los únicos cargos considerados en este simulador corresponden a las tarifas de los proveedores de pago seleccionados: Mercado Pago o Stripe.</p>
     </div>
-    <small>Actualizado: Julio 2026</small>
+    <small>Tarifas sujetas a cambios por parte de los proveedores.</small>
   </div>
 </section>
 
@@ -214,6 +190,7 @@
   <br>
   <p>Desarrollado por <strong>Matehuala Digital Engineering</strong></p>
 </footer>
+
 <script src="js/script.js"></script>
 <script src="js/calculadora.js"></script>
 </body>
