@@ -920,7 +920,7 @@ async function generarBoletoPDF({
   let imagenEventoBuffer = null;
 
   /*  DESCARGAR IMAGEN DEL EVENTO */
-  
+
   if (imagenEventoUrl) {
     try {
       const respuestaImagen = await fetch(imagenEventoUrl);
@@ -4882,15 +4882,269 @@ if (eventoError || !evento) {
       return res.sendStatus(200);
     }
 
-    await supabase.rpc(
-      "descontar_stock",
-      {
-        p_ticket_id: ticketInfo.id,
-        p_cantidad: cantidad
-      }
-    );
 
+await supabase.rpc(
+  "descontar_stock",
+  {
+    p_ticket_id: ticketInfo.id,
+    p_cantidad: cantidad
+  }
+);
+
+
+// =========================================
+// 1. GENERAR QR, PDF Y ENVIAR CORREO
+// =========================================
+
+try {
+
+  // DATOS DEL CLIENTE
+  const nombreCliente =
+    pago.metadata?.nombre || "Cliente Mercado Pago";
+
+  const correoCliente = String(
+    pago.metadata?.correo || pago.payer?.email || ""
+  ).trim().toLowerCase();
+
+  // GENERAR QR
+  const qrImage = await QRCode.toDataURL(ticketToken, {
+    width: 300,
+    margin: 2,
+    errorCorrectionLevel: "H"
+  });
+
+  // IMAGEN DEL EVENTO
+  const imagenEventoUrl = evento.image
+    ? `https://www.cosmicpass.space/${evento.image.replace(/^\/+/, "")}`
+    : null;
+
+  // GENERAR PDF
+  const pdfBuffer = await generarBoletoPDF({
+    evento,
+    nombre: nombreCliente,
+    tipoTicket: ticketInfo.tipo_ticket,
+    fechaFin: ticketInfo.fecha_fin,
+    ticketToken,
+    qrImage,
+    imagenEventoUrl
+  });
+
+  // VALIDAR CORREO
+  if (!correoCliente) {
+    console.error(
+      "COMPRA REGISTRADA, PERO SIN CORREO DEL CLIENTE:",
+      pago.id
+    );
     return res.sendStatus(200);
+  }
+
+  // =========================================
+  // ENVIAR CORREO COSMIC PASS
+  // =========================================
+
+  await transporter.sendMail({
+
+    from: '"Cosmic Pass" <cosmicpass0484@gmail.com>',
+
+    to: correoCliente,
+
+    subject: "¡Tu compra está confirmada! 🎟️",
+
+    html: `
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body style="
+  margin:0;
+  padding:0;
+  background:#f4f5f8;
+  font-family:Arial,Helvetica,sans-serif;
+  color:#222;
+">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f5f8;">
+<tr>
+<td align="center" style="padding:30px 15px;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;background:#ffffff;">
+
+<tr>
+<td align="center" style="padding:28px 20px 15px;">
+<div style="font-size:22px;font-weight:bold;letter-spacing:1px;color:#111111;">
+COSMIC PASS
+</div>
+</td>
+</tr>
+
+${imagenEventoUrl ? `
+<tr>
+<td style="padding:0 20px 20px;">
+<img
+src="${imagenEventoUrl}"
+alt="${evento.name}"
+width="100%"
+style="display:block;width:100%;max-width:480px;height:auto;border-radius:10px;"
+>
+</td>
+</tr>
+` : ""}
+
+<tr>
+<td style="padding:10px 32px 30px;">
+
+<h1 style="
+  margin:0 0 20px;
+  font-size:20px;
+  line-height:1.4;
+  color:#111111;
+">
+¡Tu compra está confirmada, ${nombreCliente}!
+</h1>
+
+<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#444444;">
+Tu pago fue aprobado correctamente y tu entrada para
+<strong>${evento.name}</strong> ya está lista.
+</p>
+
+<p style="margin:0 0 18px;font-size:14px;line-height:1.6;color:#444444;">
+Adjunto encontrarás tu boleto en formato PDF.
+Puedes descargarlo y mostrarlo desde tu teléfono
+el día del evento.
+</p>
+
+<p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:#e11d48;font-weight:bold;">
+⚠️ Recuerda que el boleto es único e intransferible.
+No compartas el código QR en redes sociales ni con terceros.
+</p>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f7f7;margin-bottom:20px;">
+
+<tr>
+<td style="padding:8px 12px;font-size:13px;color:#333333;">
+<strong>Evento:</strong> ${evento.name}
+</td>
+</tr>
+
+<tr>
+<td style="padding:8px 12px;font-size:13px;color:#333333;">
+<strong>Fecha:</strong> ${evento.date || "Por confirmar"}
+</td>
+</tr>
+
+<tr>
+<td style="padding:8px 12px;font-size:13px;color:#333333;">
+<strong>Lugar:</strong> ${evento.city || "Por confirmar"}
+</td>
+</tr>
+
+<tr>
+<td style="padding:8px 12px;font-size:13px;color:#333333;">
+<strong>Tipo de boleto:</strong> ${ticketInfo.tipo_ticket}
+</td>
+</tr>
+
+<tr>
+<td style="padding:8px 12px;font-size:13px;color:#333333;">
+<strong>Cantidad:</strong> ${cantidad}
+</td>
+</tr>
+
+<tr>
+<td style="padding:8px 12px;font-size:13px;color:#333333;">
+<strong>Total pagado:</strong> $${Number(pago.transaction_amount).toFixed(2)} MXN
+</td>
+</tr>
+
+</table>
+
+<p style="margin:0;font-size:13px;line-height:1.6;color:#444444;">
+¡Gracias por comprar con Cosmic Pass!
+Nos vemos en el evento. 🚀
+</p>
+
+</td>
+</tr>
+
+<tr>
+<td style="padding:0 32px;">
+<div style="border-top:1px solid #eeeeee;"></div>
+</td>
+</tr>
+
+<tr>
+<td align="center" style="padding:22px 32px 28px;">
+
+<p style="margin:0 0 8px;font-size:11px;line-height:1.5;color:#999999;">
+Si tienes algún problema con tu boleto,
+contáctanos por WhatsApp.
+</p>
+
+<p style="margin:0;font-size:11px;color:#999999;">
+WhatsApp: <strong>55 6434 9230</strong>
+</p>
+
+</td>
+</tr>
+
+</table>
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:520px;">
+<tr>
+<td align="center" style="padding:20px 10px;">
+
+<div style="font-size:12px;font-weight:bold;letter-spacing:1px;color:#555555;">
+COSMIC PASS
+</div>
+
+<p style="margin:6px 0 0;font-size:10px;color:#999999;">
+© 2026 Cosmic Pass
+</p>
+
+</td>
+</tr>
+</table>
+
+</td>
+</tr>
+</table>
+
+</body>
+</html>
+`,
+
+    attachments: [
+      {
+        filename: `Boleto-${evento.name}.pdf`,
+        content: pdfBuffer,
+        contentType: "application/pdf"
+      }
+    ]
+
+  });
+
+  console.log(
+    "CORREO MERCADO PAGO ENVIADO CORRECTAMENTE:",
+    correoCliente
+  );
+
+} catch (mailError) {
+
+  console.error(
+    "ERROR GENERANDO PDF O ENVIANDO CORREO MERCADO PAGO:"
+  );
+
+  console.error(mailError);
+
+}
+
+return res.sendStatus(200);
+
+
 
   } catch (err) {
 
