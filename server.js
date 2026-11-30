@@ -906,8 +906,6 @@ app.get("/productora/:slug", (req, res) => {
 
 const supabase = createClient("https://uqrbykxgsarsfyyvmibr.supabase.co",process.env.SUPABASE_SECRET_KEY);
 
-
-
 async function generarBoletoPDF({
   evento,
   nombre,
@@ -915,8 +913,10 @@ async function generarBoletoPDF({
   fechaFin,
   ticketToken,
   qrImage,
-  imagenEventoUrl
-}) {
+  imagenEventoUrl,
+  boletos
+}) 
+  {
   let imagenEventoBuffer = null;
 
   /*  DESCARGAR IMAGEN DEL EVENTO */
@@ -958,6 +958,7 @@ async function generarBoletoPDF({
       doc.on("data", chunk => chunks.push(chunk));
       doc.on("end", () => resolve(Buffer.concat(chunks)));
       doc.on("error", reject);
+      
 
       // =========================================
       // PALETA COSMIC PASS
