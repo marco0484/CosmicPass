@@ -4233,8 +4233,9 @@ await transporter.sendMail({
 </tr>
 
 
-<!-- IMAGEN DEL EVENTO -->
+</tr>
 
+<!-- IMAGEN DEL EVENTO -->
 ${evento.image ? `
 <tr>
   <td align="center" style="padding:10px 20px 20px;">
@@ -4242,13 +4243,7 @@ ${evento.image ? `
       src="${evento.image}"
       alt="${evento.name}"
       width="480"
-      style="
-        display:block;
-        width:100%;
-        max-width:480px;
-        height:auto;
-        border:0;
-      "
+      style="display:block;width:100%;max-width:480px;height:auto;border:0;"
     >
   </td>
 </tr>
