@@ -4101,6 +4101,13 @@ if (eventoError || !evento) {
   });
 }
 
+console.log("========== DEBUG IMAGEN CORTESÍA ==========");
+console.log("ID EVENTO:", ticket.id_evento);
+console.log("NOMBRE:", evento.name);
+console.log("IMAGE:", evento.image);
+console.log("TIPO IMAGE:", typeof evento.image);
+console.log("==========================================");
+
     if (ticket.stock_disponible !== null && ticket.stock_disponible < Number(cantidad)) {
       return res.status(400).json({
         success:false,
