@@ -527,9 +527,7 @@ if (eventoError || !evento) {
 }
 
 
-/* ================================
-   GENERAR QR
-================================ */
+/* GENERAR QR */
 
 const qrImage =
   await QRCode.toDataURL(
@@ -542,9 +540,7 @@ const qrImage =
   );
 
 
-/* ================================
-   GENERAR PDF
-================================ */
+/* GENERAR PDF  */
 
 const pdfBuffer =
   await generarBoletoPDF({
@@ -911,14 +907,44 @@ app.get("/productora/:slug", (req, res) => {
 const supabase = createClient("https://uqrbykxgsarsfyyvmibr.supabase.co",process.env.SUPABASE_SECRET_KEY);
 
 
+
 async function generarBoletoPDF({
   evento,
   nombre,
   tipoTicket,
   fechaFin,
   ticketToken,
-  qrImage
+  qrImage,
+  imagenEventoUrl
 }) {
+  let imagenEventoBuffer = null;
+
+  /*  DESCARGAR IMAGEN DEL EVENTO */
+  
+  if (imagenEventoUrl) {
+    try {
+      const respuestaImagen = await fetch(imagenEventoUrl);
+
+      if (!respuestaImagen.ok) {
+        throw new Error(`HTTP ${respuestaImagen.status}`);
+      }
+
+      imagenEventoBuffer = Buffer.from(
+        await respuestaImagen.arrayBuffer()
+      );
+
+      console.log(
+        "IMAGEN PDF DESCARGADA:",
+        imagenEventoBuffer.length
+      );
+    } catch (error) {
+      console.error(
+        "ERROR DESCARGANDO IMAGEN PDF:",
+        error.message
+      );
+    }
+  }
+
   return new Promise((resolve, reject) => {
     try {
       const doc = new PDFDocument({
@@ -951,7 +977,6 @@ async function generarBoletoPDF({
       // =========================================
       doc.rect(0, 0, pageW, pageH).fill(navy);
 
-      // Líneas decorativas superiores
       doc.save();
       doc.opacity(0.8);
       doc.rect(0, 0, pageW, 7).fill(cyan);
@@ -982,16 +1007,29 @@ async function generarBoletoPDF({
       // =========================================
       // TARJETA PRINCIPAL
       // =========================================
-      doc.roundedRect(35, 35, pageW - 70, pageH - 70, 22)
-        .fill(navyLight);
+      doc.roundedRect(
+        35,
+        35,
+        pageW - 70,
+        pageH - 70,
+        22
+      ).fill(navyLight);
 
-      doc.roundedRect(35, 35, pageW - 70, pageH - 70, 22)
-        .lineWidth(1.2)
-        .stroke("#294668");
+      doc.roundedRect(
+        35,
+        35,
+        pageW - 70,
+        pageH - 70,
+        22
+      ).lineWidth(1.2).stroke("#294668");
 
-      // Acento cian en la cabecera
-      doc.roundedRect(55, 55, pageW - 110, 5, 2.5)
-        .fill(cyan);
+      doc.roundedRect(
+        55,
+        55,
+        pageW - 110,
+        5,
+        2.5
+      ).fill(cyan);
 
       // =========================================
       // MARCA
@@ -1053,42 +1091,112 @@ async function generarBoletoPDF({
         .text(evento.name || "Evento", 75, 230, {
           width: pageW - 150,
           align: "center",
-          height: 70,
+          height: 55,
           ellipsis: true
         });
 
-      doc.font("Helvetica")
-        .fontSize(10)
-        .fillColor(muted)
-        .text("PREPÁRATE PARA VIVIR LA EXPERIENCIA", 75, 294, {
-          width: pageW - 150,
-          align: "center",
-          characterSpacing: 0.5
-        });
+      // =========================================
+      // BANNER DEL EVENTO
+      // =========================================
+      const bannerX = 85;
+      const bannerY = 292;
+      const bannerW = pageW - 170;
+      const bannerH = 145;
+
+      // Fondo del banner
+      doc.roundedRect(
+        bannerX,
+        bannerY,
+        bannerW,
+        bannerH,
+        12
+      ).fill("#0B1830");
+
+      if (imagenEventoBuffer) {
+        try {
+          // Recorte proporcional para llenar el banner
+          doc.save();
+
+          doc.roundedRect(
+            bannerX,
+            bannerY,
+            bannerW,
+            bannerH,
+            12
+          ).clip();
+
+          doc.image(
+            imagenEventoBuffer,
+            bannerX,
+            bannerY,
+            {
+              fit: [bannerW, bannerH],
+              align: "center",
+              valign: "center"
+            }
+          );
+
+          doc.restore();
+
+          // Borde del banner
+          doc.roundedRect(
+            bannerX,
+            bannerY,
+            bannerW,
+            bannerH,
+            12
+          ).lineWidth(1)
+            .stroke("#294668");
+
+        } catch (error) {
+          console.error(
+            "ERROR INSERTANDO IMAGEN EN PDF:",
+            error.message
+          );
+        }
+      } else {
+        doc.font("Helvetica-Bold")
+          .fontSize(11)
+          .fillColor(muted)
+          .text("IMAGEN DEL EVENTO", bannerX, bannerY + 65, {
+            width: bannerW,
+            align: "center"
+          });
+      }
 
       // =========================================
       // COMPRADOR
       // =========================================
-      doc.roundedRect(75, 330, pageW - 150, 76, 12)
-        .fill("#0B1830");
+      doc.roundedRect(
+        75,
+        452,
+        pageW - 150,
+        65,
+        12
+      ).fill("#0B1830");
 
-      doc.roundedRect(75, 330, 4, 76, 2)
-        .fill(cyan);
+      doc.roundedRect(
+        75,
+        452,
+        4,
+        65,
+        2
+      ).fill(cyan);
 
       doc.font("Helvetica")
-        .fontSize(9)
+        .fontSize(8)
         .fillColor(muted)
-        .text("BOLETO A NOMBRE DE", 95, 345, {
+        .text("BOLETO A NOMBRE DE", 95, 463, {
           width: pageW - 190,
           lineBreak: false
         });
 
       doc.font("Helvetica-Bold")
-        .fontSize(17)
+        .fontSize(15)
         .fillColor(white)
-        .text(nombre || "Cliente", 95, 365, {
+        .text(nombre || "Cliente", 95, 480, {
           width: pageW - 190,
-          height: 28,
+          height: 25,
           ellipsis: true
         });
 
@@ -1096,80 +1204,78 @@ async function generarBoletoPDF({
       // TIPO DE ACCESO
       // =========================================
       doc.font("Helvetica")
-        .fontSize(9)
+        .fontSize(8)
         .fillColor(muted)
-        .text("TIPO DE ACCESO", 0, 425, {
+        .text("TIPO DE ACCESO", 0, 526, {
           width: pageW,
           align: "center"
         });
 
       doc.font("Helvetica-Bold")
-        .fontSize(15)
+        .fontSize(13)
         .fillColor(cyan)
-        .text(tipoTicket || "Acceso general", 75, 443, {
+        .text(tipoTicket || "Acceso general", 75, 541, {
           width: pageW - 150,
           align: "center",
-          height: 25,
+          height: 20,
           ellipsis: true
         });
 
+      // =========================================
+      // FECHA LÍMITE PARA CORTESÍAS
+      // =========================================
+      if (
+        String(tipoTicket || "").trim().toLowerCase() === "cortesia" &&
+        fechaFin
+      ) {
+        const fechaTexto = String(fechaFin).trim();
 
-// =========================================
-// FECHA LÍMITE PARA CORTESÍAS
-// =========================================
-if (
-  String(tipoTicket || "").trim().toLowerCase() === "cortesia" &&
-  fechaFin
-) {
-  const fechaTexto = String(fechaFin).trim();
+        const fechaSinZona =
+          /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?$/
+            .test(fechaTexto);
 
-  // Las fechas sin zona horaria se interpretan
-  // como hora local de Ciudad de México.
-  const fechaSinZona =
-    /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?$/
-      .test(fechaTexto);
+        const fechaLimite = fechaSinZona
+          ? new Date(
+              Number(fechaTexto.slice(0, 4)),
+              Number(fechaTexto.slice(5, 7)) - 1,
+              Number(fechaTexto.slice(8, 10)),
+              Number(fechaTexto.slice(11, 13)),
+              Number(fechaTexto.slice(14, 16)),
+              Number(fechaTexto.slice(17, 19))
+            )
+          : new Date(fechaTexto);
 
-  const fechaLimite = fechaSinZona
-    ? new Date(
-        Number(fechaTexto.slice(0, 4)),
-        Number(fechaTexto.slice(5, 7)) - 1,
-        Number(fechaTexto.slice(8, 10)),
-        Number(fechaTexto.slice(11, 13)),
-        Number(fechaTexto.slice(14, 16)),
-        Number(fechaTexto.slice(17, 19))
-      )
-    : new Date(fechaTexto);
+        console.log("DEBUG fechaFin original:", fechaTexto);
+        console.log("DEBUG fechaLimite:", fechaLimite.toString());
 
-  console.log("DEBUG fechaFin original:", fechaTexto);
-  console.log("DEBUG fechaLimite:", fechaLimite.toString());
-
-  if (!Number.isNaN(fechaLimite.getTime())) {
-    doc.font("Helvetica-Bold")
-      .fontSize(9)
-      .fillColor("#FFB454")
-      .text(
-        `CORTESÍA VÁLIDA HASTA: ${fechaLimite.toLocaleString("es-MX", {
-          timeZone: "America/Mexico_City",
-          day: "2-digit",
-          month: "2-digit",
-          year: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: true
-        })}`,
-        45,
-        469,
-        {
-          width: pageW - 90,
-          align: "center",
-          lineBreak: false
+        if (!Number.isNaN(fechaLimite.getTime())) {
+          doc.font("Helvetica-Bold")
+            .fontSize(8)
+            .fillColor("#FFB454")
+            .text(
+              `CORTESÍA VÁLIDA HASTA: ${fechaLimite.toLocaleString("es-MX", {
+                timeZone: "America/Mexico_City",
+                day: "2-digit",
+                month: "2-digit",
+                year: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                hour12: true
+              })}`,
+              45,
+              565,
+              {
+                width: pageW - 90,
+                align: "center",
+                lineBreak: false
+              }
+            );
         }
-      );
-  }
-}
+      }
 
-      // QR: MARCO Y ÁREA BLANCA PARA ESCANEO
-
+      // =========================================
+      // QR: MARCO Y ÁREA BLANCA
+      // =========================================
       const qrBase64 = String(qrImage || "").split("base64,").pop();
 
       if (!qrBase64) {
@@ -1177,88 +1283,55 @@ if (
       }
 
       const qrBuffer = Buffer.from(qrBase64, "base64");
-      const qrSize = 190;
+      const qrSize = 145;
       const qrX = (pageW - qrSize) / 2;
-      const qrY = 500;
+      const qrY = 590;
 
-      // Marco exterior
-      doc.roundedRect(qrX - 10, qrY - 10, qrSize + 20, qrSize + 20, 14)
-        .fill("#FFFFFF");
+      doc.roundedRect(
+        qrX - 9,
+        qrY - 9,
+        qrSize + 18,
+        qrSize + 18,
+        12
+      ).fill("#FFFFFF");
 
-      // Imagen QR conservada con sus proporciones originales
       doc.image(qrBuffer, qrX, qrY, {
         fit: [qrSize, qrSize],
         align: "center",
         valign: "center"
       });
 
-      // Instrucción
+      // =========================================
+      // INSTRUCCIÓN
+      // =========================================
       doc.font("Helvetica-Bold")
-        .fontSize(10)
+        .fontSize(9)
         .fillColor(white)
-        .text("PRESENTA TU QR EN EL ACCESO", 65, 704, {
+        .text("PRESENTA TU QR EN EL ACCESO", 65, 750, {
           width: pageW - 130,
           align: "center"
         });
 
       doc.font("Helvetica")
-        .fontSize(9)
+        .fontSize(8)
         .fillColor(muted)
-        .text("Mantén el código visible y listo para escanear.", 65, 721, {
+        .text("Mantén el código visible y listo para escanear.", 65, 765, {
           width: pageW - 130,
           align: "center"
         });
 
-      // INFORMACIÓN DEL EVENTO
-
-      const infoY = 755;
-      const infoW = (pageW - 150) / 2;
-
-      doc.moveTo(75, 746)
-        .lineTo(pageW - 75, 746)
+      // =========================================
+      // FOLIO Y AVISO
+      // =========================================
+      doc.moveTo(75, 785)
+        .lineTo(pageW - 75, 785)
         .lineWidth(1)
         .stroke(line);
 
       doc.font("Helvetica")
-        .fontSize(8)
-        .fillColor(muted)
-        .text("FECHA", 80, infoY, {
-          width: infoW - 10,
-          lineBreak: false
-        });
-
-      doc.font("Helvetica-Bold")
-        .fontSize(10)
-        .fillColor(white)
-        .text(String(evento.date || "Por confirmar"), 80, infoY + 15, {
-          width: infoW - 10,
-          height: 25,
-          ellipsis: true
-        });
-
-      doc.font("Helvetica")
-        .fontSize(8)
-        .fillColor(muted)
-        .text("LUGAR", 315, infoY, {
-          width: infoW - 10,
-          lineBreak: false
-        });
-
-      doc.font("Helvetica-Bold")
-        .fontSize(10)
-        .fillColor(white)
-        .text(String(evento.city || "Por confirmar"), 315, infoY + 15, {
-          width: infoW - 10,
-          height: 25,
-          ellipsis: true
-        });
-
-      // FOLIO Y AVISO
-
-      doc.font("Helvetica")
         .fontSize(7)
         .fillColor(muted)
-        .text(`Folio: ${ticketToken}`, 65, 798, {
+        .text(`Folio: ${ticketToken}`, 65, 793, {
           width: pageW - 130,
           align: "center",
           height: 12,
@@ -1271,7 +1344,7 @@ if (
         .text(
           "Boleto único para un solo ingreso. No compartas tu código QR.",
           65,
-          812,
+          807,
           {
             width: pageW - 130,
             align: "center",
@@ -1287,6 +1360,7 @@ if (
     }
   });
 }
+
 
 
 app.post("/login", async (req, res) => {
@@ -4131,14 +4205,15 @@ console.log("URL PUBLICA IMAGEN:", imagenEventoUrl);
                                                         });
 
 
-    const pdfBuffer = await generarBoletoPDF({
-      evento,
-      nombre,
-      tipoTicket: ticket.tipo_ticket,
-      fechaFin: ticket.fecha_fin,
-      ticketToken,
-      qrImage
-    });
+const pdfBuffer = await generarBoletoPDF({
+  evento,
+  nombre,
+  tipoTicket: ticket.tipo_ticket,
+  fechaFin: ticket.fecha_fin,
+  ticketToken,
+  qrImage,
+  imagenEventoUrl
+});
 
 const { error: insertError } = await supabase
   .from("tickets")
@@ -4544,16 +4619,13 @@ WhatsApp:
 
 });
     } 
-    catch (mailError) {
-      console.error("ERROR ENVIANDO CORREO FREE ACCESS:", mailError);
-    }
-
+    catch (mailError) {console.error("ERROR ENVIANDO CORREO FREE ACCESS:", mailError);}
     res.json({
       success:true,
       message:"Acceso gratuito generado correctamente"
     });
-
-  } catch (err) {
+  } 
+  catch (err) {
     res.status(500).json({
       success:false,
       error:err.message
@@ -4563,7 +4635,6 @@ WhatsApp:
 
 app.post("/crear-pago-ticket", async (req, res) => {
   try {
-
 const {
   ticket_id,
   cantidad = 1,
