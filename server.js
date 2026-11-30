@@ -4046,9 +4046,7 @@ app.post("/crear-ticket-gratis", async (req, res) => {
     .trim()
     .toLowerCase();
 
-const telefonoNormalizado =
-  String(telefono || "")
-    .replace(/\D/g, "");
+const telefonoNormalizado = String(telefono || "").replace(/\D/g, "");
 
   if (
   !ticket_id ||
@@ -4107,6 +4105,15 @@ console.log("NOMBRE:", evento.name);
 console.log("IMAGE:", evento.image);
 console.log("TIPO IMAGE:", typeof evento.image);
 console.log("==========================================");
+
+
+// CONSTRUIR URL PUBLICA DE LA IMAGEN DEL EVENTO
+const imagenEventoUrl = evento.image
+  ? `https://www.cosmicpass.space/${evento.image.replace(/^\/+/, "")}`
+  : null;
+
+console.log("URL PUBLICA IMAGEN:", imagenEventoUrl);
+
 
     if (ticket.stock_disponible !== null && ticket.stock_disponible < Number(cantidad)) {
       return res.status(400).json({
@@ -4243,11 +4250,11 @@ await transporter.sendMail({
 </tr>
 
 <!-- IMAGEN DEL EVENTO -->
-${evento.image ? `
+${imagenEventoUrl ? `
 <tr>
   <td align="center" style="padding:10px 20px 20px;">
     <img
-      src="${evento.image}"
+      src="${imagenEventoUrl}"
       alt="${evento.name}"
       width="480"
       style="display:block;width:100%;max-width:480px;height:auto;border:0;"
