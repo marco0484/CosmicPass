@@ -1745,9 +1745,7 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
         .substring(2, 8)
         .toUpperCase()}`;
 
-    // =========================
-    // HASH
-    // =========================
+    /* HASH */
 
     const {
       data: passwordHash,
@@ -1771,10 +1769,7 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
       });
     }
 
-    // =========================
-    // CREAR USUARIO
-    // =========================
-
+    /*  CREAR USUARIO */
     const {
       data: nuevoUsuario,
       error: usuarioError
@@ -2320,11 +2315,7 @@ app.post("/admin/rps/asignar", requerirSesion, async (req, res) => {
 
     const rol = String(req.usuario.rol || "").toLowerCase();
     const idProductora = Number(req.usuario.id_productora) || null;
-
-    // VALIDAR PERMISOS
-      const rolesPermitidos = ["admin", "owner", "usuario"];
-      
-    // VALIDAR DATOS
+    const rolesPermitidos = ["admin", "owner", "usuario"];
     const rpId = Number(rp_user_id);
     const eventoId = Number(id_evento);
     const ticketTypeId = Number(ticket_type_id);
@@ -2641,9 +2632,7 @@ if (user.id_productora) {
   }
 });
 
-/* =========================================================
-   GENERADOR - VALIDAR TOKEN
-========================================================= */
+/* GENERADOR - VALIDAR TOKEN */
 
 app.get( "/generator/validate",async (req, res) => {
     try {
@@ -2659,7 +2648,6 @@ app.get( "/generator/validate",async (req, res) => {
         });
 
       }
-
 
       const {
         data: session,
@@ -2694,9 +2682,7 @@ app.get( "/generator/validate",async (req, res) => {
           success: false,
           error: "Token expirado"
         });
-
       }
-
 
       const {
         data: user,
@@ -2733,18 +2719,14 @@ app.get( "/generator/validate",async (req, res) => {
 
 
       return res.json({
-
         success: true,
-
         user: {
-          id: user.id,
-          nombre: user.nombre,
-          usuario: user.usuario,
-          rol: user.rol,
-          id_productora:
-            user.id_productora
+          id:            user.id,
+          nombre:        user.nombre,
+          usuario:       user.usuario,
+          rol:           user.rol,
+          id_productora: user.id_productora
         }
-
       });
 
 
@@ -2770,12 +2752,8 @@ app.post("/admin/activar-cortesias",requerirSesion,
         cantidad
       } = req.body;
 
-      const rol =
-        String(req.usuario.rol || "")
-          .toLowerCase();
-
-      const idProductoraSesion =
-        Number(req.usuario.id_productora) || null;
+      const rol = String(req.usuario.rol || "").toLowerCase();
+      const idProductoraSesion = Number(req.usuario.id_productora) || null;
 
       const esOwner =
         rol === "owner" ||
@@ -2797,8 +2775,7 @@ if (
   });
 }
 
-      const cantidadAgregar =
-        Number(cantidad);
+      const cantidadAgregar = Number(cantidad);
 
       if (
         !Number.isInteger(cantidadAgregar) ||
@@ -2862,11 +2839,7 @@ if (
 
       }
 
-      /*
-      ==========================================
-      SUMAR CORTESÍAS
-      ==========================================
-      */
+      /* SUMAR CORTESÍAS */
 
       const nuevoStock =
         Number(ticket.stock_disponible || 0) +
@@ -2892,21 +2865,14 @@ if (
       */
 
       return res.json({
-
         success: true,
-
-        message:
-          `${cantidadAgregar} cortesías activadas correctamente`,
-
+        message: `${cantidadAgregar} cortesías activadas correctamente`,
         evento: {
           id: evento.id,
           nombre: evento.name
         },
-
         productora: idProductora,
-
         stock_nuevo: nuevoStock
-
       });
 
     } catch (error) {
@@ -3590,12 +3556,10 @@ if (productoraError || !productora?.stripe_account_id) {
       evento_id: String(ticket.id_evento),
       cantidad: String(cantidad)
     },
-
     payment_method_types: ["card"],
     phone_number_collection: {
       enabled: true
     },
-
   line_items: [
   {
     price_data: {
@@ -3670,10 +3634,7 @@ app.get("/mp/connect/:productoraId",async (req, res) => {
         });
       }
 
-   const state = crearMPState(
-                              productoraId,
-                                  0
-                            );
+   const state = crearMPState(productoraId,0);
 
       const authorizationUrl =
         "https://auth.mercadopago.com/authorization" +
@@ -4272,6 +4233,27 @@ await transporter.sendMail({
 </tr>
 
 
+<!-- IMAGEN DEL EVENTO -->
+
+${evento.image ? `
+<tr>
+  <td align="center" style="padding:10px 20px 20px;">
+    <img
+      src="${evento.image}"
+      alt="${evento.name}"
+      width="480"
+      style="
+        display:block;
+        width:100%;
+        max-width:480px;
+        height:auto;
+        border:0;
+      "
+    >
+  </td>
+</tr>
+` : ""}
+
 <!-- CONTENIDO -->
 
 <tr>
@@ -4668,8 +4650,7 @@ metadata: {
   correo,
   telefono
 },
-notification_url:
-  "https://www.cosmicpass.space/webhook-mp",
+notification_url: "https://www.cosmicpass.space/webhook-mp",
 back_urls: {
   success: "https://www.cosmicpass.space/successful.html",
   failure: "https://www.cosmicpass.space/error.html",
@@ -4707,13 +4688,9 @@ app.post("/webhook-mp", async (req, res) => {
       return res.sendStatus(200);
     }
 
-    const paymentId =
-      req.body.data?.id ||
-      req.body.resource;
+    const paymentId = req.body.data?.id || req.body.resource;
 
-    if (!paymentId) {
-      return res.sendStatus(200);
-    }
+    if (!paymentId) { return res.sendStatus(200); }
 
     if (!req.body.user_id) {
       return res.sendStatus(200);
@@ -4738,13 +4715,9 @@ app.post("/webhook-mp", async (req, res) => {
       return res.sendStatus(200);
     }
 
-    const mpClientProductora =
-      new MercadoPagoConfig({
-        accessToken: productora.mp_access_token
-      });
-
-    const payment = new Payment(mpClientProductora);
-    const pago    = await payment.get({ id: paymentId});
+    const mpClientProductora = new MercadoPagoConfig({accessToken: productora.mp_access_token});
+    const payment            = new Payment(mpClientProductora);
+    const pago               = await payment.get({ id: paymentId});
 
     if (pago.status !== "approved") {
       return res.sendStatus(200);
@@ -4763,14 +4736,8 @@ app.post("/webhook-mp", async (req, res) => {
 
     const reference = JSON.parse(pago.external_reference);
     const ticketId = Number(reference.ticket_id);
-
-    const cantidad =
-      Number(
-        pago.additional_info?.items?.[0]?.quantity || 1
-      );
-
-    // Obtener información del ticket
-    const {
+    const cantidad = Number(pago.additional_info?.items?.[0]?.quantity || 1);
+    const {                 // Obtener información del ticket
       data: ticketInfo,
       error: ticketError
     } = await supabase
@@ -4787,7 +4754,7 @@ app.post("/webhook-mp", async (req, res) => {
 
     /* tt */
 
-    const {
+const {
   data: evento,
   error: eventoError
 } = await supabase
@@ -4795,7 +4762,8 @@ app.post("/webhook-mp", async (req, res) => {
   .select(`
     name,
     city,
-    date
+    date,
+    image
   `)
   .eq("id", ticketInfo.id_evento)
   .single();
