@@ -973,6 +973,24 @@ async function generarBoletoPDF({
       const pageW = 595.28;
       const pageH = 841.89;
 
+      /*Ultima integración */ 
+      // Un elemento por boleto: cada uno lleva su QR y folio.
+const boletosPDF = Array.isArray(boletos) && boletos.length
+  ? boletos
+  : [{ ticketToken, qrImage }];
+
+for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
+  if (indiceBoleto > 0) doc.addPage({ size: "A4", margin: 0 });
+
+  const boletoActual = boletosPDF[indiceBoleto] || {};
+  const tokenActual = boletoActual.ticketToken || ticketToken;
+  const qrActual = boletoActual.qrImage || qrImage;
+
+ /*Ultima integración */ 
+      // Un elemento por boleto: cada uno lleva su QR y folio.
+
+
+
       // =========================================
       // FONDO ESPACIAL
       // =========================================
@@ -1277,7 +1295,9 @@ async function generarBoletoPDF({
       // =========================================
       // QR: MARCO Y ÁREA BLANCA
       // =========================================
-      const qrBase64 = String(qrImage || "").split("base64,").pop();
+      // const qrBase64 = String(qrImage || "").split("base64,").pop(); ULTIMA
+
+      const qrBase64 = String(qrActual || "").split("base64,").pop(); //NUEVA 
 
       if (!qrBase64) {
         throw new Error("No se recibió una imagen QR válida.");
@@ -1332,12 +1352,22 @@ async function generarBoletoPDF({
       doc.font("Helvetica")
         .fontSize(7)
         .fillColor(muted)
-        .text(`Folio: ${ticketToken}`, 65, 793, {
+      /*  .text(`Folio: ${ticketToken}`, 65, 793, { // ULTIMA 
           width: pageW - 130,
           align: "center",
           height: 12,
           ellipsis: true
         });
+*/ 
+// nueva 
+
+.text(`Folio: ${tokenActual}  |  BOLETO ${indiceBoleto + 1} DE ${boletosPDF.length}`, 65, 793, {
+  width: pageW - 130,
+  align: "center",
+  height: 12,
+  ellipsis: true
+});
+
 
       doc.font("Helvetica")
         .fontSize(7)
@@ -1354,6 +1384,9 @@ async function generarBoletoPDF({
           }
         );
 
+        // ultima 
+        // nueva
+      }
       doc.end();
 
     } catch (error) {
@@ -4907,20 +4940,46 @@ try {
     pago.metadata?.correo || pago.payer?.email || ""
   ).trim().toLowerCase();
 
-  // GENERAR QR
+  // GENERAR QR VIEJO 
+  /*
   const qrImage = await QRCode.toDataURL(ticketToken, {
     width: 300,
     margin: 2,
     errorCorrectionLevel: "H"
   });
+  */
+
+  // NUEVO 
+
+  // GENERAR UN QR POR CADA BOLETO COMPRADO
+const boletosPDF = [];
+
+for (let indiceBoleto = 0; indiceBoleto < cantidad; indiceBoleto++) {
+  const tokenBoleto = indiceBoleto === 0
+    ? ticketToken
+    : crypto.randomUUID();
+
+  const qrBoleto = await QRCode.toDataURL(tokenBoleto, {
+    width: 300,
+    margin: 2,
+    errorCorrectionLevel: "H"
+  });
+
+  boletosPDF.push({
+    ticketToken: tokenBoleto,
+    qrImage: qrBoleto
+  });
+}
+
 
   // IMAGEN DEL EVENTO
   const imagenEventoUrl = evento.image
     ? `https://www.cosmicpass.space/${evento.image.replace(/^\/+/, "")}`
     : null;
 
-  // GENERAR PDF
-  const pdfBuffer = await generarBoletoPDF({
+  // GENERAR PDF VIEJO
+
+  /*const pdfBuffer = await generarBoletoPDF({
     evento,
     nombre: nombreCliente,
     tipoTicket: ticketInfo.tipo_ticket,
@@ -4928,7 +4987,21 @@ try {
     ticketToken,
     qrImage,
     imagenEventoUrl
-  });
+  });*/
+
+  // NUEVO 
+
+  // GENERAR PDF CON UNA PÁGINA POR BOLETO
+const pdfBuffer = await generarBoletoPDF({
+  evento,
+  nombre: nombreCliente,
+  tipoTicket: ticketInfo.tipo_ticket,
+  fechaFin: ticketInfo.fecha_fin,
+  ticketToken,
+  qrImage: boletosPDF[0]?.qrImage,
+  boletos: boletosPDF,
+  imagenEventoUrl
+});
 
   // VALIDAR CORREO
   if (!correoCliente) {
