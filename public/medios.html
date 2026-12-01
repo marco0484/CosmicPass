@@ -5,13 +5,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080812">
-  <title>Registro de Medios | The Beginning</title>
+  <title>Registro de Medios | The Beginning Chapter 3 by Aliens Attack</title>
   <style>
     *{box-sizing:border-box;margin:0;padding:0}
     body{font-family:Arial,sans-serif;background:#080812;color:#fff;min-height:100vh;padding:35px 16px}
     .container{max-width:760px;margin:auto}
     .brand{text-align:center;margin-bottom:35px}
-    .brand img{width:100px;max-height:85px;object-fit:contain;margin-bottom:18px}
     .eyebrow{color:#9b8cff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
     h1{font-size:clamp(30px,6vw,48px);margin:13px 0}
     h1 span{color:#9b8cff}
@@ -24,10 +23,7 @@
     label{font-size:13px;color:#d5d4e3;font-weight:bold}
     input{width:100%;padding:14px;background:#090914;border:1px solid #34334b;border-radius:9px;color:#fff;outline:none;font-size:14px}
     input:focus{border-color:#927cff}
-    input[type=file]{padding:11px}
-    .hint{font-size:11px;color:#85849b;line-height:1.5}
     .divider{height:1px;background:#29283e;margin:28px 0}
-    .preview{display:none;width:110px;height:110px;object-fit:contain;background:#090914;border:1px solid #34334b;border-radius:12px;padding:8px;margin-top:12px}
     .consent{display:flex;align-items:flex-start;gap:10px;margin-top:24px;color:#aaa;font-size:12px;line-height:1.6}
     .consent input{width:auto;margin-top:3px}
     .submit{width:100%;padding:16px;margin-top:25px;border:0;border-radius:10px;background:#8064ff;color:white;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
@@ -41,11 +37,10 @@
   </style>
 </head>
 <body>
-
   <main class="container">
-
     <header class="brand">
-      <h1>THE <span>BEGINNING CHAPTER 3 BY ALIENS ATTACK</span></h1>
+      <p class="eyebrow">Convocatoria de medios</p>
+      <h1>THE <span>BEGINNING CHAPTER 3</span></h1>
       <p class="intro">
         Convocatoria de medios de comunicación.
         Registra tu medio y forma parte de esta primera experiencia.
@@ -54,15 +49,15 @@
     </header>
 
     <section class="form-card">
-
-      <form id="formMedio" enctype="multipart/form-data">
+      <form id="formMedio">
 
         <h2 class="section-title">Información del medio</h2>
 
         <div class="fields">
-
           <div class="field full">
             <label for="nombre">Nombre del medio *</label>
+            <input type="text" id="nombre" name="nombre"
+              placeholder="Nombre de tu medio" maxlength="150" required>
           </div>
 
           <div class="field">
@@ -74,23 +69,14 @@
           <div class="field">
             <label for="telefono">Teléfono / WhatsApp *</label>
             <input type="tel" id="telefono" name="telefono"
-              placeholder="Número de contacto" maxlength="25" required>
+              placeholder="Número de contacto" maxlength="30" required>
           </div>
 
           <div class="field full">
             <label for="email">Correo electrónico *</label>
             <input type="email" id="email" name="email"
-              placeholder="contacto@tumedio.com" maxlength="180" required>
+              placeholder="contacto@tumedio.com" maxlength="255" required>
           </div>
-
-          <div class="field full">
-            <label for="logo">Logotipo del medio *</label>
-            <input type="file" id="logo" name="logo"
-              accept="image/png,image/jpeg,image/webp" required>
-            <span class="hint">Formatos PNG, JPG o WEBP. Máximo 5 MB.</span>
-            <img id="logoPreview" class="preview" alt="Vista previa del logo">
-          </div>
-
         </div>
 
         <div class="divider"></div>
@@ -98,7 +84,6 @@
         <h2 class="section-title">Redes sociales y presencia digital</h2>
 
         <div class="fields">
-
           <div class="field">
             <label for="instagram">Instagram</label>
             <input type="url" id="instagram" placeholder="https://instagram.com/...">
@@ -118,7 +103,6 @@
             <label for="web">Página web</label>
             <input type="url" id="web" placeholder="https://tumedio.com">
           </div>
-
         </div>
 
         <label class="consent">
@@ -135,18 +119,14 @@
         </button>
 
         <div id="mensaje" class="message" role="status"></div>
-
       </form>
-
     </section>
 
     <footer class="footer">
-      © Cosmic Pass · The Beginning · Registro de medios
+    <p>Desarrollado por <strong>Matehuala Digital Engineering</strong></p>
     </footer>
-
   </main>
 
   <script src="/js/medios.js"></script>
-
 </body>
 </html>
