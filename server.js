@@ -906,6 +906,63 @@ app.get("/productora/:slug", (req, res) => {
 
 const supabase = createClient("https://uqrbykxgsarsfyyvmibr.supabase.co",process.env.SUPABASE_SECRET_KEY);
 
+
+app.post("/api/medios/solicitudes", async (req, res) => {
+  try {
+    const {
+      nombre,
+      responsable,
+      email,
+      telefono,
+      redes_sociales
+    } = req.body;
+
+    if (!nombre || !responsable || !email || !telefono) {
+      return res.status(400).json({
+        success: false,
+        error: "Completa todos los campos obligatorios."
+      });
+    }
+
+    const redes = redes_sociales || {};
+
+    if (!redes.instagram && !redes.facebook && !redes.tiktok && !redes.web) {
+      return res.status(400).json({
+        success: false,
+        error: "Debes proporcionar al menos una página o red social."
+      });
+    }
+
+    const { error } = await supabase
+      .from("cat_medios")
+      .insert({
+        nombre: nombre.trim(),
+        responsable: responsable.trim(),
+        email: email.trim().toLowerCase(),
+        telefono: telefono.trim(),
+        redes_sociales: redes,
+        evento: "The Beginning",
+        estatus: "pendiente"
+      });
+
+    if (error) throw error;
+
+    return res.status(201).json({
+      success: true,
+      message: "Solicitud recibida correctamente."
+    });
+
+  } catch (error) {
+    console.error("ERROR REGISTRANDO MEDIO:", error);
+
+    return res.status(500).json({
+      success: false,
+      error: "No fue posible registrar la solicitud."
+    });
+  }
+});
+
+
 async function generarBoletoPDF({
   evento,
   nombre,
