@@ -10,6 +10,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const boton = document.getElementById("btnEnviar");
   const mensaje = document.getElementById("mensaje");
+  const modalRegistro = document.getElementById("modalRegistro");
+  const cerrarModalRegistro = document.getElementById("cerrarModalRegistro");
+
+  if (!modalRegistro || !cerrarModalRegistro) {
+    console.error("No se encontró el HTML del modal de registro.");
+    return;
+  }
+
+  cerrarModalRegistro.addEventListener("click", () => {
+    modalRegistro.classList.remove("activo");
+  });
 
   formulario.addEventListener("submit", async e => {
     e.preventDefault();
@@ -48,8 +59,8 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       formulario.reset();
-      mensaje.textContent = "¡Registro recibido! El equipo de Cosmic Pass revisará tus páginas y redes sociales.";
-      mensaje.className = "message success";
+      mensaje.className = "message";
+      modalRegistro.classList.add("activo");
       boton.textContent = "REGISTRO ENVIADO";
 
     } catch (error) {

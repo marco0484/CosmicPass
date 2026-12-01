@@ -6,35 +6,292 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080812">
   <title>Registro de Medios | The Beginning Chapter 3 by Aliens Attack</title>
-  <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:Arial,sans-serif;background:#080812;color:#fff;min-height:100vh;padding:35px 16px}
-    .container{max-width:760px;margin:auto}
-    .brand{text-align:center;margin-bottom:35px}
-    .eyebrow{color:#9b8cff;text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:bold}
-    h1{font-size:clamp(30px,6vw,48px);margin:13px 0}
-    h1 span{color:#9b8cff}
-    .intro{color:#aaa;line-height:1.7;max-width:570px;margin:0 auto}
-    .form-card{background:#11111e;border:1px solid #29283e;border-radius:18px;padding:30px}
-    .section-title{font-size:17px;margin:5px 0 20px}
-    .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-    .field{display:flex;flex-direction:column;gap:8px}
-    .full{grid-column:1/-1}
-    label{font-size:13px;color:#d5d4e3;font-weight:bold}
-    input{width:100%;padding:14px;background:#090914;border:1px solid #34334b;border-radius:9px;color:#fff;outline:none;font-size:14px}
-    input:focus{border-color:#927cff}
-    .divider{height:1px;background:#29283e;margin:28px 0}
-    .consent{display:flex;align-items:flex-start;gap:10px;margin-top:24px;color:#aaa;font-size:12px;line-height:1.6}
-    .consent input{width:auto;margin-top:3px}
-    .submit{width:100%;padding:16px;margin-top:25px;border:0;border-radius:10px;background:#8064ff;color:white;font-size:15px;font-weight:bold;cursor:pointer;transition:.2s}
-    .submit:hover{background:#967fff}
-    .submit:disabled{opacity:.5;cursor:wait}
-    .message{display:none;margin-top:20px;padding:15px;border-radius:9px;font-size:13px;line-height:1.6}
-    .message.success{display:block;background:#123522;color:#a8f2bd}
-    .message.error{display:block;background:#3a171c;color:#ffb5bd}
-    .footer{text-align:center;color:#666;font-size:11px;margin-top:25px}
-    @media(max-width:600px){body{padding:25px 13px}.form-card{padding:21px 17px}.fields{grid-template-columns:1fr}.full{grid-column:auto}}
-  </style>
+
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    background: #080812;
+    color: #fff;
+    min-height: 100vh;
+    padding: 35px 16px;
+  }
+
+  .container {
+    max-width: 760px;
+    margin: auto;
+  }
+
+  .brand {
+    text-align: center;
+    margin-bottom: 35px;
+  }
+
+  .eyebrow {
+    color: #9b8cff;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 12px;
+    font-weight: bold;
+  }
+
+  h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 13px 0;
+  }
+
+  h1 span {
+    color: #9b8cff;
+  }
+
+  .intro {
+    color: #aaa;
+    line-height: 1.7;
+    max-width: 570px;
+    margin: 0 auto;
+  }
+
+  .form-card {
+    background: #11111e;
+    border: 1px solid #29283e;
+    border-radius: 18px;
+    padding: 30px;
+  }
+
+  .section-title {
+    font-size: 17px;
+    margin: 5px 0 20px;
+  }
+
+  .fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    font-size: 13px;
+    color: #d5d4e3;
+    font-weight: bold;
+  }
+
+  input {
+    width: 100%;
+    padding: 14px;
+    background: #090914;
+    border: 1px solid #34334b;
+    border-radius: 9px;
+    color: #fff;
+    outline: none;
+    font-size: 14px;
+  }
+
+  input:focus {
+    border-color: #927cff;
+  }
+
+  .divider {
+    height: 1px;
+    background: #29283e;
+    margin: 28px 0;
+  }
+
+  .consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 24px;
+    color: #aaa;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .consent input {
+    width: auto;
+    margin-top: 3px;
+  }
+
+  .submit {
+    width: 100%;
+    padding: 16px;
+    margin-top: 25px;
+    border: 0;
+    border-radius: 10px;
+    background: #8064ff;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .2s;
+  }
+
+  .submit:hover {
+    background: #967fff;
+  }
+
+  .submit:disabled {
+    opacity: .5;
+    cursor: wait;
+  }
+
+  .message {
+    display: none;
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .message.success {
+    display: block;
+    background: #123522;
+    color: #a8f2bd;
+  }
+
+  .message.error {
+    display: block;
+    background: #3a171c;
+    color: #ffb5bd;
+  }
+
+  .footer {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    margin-top: 25px;
+  }
+
+  /* MODAL DE REGISTRO EXITOSO */
+
+  .modal-registro {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(2, 5, 18, .88);
+    backdrop-filter: blur(8px);
+  }
+
+  .modal-registro.activo {
+    display: flex;
+    animation: aparecerModal .3s ease;
+  }
+
+  .modal-registro-contenido {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 25px;
+    border: 1px solid rgba(126, 92, 255, .6);
+    border-radius: 22px;
+    background: linear-gradient(145deg, #17172d, #080d1c);
+    box-shadow: 0 0 45px rgba(112, 75, 255, .25);
+    text-align: center;
+    color: #fff;
+  }
+
+  .modal-icono {
+    font-size: 55px;
+    margin-bottom: 15px;
+  }
+
+  .modal-registro-contenido h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+  }
+
+  .modal-registro-contenido h3 {
+    color: #a58aff;
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+
+  .modal-registro-contenido p {
+    color: #cbd3e5;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .modal-registro-contenido button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 15px;
+    border: 0;
+    border-radius: 10px;
+    background: #7955ed;
+    color: #fff;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .modal-registro-contenido small {
+    display: block;
+    margin-top: 20px;
+    color: #8793ae;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  @keyframes aparecerModal {
+    from {
+      opacity: 0;
+      transform: scale(.92);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* RESPONSIVE */
+
+  @media (max-width: 600px) {
+    body {
+      padding: 25px 13px;
+    }
+
+    .form-card {
+      padding: 21px 17px;
+    }
+
+    .fields {
+      grid-template-columns: 1fr;
+    }
+
+    .full {
+      grid-column: auto;
+    }
+
+    .modal-registro-contenido {
+      padding: 30px 22px;
+    }
+
+    .modal-registro-contenido h2 {
+      font-size: 22px;
+    }
+  }
+</style>
+
 </head>
 <body>
   <main class="container">
@@ -128,5 +385,26 @@
   </main>
 
   <script src="/js/medios.js"></script>
+
+  <div id="modalRegistro" class="modal-registro">
+  <div class="modal-registro-contenido">
+    <div class="modal-icono">👽</div>
+    <h2>¡REGISTRO RECIBIDO!</h2>
+    <h3>¡YA ERES PARTE DEL COMIENZO!</h3>
+    <p>
+      Tu solicitud para THE BEGINNING CHAPTER 3
+      se envió correctamente.
+    </p>
+    <p>
+      Nuestro equipo revisará tus páginas y redes sociales.
+      ¡Pronto nos pondremos en contacto contigo!
+    </p>
+    <button type="button" id="cerrarModalRegistro">
+      ¡ENTENDIDO!
+    </button>
+    <small>COSMIC PASS · THE BEGINNING CHAPTER 3</small>
+  </div>
+</div>
+
 </body>
 </html>
