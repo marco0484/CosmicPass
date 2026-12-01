@@ -3,7 +3,7 @@
   ? "http://localhost:3000"
   : "https://www.cosmicpass.space";
 
-
+/*
 document.addEventListener("DOMContentLoaded", async () => {
   window.scrollTo(0, 0);
   initNavbar(); 
@@ -27,6 +27,34 @@ document.addEventListener("DOMContentLoaded", async () => {
     });
   });
 
+});
+*/
+
+document.addEventListener("DOMContentLoaded", async () => {
+  window.scrollTo(0, 0);
+  initNavbar();
+  initBotones();
+  initMisBoletos();
+  initModuloMedios();
+
+  if (document.querySelector(".cards")) {
+    await cargarEventos();
+    initBuscador();
+  }
+
+  const items = document.querySelectorAll(".legal-item");
+
+  items.forEach(item => {
+    const header = item.querySelector("h3");
+    if (!header) return;
+
+    header.addEventListener("click", () => {
+      items.forEach(i => {
+        if (i !== item) i.classList.remove("active");
+      });
+      item.classList.toggle("active");
+    });
+  });
 });
 
 function initNavbar() {
@@ -367,4 +395,161 @@ function initBuscador(){
       });
     }
   });
+}
+
+// =====================================================
+// MODULO DE MEDIOS
+// =====================================================
+
+// =====================================================
+// MODULO DE MEDIOS
+// =====================================================
+
+function initModuloMedios() {
+  const contenedor = document.getElementById("medios-container");
+
+  // Solo se ejecuta en la página de medios
+  if (!contenedor) return;
+
+  cargarMedios();
+
+  const formulario = document.getElementById("form-medio");
+
+  if (formulario) {
+    formulario.addEventListener("submit", guardarMedio);
+  }
+
+  const buscador = document.getElementById("buscar-medio");
+
+  if (buscador) {
+    buscador.addEventListener("input", () => {
+      const texto = buscador.value.toLowerCase();
+
+      document.querySelectorAll(".medio-card").forEach(card => {
+        card.style.display = card.textContent.toLowerCase().includes(texto)
+          ? ""
+          : "none";
+      });
+    });
+  }
+}
+
+async function cargarMedios() {
+  const contenedor = document.getElementById("medios-container");
+
+  if (!contenedor) return;
+
+  contenedor.innerHTML = "<p>Cargando medios...</p>";
+
+  try {
+    const respuesta = await fetch(`${API}/admin/medios`, {
+      credentials: "same-origin"
+    });
+
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok || !resultado.success) {
+      throw new Error(resultado.error || "No se pudieron cargar los medios.");
+    }
+
+    renderizarMedios(resultado.medios || []);
+
+  } catch (error) {
+    console.error("Error cargando medios:", error);
+    contenedor.innerHTML = `<p>${error.message}</p>`;
+  }
+}
+
+function renderizarMedios(medios) {
+  const contenedor = document.getElementById("medios-container");
+
+  if (!contenedor) return;
+
+  contenedor.innerHTML = "";
+
+  if (!medios.length) {
+    contenedor.innerHTML = "<p>No hay medios registrados.</p>";
+    return;
+  }
+
+  medios.forEach(medio => {
+    const card = document.createElement("div");
+    card.className = "medio-card";
+
+    const nombre = document.createElement("h3");
+    nombre.textContent = medio.nombre || "";
+
+    const responsable = document.createElement("p");
+    responsable.textContent = `Responsable: ${medio.responsable || ""}`;
+
+    card.appendChild(nombre);
+    card.appendChild(responsable);
+
+    if (medio.logo) {
+      const imagen = document.createElement("img");
+      imagen.src = medio.logo;
+      imagen.alt = medio.nombre || "Logo del medio";
+      card.appendChild(imagen);
+    }
+
+    const btnEliminar = document.createElement("button");
+    btnEliminar.textContent = "Eliminar";
+    btnEliminar.addEventListener("click", () => eliminarMedio(medio.id));
+
+    card.appendChild(btnEliminar);
+    contenedor.appendChild(card);
+  });
+}
+
+async function guardarMedio(e) {
+  e.preventDefault();
+
+  const formulario = e.currentTarget;
+  const datos = new FormData(formulario);
+
+  try {
+    const respuesta = await fetch(`${API}/admin/medios`, {
+      method: "POST",
+      credentials: "same-origin",
+      body: datos
+    });
+
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok || !resultado.success) {
+      throw new Error(resultado.error || "No se pudo guardar el medio.");
+    }
+
+    formulario.reset();
+    await cargarMedios();
+
+    alert("Medio registrado correctamente.");
+
+  } catch (error) {
+    console.error("Error guardando medio:", error);
+    alert(error.message);
+  }
+}
+
+async function eliminarMedio(id) {
+  if (!confirm("¿Deseas eliminar este medio?")) return;
+
+  try {
+    const respuesta = await fetch(`${API}/admin/medios/${id}`, {
+      method: "DELETE",
+      credentials: "same-origin"
+    });
+
+    const resultado = await respuesta.json();
+
+    if (!respuesta.ok || !resultado.success) {
+      throw new Error(resultado.error || "No se pudo eliminar el medio.");
+    }
+
+    await cargarMedios();
+
+  } catch (error) {
+    console.error("Error eliminando medio:", error);
+    alert(error.message);
+  }
 }

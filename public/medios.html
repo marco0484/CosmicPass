@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medios | Cosmic Pass</title>
+    <link rel="stylesheet" href="medios.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="medios-container">
+
+    <header class="page-header">
+        <div>
+            <span class="eyebrow">COSMIC PASS / ADMINISTRACIÓN</span>
+            <h1>Medios</h1>
+            <p>Administra los medios de comunicación registrados en Cosmic Pass.</p>
+        </div>
+
+        <button class="btn-primary" id="btnNuevo">
+            <span>＋</span> Registrar medio
+        </button>
+    </header>
+
+    <section class="stats-grid">
+        <div class="stat-card">
+            <span>Total de medios</span>
+            <strong id="totalMedios">0</strong>
+            <small>Medios registrados</small>
+        </div>
+
+        <div class="stat-card">
+            <span>Con logo</span>
+            <strong id="mediosLogo">0</strong>
+            <small>Identidad visual registrada</small>
+        </div>
+    </section>
+
+    <section class="toolbar">
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="search" id="buscarMedio" placeholder="Buscar medio...">
+        </div>
+    </section>
+
+    <section id="listaMedios" class="medios-grid">
+        <div class="loading">Cargando medios...</div>
+    </section>
+
+</div>
+
+<!-- MODAL REGISTRO -->
+
+<div class="modal-overlay" id="modalMedio">
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <span class="eyebrow">CATÁLOGO GENERAL</span>
+                <h2>Registrar medio</h2>
+                <p>Ingresa los datos del medio de comunicación.</p>
+            </div>
+
+            <button class="btn-close" id="btnCerrar">×</button>
+        </div>
+
+        <form id="formMedio">
+
+            <div class="form-group">
+                <label for="nombre">Nombre del medio *</label>
+                <input type="text" id="nombre" maxlength="150"
+                       placeholder="Ej. Rave Life" required>
+            </div>
+
+            <div class="form-group">
+                <label for="responsable">Responsable *</label>
+                <input type="text" id="responsable" maxlength="150"
+                       placeholder="Nombre del responsable" required>
+            </div>
+
+            <div class="form-group">
+                <label>Logo del medio</label>
+
+                <label class="upload-area" for="logo">
+                    <input type="file" id="logo"
+                           accept="image/png,image/jpeg,image/webp">
+
+                    <img id="logoPreview" class="logo-preview" alt="Vista previa">
+
+                    <div id="uploadPlaceholder">
+                        <span class="upload-icon">↑</span>
+                        <strong>Seleccionar logo</strong>
+                        <small>PNG, JPG o WEBP · Máximo 3 MB</small>
+                    </div>
+                </label>
+            </div>
+
+            <div class="form-divider">
+                <span>REDES SOCIALES</span>
+            </div>
+
+            <div class="form-group">
+                <label for="instagram">Instagram</label>
+                <input type="url" id="instagram"
+                       placeholder="https://instagram.com/">
+            </div>
+
+            <div class="form-group">
+                <label for="facebook">Facebook</label>
+                <input type="url" id="facebook"
+                       placeholder="https://facebook.com/">
+            </div>
+
+            <div class="form-group">
+                <label for="tiktok">TikTok</label>
+                <input type="url" id="tiktok"
+                       placeholder="https://tiktok.com/@">
+            </div>
+
+            <div class="form-group">
+                <label for="web">Sitio web</label>
+                <input type="url" id="web"
+                       placeholder="https://www.ejemplo.com">
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="btn-secondary" id="btnCancelar">
+                    Cancelar
+                </button>
+
+                <button type="submit" class="btn-primary" id="btnGuardar">
+                    Registrar medio
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- NOTIFICACIONES -->
+
+<div id="notificacion" class="notification"></div>
+
+<script src="medios.js"></script>
+</body>
+</html>
