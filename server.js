@@ -4888,8 +4888,7 @@ if (eventoError || !evento) {
   return res.sendStatus(200);
 }
 
-
-/* TT */
+/*
 
     const ticketToken = crypto.randomUUID();
 
@@ -4909,6 +4908,56 @@ if (eventoError || !evento) {
           ticket_type_id: ticketInfo.id,
           ticket_token: ticketToken
                 }]);
+                */
+
+                const ticketToken = crypto.randomUUID();
+
+const ticketTokens = Array.from(
+  { length: cantidad },
+  (_, indice) => indice === 0
+    ? ticketToken
+    : crypto.randomUUID()
+);
+
+const montoTotal = Number(pago.transaction_amount);
+const montoIndividual = Number((montoTotal / cantidad).toFixed(2));
+
+const registrosTickets = ticketTokens.map((token, indice) => ({
+  evento_id: ticketInfo.id_evento,
+  nombre_cliente: pago.metadata?.nombre || "Cliente Mercado Pago",
+  correo: pago.metadata?.correo || pago.payer?.email || null,
+  telefono: pago.metadata?.telefono || null,
+  cantidad: 1,
+  monto: indice === cantidad - 1
+    ? Number((montoTotal - montoIndividual * (cantidad - 1)).toFixed(2))
+    : montoIndividual,
+  metodo_pago: "MERCADO_PAGO",
+  payment_id: indice === 0 ? String(pago.id) : null,
+  payment_status: pago.status,
+  fecha_pago: new Date(),
+  ticket_type_id: ticketInfo.id,
+  ticket_token: token
+}));
+
+
+console.log("CANTIDAD RECIBIDA:", cantidad);
+console.log("TOKENS GENERADOS:", ticketTokens.length);
+console.log("REGISTROS PREPARADOS:", registrosTickets.length);
+
+const { data: ticketsInsertados, error: insertError } = await supabase
+  .from("tickets")
+  .insert(registrosTickets)
+  .select("id, ticket_token, payment_id, cantidad");
+
+if (insertError) {
+  console.error("ERROR INSERTANDO TICKETS:", insertError);
+  throw insertError;
+}
+
+console.log("REGISTROS INSERTADOS:", ticketsInsertados?.length);
+console.log("TICKETS INSERTADOS:", ticketsInsertados);
+
+
 
     if (insertError) {
       console.error("ERROR INSERTANDO TICKET:");
@@ -4954,10 +5003,15 @@ try {
   // GENERAR UN QR POR CADA BOLETO COMPRADO
 const boletosPDF = [];
 
+/*
 for (let indiceBoleto = 0; indiceBoleto < cantidad; indiceBoleto++) {
   const tokenBoleto = indiceBoleto === 0
     ? ticketToken
     : crypto.randomUUID();
+*/
+
+for (let indiceBoleto = 0; indiceBoleto < cantidad; indiceBoleto++) {
+  const tokenBoleto = ticketTokens[indiceBoleto];
 
   const qrBoleto = await QRCode.toDataURL(tokenBoleto, {
     width: 300,
