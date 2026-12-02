@@ -28,17 +28,17 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!formulario.reportValidity()) return;
 
     const datos = {
-      nombre: document.getElementById("nombre").value.trim(),
-      responsable: document.getElementById("responsable").value.trim(),
-      email: document.getElementById("email").value.trim(),
-      telefono: document.getElementById("telefono").value.trim(),
-      redes_sociales: {
-        instagram: document.getElementById("instagram").value.trim(),
-        facebook: document.getElementById("facebook").value.trim(),
-        tiktok: document.getElementById("tiktok").value.trim(),
-        web: document.getElementById("web").value.trim()
-      }
-    };
+                    nombre:        document.getElementById("nombre").value.trim(),
+                    responsable:   document.getElementById("responsable").value.trim(),
+                    email:         document.getElementById("email").value.trim(),
+                    telefono:      document.getElementById("telefono").value.trim(),
+                    redes_sociales: {
+                    instagram:     document.getElementById("instagram").value.trim(),
+                    facebook:      document.getElementById("facebook").value.trim(),
+                    tiktok:        document.getElementById("tiktok").value.trim(),
+                    web:           document.getElementById("web").value.trim()
+                   }
+                   };
 
     boton.disabled = true;
     boton.textContent = "ENVIANDO REGISTRO...";
