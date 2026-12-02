@@ -507,7 +507,7 @@ if (agotado) {
   div.setAttribute("aria-disabled", "true");
 }
 
-/*
+
   div.innerHTML = `
  <div>
   <h3> ${ticket.tipo_ticket}</h3>
@@ -533,24 +533,6 @@ if (agotado) {
       : `$${ticket.precio}`
   }
 </div>
-`;
-*/
-
-div.innerHTML = `
- <div>
-  <h3>${ticket.tipo_ticket}</h3>
-  <p>${ticket.desc_ticket || ""}</p>
-  ${
-    agotado
-      ? `<span class="ticket-mini-info ticket-sold-out">SOLD OUT</span>`
-      : `
-        ${
-          ticket.fecha_fin
-            ? `<span class="ticket-mini-info">Hasta ${formatDate(ticket.fecha_fin)}</span>`
-            : ""
-        }
-      `
-  }
 `;
 
 
