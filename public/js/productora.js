@@ -109,10 +109,10 @@ function renderEvents(eventos) {
 
     card.innerHTML = `
       <img
-        src="${evento.image}"
+        src="${evento.image?.startsWith('http') ? evento.image : '/' + String(evento.image || '').replace(/^\/+/, '')}"
         alt="${evento.name}"
         loading="lazy"
-      >
+        >
       <div class="info">
         <h3>${evento.name}</h3>
         <p>📍 ${evento.city || "México"}</p>
