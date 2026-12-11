@@ -343,12 +343,33 @@ cover.src =
 
   if (logo) {
 
-    logo.src =
-  (eventos?.[0]?.logo
-    ? `/${eventos[0].logo}`
-    : data.logo
-      ? `/${data.logo}`
-      : "");
+const parseLocalDate = (value) => {
+  if (!value) return null;
+  const [year, month, day] = String(value).substring(0, 10).split("-").map(Number);
+  if (!year || !month || !day) return null;
+  return new Date(year, month - 1, day);
+};
+
+const hoy = new Date();
+hoy.setHours(0, 0, 0, 0);
+
+const eventoActual = (eventos || [])
+  .filter(evento => {
+    const fechaFin = parseLocalDate(evento.event_end_date || evento.event_date);
+    return fechaFin && fechaFin >= hoy;
+  })
+  .sort((a, b) =>
+    String(a.event_date || "").substring(0, 10)
+      .localeCompare(String(b.event_date || "").substring(0, 10))
+  )[0];
+
+const rutaCover = eventoActual?.image || data.cover || "";
+
+cover.src = rutaCover
+  ? (rutaCover.startsWith("http")
+      ? rutaCover
+      : `/${rutaCover.replace(/^\/+/, "")}`)
+  : "";
 
     logo.onerror = () => {
       logo.style.display = "none";
