@@ -23,9 +23,16 @@
 <a href="/" class="logo" id="productoraLogo"></a>
   <button class="btn-back" onclick="history.back()">  ⬅ Volver </button>
 </nav>
+
 <section class="producer-hero">
+  <div class="producer-cover-wrap">
+    <img id="producer-cover" alt="Portada de la productora">
+    <div class="producer-cover-overlay"></div>
+  </div>
+
   <div class="hero-content">
     <div class="hero-inner">
+      <span class="producer-eyebrow">PRODUCTORA OFICIAL · COSMIC PASS</span>
 
       <img
         id="producer-logo"
@@ -33,12 +40,25 @@
         alt="Logo de la productora"
       >
 
-      <h1 id="producer-name"> Cargando... </h1>
-      <div id="producer-tag">       </div> <!-- Dynamic menus -->
+      <h1 id="producer-name">Cargando...</h1>
+      <div id="producer-tag"></div>
 
+      <div class="producer-hero-actions">
+        <button
+          class="producer-main-cta"
+          onclick="document.querySelector('.producer-events-section').scrollIntoView({behavior:'smooth'})"
+        >
+          <span>Explorar eventos</span>
+          <span>↗</span>
+        </button>
+        <span class="producer-hero-caption">Vive la experiencia. Asegura tu acceso.</span>
+      </div>
     </div>
   </div>
+
+  <div class="producer-scroll-indicator">SCROLL PARA DESCUBRIR <span>↓</span></div>
 </section>
+
 
 <section class="producer-events-section">
   <span class="section-kicker"> EVENTOS </span>
