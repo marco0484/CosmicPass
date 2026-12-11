@@ -3,33 +3,6 @@
   ? "http://localhost:3000"
   : "https://www.cosmicpass.space";
 
-/*
-document.addEventListener("DOMContentLoaded", async () => {
-  window.scrollTo(0, 0);
-  initNavbar(); 
-  initBotones();
-  initMisBoletos();  
-  if (document.querySelector(".cards")) {
-    await cargarEventos();
-    initBuscador();
-  }
-
-  const items = document.querySelectorAll(".legal-item");
-
-  items.forEach(item => {
-    const header = item.querySelector("h3");
-    if (!header) return;
-    header.addEventListener("click", () => {
-      items.forEach(i => {
-        if (i !== item) i.classList.remove("active");
-      });
-      item.classList.toggle("active");
-    });
-  });
-
-});
-*/
-
 document.addEventListener("DOMContentLoaded", async () => {
   window.scrollTo(0, 0);
   initNavbar();
@@ -395,5 +368,29 @@ function initBuscador(){
     }
   });
 }
+
+const developerModal = document.getElementById("developerModal");
+const openDeveloper = document.getElementById("openDeveloper");
+const closeDeveloper = document.getElementById("closeDeveloper");
+
+openDeveloper.addEventListener("click", () => {
+  developerModal.classList.add("active");
+});
+
+closeDeveloper.addEventListener("click", () => {
+  developerModal.classList.remove("active");
+});
+
+developerModal.addEventListener("click", (e) => {
+  if (e.target === developerModal) {
+    developerModal.classList.remove("active");
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    developerModal.classList.remove("active");
+  }
+});
 
 
