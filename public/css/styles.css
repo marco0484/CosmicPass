@@ -1137,13 +1137,6 @@ footer{
   border-top:1px solid rgba(255,255,255,0.08);
 }
 
-.social-icons{
-  display:flex;
-  justify-content:center;
-  gap:18px;
-  flex-wrap:wrap;
-}
-
 .social-icons a{
   width:48px;
   height:48px;
@@ -2000,23 +1993,6 @@ footer{
 .ticket-meta-item strong{
   font-size:.95rem;
   color:#fff;
-}
-
-
-.section-kicker{
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  margin:0 auto 24px;
-  padding:12px 28px;
-  border-radius:999px;
-  background:rgba(0,229,255,.05);
-  border:1px solid rgba(0,229,255,.15);
-  color:#7ef9ff;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:4px;
-  text-transform:uppercase;
 }
 
 .tickets-page {
@@ -3674,10 +3650,6 @@ section{
   }
 
     .fees-grid{
-    grid-template-columns:1fr;
-  }
-
-  .dashboard-main{
     grid-template-columns:1fr;
   }
 
