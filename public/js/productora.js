@@ -38,135 +38,112 @@ function formatDate(date) {
 
 function renderEvents(eventos) {
   const container = document.getElementById("producer-events");
+  const pastContainer = document.querySelector(".past-cards");
+
   if (!container) return;
 
   container.innerHTML = "";
+  if (pastContainer) pastContainer.innerHTML = "";
 
-  if (!eventos.length) {
+  if (!eventos || !eventos.length) {
     container.innerHTML = "<p>No hay eventos disponibles</p>";
     return;
   }
 
-const today = new Date();
+  const parseDate = (value) => {
+    if (!value) return null;
+    const [year, month, day] = String(value).substring(0, 10).split("-").map(Number);
+    if (!year || !month || !day) return null;
+    return new Date(year, month - 1, day);
+  };
 
-today.setHours(0,0,0,0);
+  const formatEventDate = (inicio, fin) => {
+    const start = parseDate(inicio);
+    const end = parseDate(fin) || start;
 
-const activeEvents = eventos.filter(e => {
+    if (!start) return "Fecha por confirmar";
 
-  const eventDate = new Date(
-    e.event_date ||
-    e.date ||
-    e.fecha
-  );
+    const options = { day: "numeric", month: "long", year: "numeric" };
 
-  eventDate.setHours(0,0,0,0);
+    if (start.getTime() === end.getTime()) {
+      return start.toLocaleDateString("es-MX", options);
+    }
 
-  return eventDate >= today;
+    if (start.getMonth() === end.getMonth() &&
+        start.getFullYear() === end.getFullYear()) {
+      return `${start.getDate()} – ${end.toLocaleDateString("es-MX", options)}`;
+    }
 
-});
+    return `${start.toLocaleDateString("es-MX", options)} – ${end.toLocaleDateString("es-MX", options)}`;
+  };
 
-const pastEvents = eventos.filter(e => {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
 
-  const eventDate = new Date(
-    e.event_date ||
-    e.date ||
-    e.fecha
-  );
+  const activeEvents = [];
+  const pastEvents = [];
 
-  eventDate.setHours(0,0,0,0);
+  eventos.forEach(evento => {
+    if (Number(evento.ind_activo) === 3) return;
 
-  return eventDate < today;
+    const inicio = parseDate(evento.event_date || evento.date || evento.fecha);
+    const fin = parseDate(evento.event_end_date) || inicio;
 
-});
+    if (!inicio) {
+      activeEvents.push(evento);
+      return;
+    }
 
-activeEvents.forEach(evento => {
+    if (fin >= today) {
+      activeEvents.push(evento);
+    } else {
+      pastEvents.push(evento);
+    }
+  });
 
-  const card = document.createElement("div");
+  const createCard = (evento, isPast = false) => {
+    const card = document.createElement("div");
+    card.classList.add("event-card");
 
-  card.classList.add("event-card");
+    if (isPast) card.classList.add("past-event-card");
 
-card.innerHTML = `
-
-    <img
-      src="/${evento.image}"
-      alt="${evento.name}"
-      loading="lazy"
-    >
-
-    <div class="info">
-      <h3>${evento.name}</h3>
-      <p> 📍 ${evento.city || "México"} </p>
-      <p>
-        📅 ${formatDate(
-          evento.event_date ||
-          evento.date ||
-          evento.fecha
-        )}
-      </p>
-
-      <p class="price">
-        $${evento.price}
-      </p>
-
-      <button
-        onclick="
-          openTicketModal(
-            '${evento.name}',
-            ${evento.id}
-          )
-        "
+    card.innerHTML = `
+      <img
+        src="${evento.image}"
+        alt="${evento.name}"
+        loading="lazy"
       >
-
-        ${
-          Number(evento.price) === 0
-            ? "Free Access"
-            : "Pagar Mi Ticket"
-        }
-      </button>
-    </div>
-  `;
-
-  container.appendChild(card);
-
-});
-
-const pastContainer = document.querySelector( ".producer-past-events .past-cards" );
-
-if(pastContainer){
-  pastContainer.innerHTML = "";
-  pastEvents.forEach(evento => {
-
-    const card =
-        document.createElement("div");
-        card.classList.add("event-card");
-        card.classList.add("past-event-card");
-        card.innerHTML = `
-
-<img
-  src="/${evento.image}"
-  alt="${evento.name}"
-  loading="lazy"
->
-
       <div class="info">
         <h3>${evento.name}</h3>
-        <p> 📍 ${evento.city || "México"} </p>
-        <p>
-          📅 ${formatDate(
-            evento.event_date ||
-            evento.date ||
-            evento.fecha
-          )}
-        </p>
-        <span class="past-label"> Evento finalizado </span>
+        <p>📍 ${evento.city || "México"}</p>
+        <p>📅 ${formatEventDate(evento.event_date, evento.event_end_date)}</p>
+        ${
+          isPast
+            ? `<span class="past-label">Evento finalizado</span>`
+            : `
+              <p class="price">$${evento.price}</p>
+              <button onclick="openTicketModal('${evento.name}', ${evento.id})">
+                ${Number(evento.price) === 0 ? "Free Access" : "Pagar Mi Ticket"}
+              </button>
+            `
+        }
       </div>
     `;
 
-    pastContainer.appendChild(card);
+    return card;
+  };
 
+  activeEvents.forEach(evento => {
+    container.appendChild(createCard(evento));
+  });
+
+  pastEvents.forEach(evento => {
+    if (pastContainer) {
+      pastContainer.appendChild(createCard(evento, true));
+    }
   });
 }
-}
+
 
 function renderFeatures(features) {
 
