@@ -337,9 +337,27 @@ cover.src =
     };
 
   }
+  
+const logo = document.getElementById("producer-logo");
 
-  const logo =
-    document.getElementById("producer-logo");
+if (logo) {
+  const rutaLogo =
+    data.logo ||
+    eventos?.find(evento => evento.logo)?.logo ||
+    "";
+
+  logo.style.display = "";
+
+  logo.src = rutaLogo
+    ? (rutaLogo.startsWith("http")
+        ? rutaLogo
+        : `/${rutaLogo.replace(/^\/+/, "")}`)
+    : "";
+
+  logo.onerror = () => {
+    logo.style.display = "none";
+  };
+}
 
   if (logo) {
 
