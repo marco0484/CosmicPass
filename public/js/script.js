@@ -158,8 +158,157 @@ async function cargarEventos() {
   catch (error) { console.error(error);}
 }
 
-function renderEventos(lista){
-  const container     = document.querySelector(".cards");
+
+function formatearRangoEvento(evento) {
+  const inicio = obtenerFechaEvento(evento.event_date);
+  const fin = obtenerFechaEvento(
+    evento.event_end_date || evento.end_date || evento.event_date
+  );
+
+  if (!inicio) return "Fecha por confirmar";
+
+  const opciones = {
+    day: "numeric",
+    month: "long",
+    year: "numeric"
+  };
+
+  if (!fin || inicio.getTime() === fin.getTime()) {
+    return inicio.toLocaleDateString("es-MX", opciones).toUpperCase();
+  }
+
+  const mismoMes =
+    inicio.getMonth() === fin.getMonth() &&
+    inicio.getFullYear() === fin.getFullYear();
+
+  const mismoAnio =
+    inicio.getFullYear() === fin.getFullYear();
+
+  if (mismoMes) {
+    return `${inicio.getDate()} – ${fin.toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    })}`.toUpperCase();
+  }
+
+  if (mismoAnio) {
+    const fechaInicio = inicio.toLocaleDateString("es-MX", {
+      day: "numeric",
+      month: "long"
+    });
+
+    const fechaFin = fin.toLocaleDateString("es-MX", opciones);
+
+    return `${fechaInicio} – ${fechaFin}`.toUpperCase();
+  }
+
+  return `${inicio.toLocaleDateString("es-MX", opciones)} – ${fin.toLocaleDateString("es-MX", opciones)}`.toUpperCase();
+}
+
+
+
+function obtenerFechaEvento(fecha) {
+    if (!fecha) return null;
+
+    const valor = String(fecha).substring(0, 10);
+    const [year, month, day] = valor.split("-").map(Number);
+
+    if (!year || !month || !day) return null;
+
+    return new Date(year, month - 1, day);
+}
+
+function formatearRangoEvento(evento) {
+    const inicio = obtenerFechaEvento(
+        evento.event_date || evento.date || evento.fecha
+    );
+
+    const fin = obtenerFechaEvento(
+        evento.event_end_date || evento.end_date || evento.event_date || evento.date || evento.fecha
+    );
+
+    if (!inicio) return "Fecha por confirmar";
+
+    const opciones = {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+    };
+
+    if (!fin || inicio.getTime() === fin.getTime()) {
+        return inicio.toLocaleDateString("es-MX", opciones).toUpperCase();
+    }
+
+    const mismoMes =
+        inicio.getMonth() === fin.getMonth() &&
+        inicio.getFullYear() === fin.getFullYear();
+
+    const mismoAnio = inicio.getFullYear() === fin.getFullYear();
+
+    if (mismoMes) {
+        return `${inicio.getDate()} – ${fin.toLocaleDateString("es-MX", opciones)}`.toUpperCase();
+    }
+
+    if (mismoAnio) {
+        const fechaInicio = inicio.toLocaleDateString("es-MX", {
+            day: "2-digit",
+            month: "long"
+        });
+
+        const fechaFin = fin.toLocaleDateString("es-MX", opciones);
+
+        return `${fechaInicio} – ${fechaFin}`.toUpperCase();
+    }
+
+    return `${inicio.toLocaleDateString("es-MX", opciones)} – ${fin.toLocaleDateString("es-MX", opciones)}`.toUpperCase();
+}
+
+
+function formatearRangoEvento(evento) {
+  const inicio = obtenerFechaEvento(
+    evento.event_date || evento.date || evento.fecha
+  );
+
+  const fin = obtenerFechaEvento(
+    evento.event_end_date || evento.end_date || evento.event_date || evento.date || evento.fecha
+  );
+
+  if (!inicio) return "Fecha por confirmar";
+
+  if (!fin || inicio.getTime() === fin.getTime()) {
+    return inicio.toLocaleDateString("es-MX", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    }).toUpperCase();
+  }
+
+  const mismoMes =
+    inicio.getMonth() === fin.getMonth() &&
+    inicio.getFullYear() === fin.getFullYear();
+
+  if (mismoMes) {
+    return `${inicio.getDate()} – ${fin.toLocaleDateString("es-MX", {
+      day: "2-digit",
+      month: "long",
+      year: "numeric"
+    })}`.toUpperCase();
+  }
+
+  return `${inicio.toLocaleDateString("es-MX", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  })} – ${fin.toLocaleDateString("es-MX", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
+  })}`.toUpperCase();
+}
+
+function renderEventos(lista) {
+  const container = document.querySelector(".cards");
   const pastContainer = document.querySelector(".past-cards");
 
   if (!container) return;
@@ -170,70 +319,52 @@ function renderEventos(lista){
     pastContainer.innerHTML = "";
   }
 
-const now = new Date();
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
 
-const activeEvents =
-  lista.filter(e => {
+  const activeEvents = lista.filter(evento => {
+    const fechaFin = obtenerFechaEvento(
+      evento.event_end_date ||
+      evento.end_date ||
+      evento.event_date ||
+      evento.date ||
+      evento.fecha
+    );
 
-    const eventDate =
-      new Date(
-        e.event_date ||
-        e.date ||
-        e.fecha
-      );
-
-    return eventDate >= now;
-
+    return fechaFin && fechaFin >= now;
   });
 
-const pastEvents =
-  lista.filter(e => {
+  const pastEvents = lista.filter(evento => {
+    const fechaFin = obtenerFechaEvento(
+      evento.event_end_date ||
+      evento.end_date ||
+      evento.event_date ||
+      evento.date ||
+      evento.fecha
+    );
 
-    const eventDate =
-      new Date(
-        e.event_date ||
-        e.date ||
-        e.fecha
-      );
-
-    return eventDate < now;
-
+    return fechaFin && fechaFin < now;
   });
 
+  // EVENTOS PRÓXIMOS
   activeEvents.forEach(evento => {
-
-    const card =
-      document.createElement("div");
-
+    const card = document.createElement("div");
     card.classList.add("card");
 
-    const fecha =
-      new Date(evento.event_date);
-
-    const fechaFormateada =
-      fecha.toLocaleDateString("es-MX", {
-        day: "2-digit",
-        month: "long",
-        year: "numeric"
-      });
+    const fechaFormateada = formatearRangoEvento(evento);
 
     card.innerHTML = `
-
       <div class="card-content">
-
         <div class="card-text">
-
           <h3>
             ${evento.name}
-
             <span class="by">
               by: ${evento.productora_name}
             </span>
           </h3>
 
           <p>
-            ${evento.city}
-            - ${fechaFormateada}
+            ${evento.city} - ${fechaFormateada}
           </p>
 
           <p>
@@ -245,96 +376,73 @@ const pastEvents =
           </p>
 
           <button class="btn-card">
-
             ${
               Number(evento.price) === 0
                 ? "Obtener Ticket"
                 : "Comprar Ticket"
             }
-
           </button>
-
         </div>
 
         <div class="card-img-container">
-
-          <img 
-            src="${evento.image}" 
-            alt="${evento.name}" 
+          <img
+            src="${evento.image}"
+            alt="${evento.name}"
             class="card-img"
             loading="lazy"
           >
         </div>
       </div>
     `;
-card.addEventListener("click", () => { window.location.href = `/productora/${evento.desc_slug}`;});
-    container.appendChild(card);
 
+    card.addEventListener("click", () => {
+      window.location.href = `/productora/${evento.desc_slug}`;
+    });
+
+    container.appendChild(card);
   });
 
-
-  if(pastContainer){
-
+  // EVENTOS PASADOS
+  if (pastContainer) {
     pastEvents.forEach(evento => {
-
       const card = document.createElement("div");
-      card.classList.add("card");
-      card.classList.add("past-event-card");
-      const fecha = new Date(evento.event_date);
+      card.classList.add("card", "past-event-card");
 
-      const fechaFormateada =
-        fecha.toLocaleDateString("es-MX", {
-          day: "2-digit",
-          month: "long",
-          year: "numeric"
-        });
+      const fechaFormateada = formatearRangoEvento(evento);
 
       card.innerHTML = `
-
         <div class="card-content">
-
           <div class="card-text">
-
             <h3>
               ${evento.name}
-
               <span class="by">
                 by: ${evento.productora_name}
               </span>
             </h3>
 
             <p>
-              ${evento.city}
-              - ${fechaFormateada}
+              ${evento.city} - ${fechaFormateada}
             </p>
 
             <span class="past-label">
               Evento finalizado
             </span>
-
           </div>
 
           <div class="card-img-container">
-
-            <img 
-              src="${evento.image}" 
-              alt="${evento.name}" 
+            <img
+              src="${evento.image}"
+              alt="${evento.name}"
               class="card-img"
               loading="lazy"
             >
-
           </div>
-
         </div>
-
       `;
 
       pastContainer.appendChild(card);
-
     });
-
   }
-
 }
 
 function initBuscador(){
