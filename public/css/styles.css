@@ -1573,43 +1573,6 @@ footer{
   width:100%;
 }
 
-.feature-header-card{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
-  min-height:52px;
-  padding:14px 20px;
-  border-radius:18px;
-  background:
-  rgba(255,255,255,0.05);
-  border:
-  1px solid rgba(0,229,255,0.18);
-  backdrop-filter:
-  blur(14px);
-  box-shadow:
-  0 8px 24px rgba(0,229,255,0.08);
-  transition:
-  transform .25s ease,
-  box-shadow .25s ease,
-  border-color .25s ease;
-  color:#e8fdff;
-  font-size:14px;
-  font-weight:600;
-  line-height:1.4;
-  text-align:center;
-  max-width:100%;
-}
-
-.feature-header-card:hover{
-  transform:
-  translateY(-3px);
-  border-color:
-  rgba(0,229,255,0.4);
-  box-shadow:
-  0 12px 30px rgba(0,229,255,0.18);
-}
-
 .feature-header-card .icon{
   display:flex;
   align-items:center;
