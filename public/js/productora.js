@@ -145,135 +145,68 @@ function renderEvents(eventos) {
 }
 
 
-function renderFeatures(features) {
 
+function renderFeatures(features = []) {
+  const lista = Array.isArray(features) ? features : [];
+
+  // CARACTERÍSTICAS DE PRODUCTORA
   const tag = document.getElementById("producer-tag");
 
   if (tag) {
     tag.innerHTML = "";
 
-const headers = features.filter(f => Number(f.level) === 1);
+    const headers = lista.filter(f => Number(f.level) === 1);
 
+    headers.forEach(header => {
+      const div = document.createElement("div");
+      div.className = "feature-header-card";
 
-headers.forEach(header => {
+      const nombre = String(header.name || "").trim();
 
-  const div = document.createElement("div");
-  div.classList.add("feature-header-card");
+      if (header.icon && String(header.icon).trim()) {
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = header.icon;
+        div.appendChild(icon);
+      }
 
-  div.innerHTML = `
-    <span class="icon">${header.icon || ""}</span>
-    <span class="text">${header.name}</span>
-  `;
+      const text = document.createElement("span");
+      text.className = "text";
+      text.textContent = nombre;
 
-  const nombreFeature = String(header.name || "")
-    .trim()
-    .toLowerCase();
-
-  // RPs autorizados: conserva la navegación actual
-  if (
-    Number(header.id_features) === 10 ||
-    nombreFeature === "rps autorizados"
-  ) {
-    div.style.cursor = "pointer";
-
-    div.addEventListener("click", () => {
-      window.location.href =
-        `/rps_publicos.html?productora=${encodeURIComponent(slug)}`;
+      div.appendChild(text);
+      tag.appendChild(div);
     });
   }
 
-  // Eventos Pasados: desplaza hasta la sección correspondiente
-  if (nombreFeature.includes("eventos pasados")) {
-    div.style.cursor = "pointer";
-
-    div.addEventListener("click", () => {
-  window.location.href =
-    `/eventos-pasados.html?productora=${encodeURIComponent(slug)}`;
-});
-  }
-
-  
-  // Mercancía: abre la tienda de la productora
-  if (nombreFeature.includes("mercancía") ||
-      nombreFeature.includes("mercancia")) {
-    div.style.cursor = "pointer";
-
-    div.addEventListener("click", () => {
-      window.location.href =
-        `/mercancia.html?productora=${encodeURIComponent(slug)}`;
-    });
-  }
-
-  // Talleres: abre los talleres de la productora
-  if (nombreFeature.includes("talleres")) {
-    div.style.cursor = "pointer";
-
-    div.addEventListener("click", () => {
-      window.location.href =
-        `/talleres.html?productora=${encodeURIComponent(slug)}`;
-    });
-  }
-
-
-
-
-  // Apoyando Patitas
-  const idFeaturePatitas = Number(
-    header.id_features ?? header.id_feature ?? header.id
-  );
-
-  const nombrePatitas = nombreFeature
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-
-  if (
-    idFeaturePatitas === 30 ||
-    nombrePatitas.includes("apoyando patitas")
-  ) {
-    div.style.cursor = "pointer";
-    div.style.pointerEvents = "auto";
-
-    div.addEventListener("click", function () {
-      window.location.assign(
-        "/apoyando-patitas.html?productora=" +
-        encodeURIComponent(slug || "")
-      );
-    });
-  }
-
-
-
-  tag.appendChild(div);
-});
-
-  }
-
+  // BADGES
   const badgesContainer = document.querySelector(".badges");
 
   if (badgesContainer) {
     badgesContainer.innerHTML = "";
 
-const badges = features.filter(f => Number(f.level) === 2);
+    const badges = lista.filter(f => Number(f.level) === 2);
 
     badges.forEach(f => {
       const span = document.createElement("span");
-      span.textContent = `${f.icon || ""} ${f.name}`;
+      span.textContent = `${f.icon || ""} ${f.name || ""}`.trim();
       badgesContainer.appendChild(span);
     });
   }
 
-
+  // LINEUP
   const trustContainer = document.querySelector(".trust-grid");
 
   if (trustContainer) {
     trustContainer.innerHTML = "";
 
-const trust = features
-  .filter(f => Number(f.level) === 3)
-  .sort((a, b) =>
-    Number(a.subnivel ?? 3) - Number(b.subnivel ?? 3) ||
-    Number(a.id_features ?? 0) - Number(b.id_features ?? 0)
-  );
+    const trust = lista
+      .filter(f => Number(f.level) === 3)
+      .sort((a, b) =>
+        Number(a.subnivel ?? 3) - Number(b.subnivel ?? 3) ||
+        Number(a.id_features ?? 0) - Number(b.id_features ?? 0)
+      );
+
     trust.forEach(f => {
       const div = document.createElement("div");
       div.classList.add("trust-item");
@@ -282,6 +215,7 @@ const trust = features
 
       if (rutaImagen) {
         const imagen = document.createElement("img");
+
         imagen.classList.add("trust-item-image");
         imagen.alt = f.name || "DJ";
 
@@ -298,12 +232,13 @@ const trust = features
 
       const titulo = document.createElement("h3");
       titulo.textContent = f.name || "";
-      div.appendChild(titulo);
 
+      div.appendChild(titulo);
       trustContainer.appendChild(div);
     });
   }
 }
+
 
 
 function renderProducer(data, eventos) {
