@@ -1210,13 +1210,6 @@ footer{
   box-shadow:0 8px 20px rgba(37,211,102,0.3);
 }
 
-
-.producer-hero {
-  padding: 80px 20px 40px;
-  background: #050816;
-  position: relative;
-}
-
 .hero-content {
   position: relative;
   z-index: 2;
@@ -1335,8 +1328,6 @@ footer{
 .producer-story p {
   max-width: 750px;
   margin: auto;
-  opacity: 0.75;
-  line-height: 1.7;
 }
 
 .badges {
@@ -1368,12 +1359,6 @@ footer{
   text-align:center;
   margin-bottom:40px;
   text-shadow:0 0 15px rgba(0,229,255,0.3);
-}
-
-.trust-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
-  gap: 25px;
 }
 
 .producer-events-section{
@@ -5152,6 +5137,16 @@ body:has(.producer-hero) .btn-back:hover{
   font-size:18px;
   margin-left:10px;
 }
+
+.producer-scroll-indicator{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.producer-main-cta span:last-child{
+  font-size:20px;
+}
+
 /* SECCIONES */
 .producer-events-section,
 .producer-story,
@@ -5694,4 +5689,15 @@ body:has(.producer-hero) footer{
     flex:1;
     width:100%;
   }
+}
+
+/* AJUSTE DE CONTENIDO DEL HERO */
+.producer-hero #producer-tag{
+  justify-content:flex-start;
+  max-width:620px;
+  margin:28px 0 10px;
+  gap:10px;
+}
+.producer-hero #producer-tag .feature-header-card{
+  flex:0 1 auto;
 }

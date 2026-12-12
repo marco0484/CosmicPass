@@ -163,39 +163,42 @@ function renderFeatures(features = []) {
       const nombreNormalizado = nombre.toLowerCase();
 
       // NAVEGACIÓN DE MINI SECCIONES
-      let destino = null;
 
-      if (nombreNormalizado.includes("mercancia") || nombreNormalizado.includes("mercancía")) {
-        destino = "/mercancia.html";
-      } else if (nombreNormalizado.includes("taller")) {
-        destino = "/talleres.html";
-      }
+      // NAVEGACIÓN DE MINI SECCIONES
+let destino = null;
 
-      if (destino) {
-        const slug = new URLSearchParams(window.location.search).get("productora");
+const nombreSinAcentos = nombreNormalizado
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
 
-        div.style.cursor = "pointer";
+if (
+  Number(header.id_features) === 10 ||
+  nombreSinAcentos === "rps autorizados"
+) {
+  destino = "/rps_publicos.html";
+} else if (nombreSinAcentos.includes("eventos pasados")) {
+  destino = "/eventos-pasados.html";
+} else if (nombreSinAcentos.includes("mercancia")) {
+  destino = "/mercancia.html";
+} else if (nombreSinAcentos.includes("talleres")) {
+  destino = "/talleres.html";
+} else if (
+  Number(header.id_features ?? header.id_feature ?? header.id) === 30 ||
+  nombreSinAcentos.includes("apoyando patitas")
+) {
+  destino = "/apoyando-patitas.html";
+}
 
-        div.addEventListener("click", () => {
-          window.location.href = `${destino}?productora=${encodeURIComponent(slug || "")}`;
-        });
-      }
+if (destino) {
+  const slug = window.location.pathname.split("/").pop();
 
-      if (header.icon && String(header.icon).trim()) {
-        const icon = document.createElement("span");
-        icon.className = "icon";
-        icon.textContent = header.icon;
-        div.appendChild(icon);
-      }
+  div.style.cursor = "pointer";
 
-      const text = document.createElement("span");
-      text.className = "text";
-      text.textContent = nombre;
-
-      div.appendChild(text);
-      tag.appendChild(div);
-    });
-  }
+  div.addEventListener("click", () => {
+    window.location.href =
+      `${destino}?productora=${encodeURIComponent(slug || "")}`;
+  });
+}
 
   // BADGES
   const badgesContainer = document.querySelector(".badges");
