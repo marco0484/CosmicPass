@@ -5050,13 +5050,17 @@ body:has(.producer-hero) .btn-back:hover{
       transparent 68%
     );
 }
+/* PRODUCTORA VIEW */
 .producer-hero .hero-content{
   position:relative;
   width:100%;
   max-width:1320px;
-  margin:auto;
-  transform:none;
+  margin:0 auto;
+  display:flex;
+  justify-content:center;
+  text-align:center;
 }
+
 .producer-hero .hero-inner{
   max-width:850px;
   padding:35px 0;
@@ -5066,9 +5070,8 @@ body:has(.producer-hero) .btn-back:hover{
   box-shadow:none;
   backdrop-filter:none;
   -webkit-backdrop-filter:none;
-  text-align:left;
+  text-align:center;
 }
-
 
 .producer-eyebrow{
   display:inline-flex;
