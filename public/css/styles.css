@@ -4355,7 +4355,6 @@ section{
 
 
 /* COSMIC PASS - ACCESS CONTROL DASHBOARD */
-.access-live-card{width:100%;min-width:0;padding:1px;border:1px solid rgba(132,120,255,.25);border-radius:22px;background:linear-gradient(145deg,rgba(113,94,255,.18),rgba(18,22,40,.95) 45%);box-shadow:0 25px 70px rgba(0,0,0,.3),0 0 45px rgba(102,83,255,.08);overflow:hidden}
 .access-dashboard{padding:25px;background:linear-gradient(145deg,#15182b,#0e1221 75%);border-radius:21px;color:#fff}
 .access-dashboard-header{display:flex;align-items:center;justify-content:space-between;gap:15px}
 .access-brand{display:flex;align-items:center;gap:13px;min-width:0}
@@ -5104,6 +5103,7 @@ body:has(.producer-hero) .btn-back:hover{
   letter-spacing:-3px;
   font-weight:900;
   text-shadow:0 8px 35px rgba(0,0,0,.5);
+  display:none;
 }
 .producer-hero #producer-tag{
   margin-top:20px;
