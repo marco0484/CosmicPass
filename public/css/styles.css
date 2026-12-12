@@ -5105,13 +5105,21 @@ body:has(.producer-hero) .btn-back:hover{
   text-shadow:0 8px 35px rgba(0,0,0,.5);
   display:none;
 }
+
 .producer-hero #producer-tag{
-  margin-top:20px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  max-width:900px;
+  margin:28px auto 10px;
   color:rgba(255,255,255,.75);
   font-size:17px;
   line-height:1.7;
-  max-width:620px;
 }
+
 .producer-hero-actions{
   display:flex;
   align-items:center;
@@ -5151,6 +5159,9 @@ body:has(.producer-hero) .btn-back:hover{
   font-weight:800;
   letter-spacing:3px;
   white-space:nowrap;
+  display:flex;
+  align-items:center;
+  gap:12px;
 }
 .producer-scroll-indicator span{
   color:#00e5ff;
@@ -5158,11 +5169,6 @@ body:has(.producer-hero) .btn-back:hover{
   margin-left:10px;
 }
 
-.producer-scroll-indicator{
-  display:flex;
-  align-items:center;
-  gap:12px;
-}
 .producer-main-cta span:last-child{
   font-size:20px;
 }
@@ -5709,15 +5715,4 @@ body:has(.producer-hero) footer{
     flex:1;
     width:100%;
   }
-}
-
-/* AJUSTE DE CONTENIDO DEL HERO */
-.producer-hero #producer-tag{
-  justify-content:flex-start;
-  max-width:620px;
-  margin:28px 0 10px;
-  gap:10px;
-}
-.producer-hero #producer-tag .feature-header-card{
-  flex:0 1 auto;
 }
