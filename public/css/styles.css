@@ -242,18 +242,12 @@ nav li a:hover::after{
   line-height:1.7;
 }
 
-
 .access-layout{
   display:block;
   width:100%;
-  max-width:1100px;
+  max-width:1080px;
   margin:0 auto;
 }
-
-  
-  
-
-
 
 .access-live-card,
 .access-mini-card{
@@ -262,7 +256,6 @@ nav li a:hover::after{
   box-shadow:0 30px 90px rgba(0,0,0,.45),0 0 40px rgba(0,229,255,.08);
   backdrop-filter:blur(16px);
 }
-
 
 .access-counter div{
   padding:18px;
@@ -3743,34 +3736,6 @@ section{
 }
 
 
-/* ===== LINEUP RESPONSIVE PARA CELULAR ===== */
-
-@media (max-width: 600px) {
-  .trust .trust-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .trust .trust-grid .trust-item {
-    height: 160px;
-    min-height: 160px;
-    border-radius: 12px;
-  }
-
-  .trust .trust-grid .trust-item .trust-item-image {
-    object-position: center top;
-  }
-
-  .trust .trust-grid .trust-item h3 {
-    padding: 24px 5px 8px;
-    font-size: 13px;
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-}
-
-
-
 /* LINEUP: ESCRITORIO */
 @media screen and (min-width: 769px) {
   .trust .trust-grid {
@@ -4430,11 +4395,8 @@ section{
 .access-event-info small{font-size:8px}
 }
 
-
-
 /* ACCESS DASHBOARD - INTEGRATED LAYOUT */
 .access-layout{display:block;width:100%;max-width:1100px;margin:0 auto}
-.access-live-card{width:100%}
 .access-feature-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:20px;padding:18px 0;border-top:1px solid rgba(153,158,210,.13);border-bottom:1px solid rgba(153,158,210,.13)}
 .access-feature{display:flex;align-items:flex-start;gap:12px;padding:5px 17px;min-width:0}
 .access-feature+.access-feature{border-left:1px solid rgba(153,158,210,.13)}
@@ -4450,17 +4412,11 @@ section{
 .access-feature p{font-size:10px}
 }
 
-
-
 /* ==========================================
    COSMIC PASS — CENTRO DE CONTROL
 ========================================== */
 
-.access-layout{
-  width:100%;
-  max-width:1080px;
-  margin:0 auto;
-}
+
 
 .access-live-card{
   position:relative;
@@ -4705,10 +4661,7 @@ section{
 
 /* RESPONSIVE */
 @media(max-width:700px){
-  .access-live-card{
-    padding:19px;
-    border-radius:20px;
-  }
+
   .access-live-top{
     align-items:flex-start;
     gap:12px;
@@ -5678,31 +5631,35 @@ body:has(.producer-hero) footer{
 }
 
 @media(max-width:600px){
-  #producer-tag{
+  .producer-hero #producer-tag{
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:10px;
-    margin:22px auto 5px;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    max-width:100%;
+    margin:18px auto 5px;
   }
   #producer-tag .feature-header-card{
     display:flex;
     width:100%;
     min-width:0;
-    min-height:56px;
-    padding:12px 10px;
-    gap:8px;
-    border-radius:14px;
+    min-height:46px;
+    padding:9px 10px;
+    gap:7px;
+    border-radius:12px;
     box-sizing:border-box;
   }
   #producer-tag .feature-header-card .icon{
-    width:27px;
-    height:27px;
-    flex:0 0 27px;
-    font-size:17px;
+    width:23px;
+    height:23px;
+    flex:0 0 23px;
+    font-size:15px;
   }
   #producer-tag .feature-header-card .text{
     min-width:0;
-    font-size:12px;
+    font-size:11px;
+    line-height:1.2;
     text-align:left;
     overflow-wrap:anywhere;
   }
