@@ -5471,6 +5471,7 @@ body:has(.producer-hero) footer{
   outline:2px solid #00e5ff;
   outline-offset:4px;
 }
+
 /* RESPONSIVE */
 @media(max-width:768px){
   .producer-hero{
@@ -5482,11 +5483,13 @@ body:has(.producer-hero) footer{
   .producer-hero .hero-inner{
     padding:20px 0;
   }
-  .producer-hero .producer-logo{
-    width:88px;
-    height:88px;
-    margin-bottom:22px;
-  }
+
+.producer-hero .producer-logo{
+  width:145px;
+  height:145px;
+  margin:0 auto 24px;
+}
+
   .producer-hero #producer-name{
     font-size:clamp(39px,11vw,60px);
     letter-spacing:-2px;
