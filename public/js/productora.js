@@ -144,8 +144,6 @@ function renderEvents(eventos) {
   });
 }
 
-
-
 function renderFeatures(features = []) {
   const lista = Array.isArray(features) ? features : [];
 
@@ -162,6 +160,26 @@ function renderFeatures(features = []) {
       div.className = "feature-header-card";
 
       const nombre = String(header.name || "").trim();
+      const nombreNormalizado = nombre.toLowerCase();
+
+      // NAVEGACIÓN DE MINI SECCIONES
+      let destino = null;
+
+      if (nombreNormalizado.includes("mercancia") || nombreNormalizado.includes("mercancía")) {
+        destino = "/mercancia.html";
+      } else if (nombreNormalizado.includes("taller")) {
+        destino = "/talleres.html";
+      }
+
+      if (destino) {
+        const slug = new URLSearchParams(window.location.search).get("productora");
+
+        div.style.cursor = "pointer";
+
+        div.addEventListener("click", () => {
+          window.location.href = `${destino}?productora=${encodeURIComponent(slug || "")}`;
+        });
+      }
 
       if (header.icon && String(header.icon).trim()) {
         const icon = document.createElement("span");
@@ -239,114 +257,94 @@ function renderFeatures(features = []) {
   }
 }
 
+function renderProducer(data, eventos = []) {
+  const nombre = data.name || "Productora";
+  const logo = document.getElementById("producer-logo");
+  const cover = document.getElementById("producer-cover");
+  const productoraLogo = document.getElementById("productoraLogo");
 
-
-function renderProducer(data, eventos) {
-
-  document.getElementById("producer-name").textContent = data.name;
-    const productoraLogo = document.getElementById("productoraLogo");
-
-if (productoraLogo) {
-  productoraLogo.textContent = data.name;
-}
-
+  document.getElementById("producer-name").textContent = nombre;
   document.getElementById("historia").textContent =
-    data.historia ||
-    data.description ||
-    "";
+    data.historia || data.description || "";
 
-  document.title = `${data.name} | Cosmic Pass`;
-  const cover    = document.getElementById("producer-cover");
+  document.title = `${nombre} | Cosmic Pass`;
+
+  if (productoraLogo) {
+    productoraLogo.textContent = nombre;
+  }
+
+  const parseLocalDate = value => {
+    if (!value) return null;
+
+    const [year, month, day] = String(value)
+      .substring(0, 10)
+      .split("-")
+      .map(Number);
+
+    if (!year || !month || !day) return null;
+
+    return new Date(year, month - 1, day);
+  };
+
+  const hoy = new Date();
+  hoy.setHours(0, 0, 0, 0);
+
+  const eventoActual = eventos
+    .filter(evento => {
+      const fechaFin = parseLocalDate(
+        evento.event_end_date || evento.event_date
+      );
+
+      return fechaFin && fechaFin >= hoy;
+    })
+    .sort((a, b) =>
+      String(a.event_date || "").substring(0, 10)
+        .localeCompare(String(b.event_date || "").substring(0, 10))
+    )[0];
+
+  const rutaCover = eventoActual?.image || data.cover || "";
 
   if (cover) {
-
-cover.src =
-  eventos?.[0]?.image
-    ? `/${eventos[0].image}`
-    : data.cover
-      ? `/${data.cover}`
-      : "";
-
+    cover.style.display = rutaCover ? "" : "none";
     cover.onerror = () => {
       cover.style.display = "none";
     };
 
+    cover.src = rutaCover
+      ? (rutaCover.startsWith("http")
+          ? rutaCover
+          : `/${rutaCover.replace(/^\/+/, "")}`)
+      : "";
   }
-  
-const logo = document.getElementById("producer-logo");
 
-if (logo) {
   const rutaLogo =
     data.logo ||
-    eventos?.find(evento => evento.logo)?.logo ||
+    eventos.find(evento => evento.logo)?.logo ||
     "";
 
-  logo.style.display = "";
-
-  logo.src = rutaLogo
-    ? (rutaLogo.startsWith("http")
-        ? rutaLogo
-        : `/${rutaLogo.replace(/^\/+/, "")}`)
-    : "";
-
-  logo.onerror = () => {
-    logo.style.display = "none";
-  };
-}
-
   if (logo) {
-
-const parseLocalDate = (value) => {
-  if (!value) return null;
-  const [year, month, day] = String(value).substring(0, 10).split("-").map(Number);
-  if (!year || !month || !day) return null;
-  return new Date(year, month - 1, day);
-};
-
-const hoy = new Date();
-hoy.setHours(0, 0, 0, 0);
-
-const eventoActual = (eventos || [])
-  .filter(evento => {
-    const fechaFin = parseLocalDate(evento.event_end_date || evento.event_date);
-    return fechaFin && fechaFin >= hoy;
-  })
-  .sort((a, b) =>
-    String(a.event_date || "").substring(0, 10)
-      .localeCompare(String(b.event_date || "").substring(0, 10))
-  )[0];
-
-const rutaCover = eventoActual?.image || data.cover || "";
-
-cover.src = rutaCover
-  ? (rutaCover.startsWith("http")
-      ? rutaCover
-      : `/${rutaCover.replace(/^\/+/, "")}`)
-  : "";
-
+    logo.style.display = rutaLogo ? "" : "none";
     logo.onerror = () => {
       logo.style.display = "none";
     };
 
+    logo.src = rutaLogo
+      ? (rutaLogo.startsWith("http")
+          ? rutaLogo
+          : `/${rutaLogo.replace(/^\/+/, "")}`)
+      : "";
   }
 
   function setSocial(id, value) {
-
-    const el =
-      document.getElementById(id);
-
+    const el = document.getElementById(id);
     if (!el) return;
 
     if (value) {
-
       el.href = value;
-
+      el.style.display = "";
     } else {
-
       el.style.display = "none";
-
     }
-
   }
 
   setSocial("whatsapp", data.whatsapp);
@@ -355,7 +353,6 @@ cover.src = rutaCover
   setSocial("tiktok", data.tiktok);
   setSocial("x", data.x);
   setSocial("fbevent", data.fbevent);
-
 }
 
 async function loadData() {
