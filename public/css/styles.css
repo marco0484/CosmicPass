@@ -66,9 +66,8 @@ nav a:hover{
 
 body{
   color: white;
-  background:
-    radial-gradient(circle at top, rgba(0,229,255,0.08), transparent 40%),
-    linear-gradient(180deg, #071018 0%, #0b1220 45%, #111827 100%);
+  background: radial-gradient(circle at top, rgba(0,229,255,0.08), transparent 40%),
+              linear-gradient(180deg, #071018 0%, #0b1220 45%, #111827 100%);
 }
 
 nav{
@@ -5007,6 +5006,10 @@ body:has(.producer-hero) .btn-back:hover{
   border-color:rgba(0,229,255,.45);
   color:#00e5ff;
 }
+
+
+/* HERO */
+
 /* HERO */
 .producer-hero{
   position:relative;
@@ -5023,22 +5026,29 @@ body:has(.producer-hero) .btn-back:hover{
   position:absolute;
   inset:0;
   z-index:-2;
-  overflow:hidden;
 }
 .producer-cover-wrap img{
   width:100%;
   height:100%;
   object-fit:cover;
-  object-position:center 35%;
-  opacity:.78;
+  object-position:center;
   transform:scale(1.025);
 }
 .producer-cover-overlay{
   position:absolute;
   inset:0;
   background:
-    linear-gradient(90deg,rgba(3,6,15,.94),rgba(3,6,15,.62) 48%,rgba(3,6,15,.18)),
-    linear-gradient(0deg,#050811 0%,transparent 55%,rgba(0,0,0,.25));
+    linear-gradient(90deg,
+      rgba(3,6,15,.88) 0%,
+      rgba(3,6,15,.68) 30%,
+      rgba(3,6,15,.35) 58%,
+      rgba(3,6,15,.08) 100%
+    ),
+    linear-gradient(0deg,
+      #050811 0%,
+      rgba(5,8,17,.45) 22%,
+      transparent 68%
+    );
 }
 .producer-hero .hero-content{
   position:relative;
@@ -5050,11 +5060,16 @@ body:has(.producer-hero) .btn-back:hover{
 .producer-hero .hero-inner{
   max-width:850px;
   padding:35px 0;
-  background:none;
+  background:transparent;
   border:0;
+  border-radius:0;
   box-shadow:none;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
   text-align:left;
 }
+
+
 .producer-eyebrow{
   display:inline-flex;
   align-items:center;
