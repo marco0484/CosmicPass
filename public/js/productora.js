@@ -144,6 +144,7 @@ function renderEvents(eventos) {
   });
 }
 
+
 function renderFeatures(features = []) {
   const lista = Array.isArray(features) ? features : [];
 
@@ -161,44 +162,57 @@ function renderFeatures(features = []) {
 
       const nombre = String(header.name || "").trim();
       const nombreNormalizado = nombre.toLowerCase();
+      const nombreSinAcentos = nombreNormalizado
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
 
       // NAVEGACIÓN DE MINI SECCIONES
+      let destino = null;
 
-      // NAVEGACIÓN DE MINI SECCIONES
-let destino = null;
+      if (
+        Number(header.id_features) === 10 ||
+        nombreSinAcentos === "rps autorizados"
+      ) {
+        destino = "/rps_publicos.html";
+      } else if (nombreSinAcentos.includes("eventos pasados")) {
+        destino = "/eventos-pasados.html";
+      } else if (nombreSinAcentos.includes("mercancia")) {
+        destino = "/mercancia.html";
+      } else if (nombreSinAcentos.includes("talleres")) {
+        destino = "/talleres.html";
+      } else if (
+        Number(header.id_features ?? header.id_feature ?? header.id) === 30 ||
+        nombreSinAcentos.includes("apoyando patitas")
+      ) {
+        destino = "/apoyando-patitas.html";
+      }
 
-const nombreSinAcentos = nombreNormalizado
-  .normalize("NFD")
-  .replace(/[\u0300-\u036f]/g, "");
+      if (destino) {
+        div.style.cursor = "pointer";
 
-if (
-  Number(header.id_features) === 10 ||
-  nombreSinAcentos === "rps autorizados"
-) {
-  destino = "/rps_publicos.html";
-} else if (nombreSinAcentos.includes("eventos pasados")) {
-  destino = "/eventos-pasados.html";
-} else if (nombreSinAcentos.includes("mercancia")) {
-  destino = "/mercancia.html";
-} else if (nombreSinAcentos.includes("talleres")) {
-  destino = "/talleres.html";
-} else if (
-  Number(header.id_features ?? header.id_feature ?? header.id) === 30 ||
-  nombreSinAcentos.includes("apoyando patitas")
-) {
-  destino = "/apoyando-patitas.html";
-}
+        div.addEventListener("click", () => {
+          window.location.href =
+            `${destino}?productora=${encodeURIComponent(slug || "")}`;
+        });
+      }
 
-if (destino) {
-  const slug = window.location.pathname.split("/").pop();
+      // ICONO
+      if (header.icon && String(header.icon).trim()) {
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = header.icon;
+        div.appendChild(icon);
+      }
 
-  div.style.cursor = "pointer";
+      // TEXTO
+      const text = document.createElement("span");
+      text.className = "text";
+      text.textContent = nombre;
 
-  div.addEventListener("click", () => {
-    window.location.href =
-      `${destino}?productora=${encodeURIComponent(slug || "")}`;
-  });
-}
+      div.appendChild(text);
+      tag.appendChild(div);
+    });
+  }
 
   // BADGES
   const badgesContainer = document.querySelector(".badges");
