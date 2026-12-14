@@ -1,9 +1,10 @@
 let cacheEventos = {};
 const cacheProductora = new Map();
-const CACHE_PRODUCTORA_TTL = 30_000; // 30 segundos
+const CACHE_PRODUCTORA_TTL = 30_000;
 const express = require("express");
 const cors = require("cors");
 const path = require("path");
+const fs = require("fs");
 const nodemailer = require("nodemailer");
 require("dotenv").config();
 const transporter = nodemailer.createTransport({
@@ -898,12 +899,90 @@ WhatsApp:
   }
 );
 
+/* HOY 
 app.get("/productora/:slug", (req, res) => {
   res.sendFile(
     path.join(__dirname, "public", "productora.html")
   );
 });
 
+*/
+
+app.get("/productora/:slug", async (req, res) => {
+  try {
+    const slug = String(req.params.slug || "").trim();
+
+    const { data: productoraBase, error } = await supabase
+      .from("cat_productoras")
+      .select("id, name, desc_slug, logo")
+      .ilike("desc_slug", slug)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!productoraBase) {
+      return res.status(404).send("Productora no encontrada");
+    }
+
+    const { data: prod, error: prodError } = await supabase.rpc(
+      "get_productora_by_id",
+      { p_id: Number(productoraBase.id) }
+    );
+
+    if (prodError) throw prodError;
+
+    const datos = Array.isArray(prod) ? prod[0] : prod;
+
+    const nombre = datos?.name || productoraBase.name || "Productora";
+    const descripcion = datos?.historia || datos?.description || "Conoce los próximos eventos de esta productora en Cosmic Pass.";
+
+    const logo = productoraBase.logo || "";
+
+    const imagen = logo
+      ? (logo.startsWith("http")
+          ? logo
+          : `https://www.cosmicpass.space/${logo.replace(/^\/+/, "")}`)
+      : "";
+
+    const url = `https://www.cosmicpass.space/productora/${encodeURIComponent(slug)}`;
+
+    const escapar = (valor) => String(valor || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+
+    const html = await fs.promises.readFile(
+      path.join(__dirname, "public", "productora.html"),
+      "utf8"
+    );
+
+    const metatags = `
+      <title>${escapar(nombre)} | Cosmic Pass</title>
+      <meta name="description" content="${escapar(descripcion)}">
+      <meta property="og:type" content="website">
+      <meta property="og:title" content="${escapar(nombre)} | Cosmic Pass">
+      <meta property="og:description" content="${escapar(descripcion)}">
+      <meta property="og:url" content="${escapar(url)}">
+      ${imagen ? `<meta property="og:image" content="${escapar(imagen)}">` : ""}
+      <meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:title" content="${escapar(nombre)} | Cosmic Pass">
+      <meta name="twitter:description" content="${escapar(descripcion)}">
+      ${imagen ? `<meta name="twitter:image" content="${escapar(imagen)}">` : ""}
+    `;
+
+    const htmlFinal = html.replace(
+      /<head([^>]*)>/i,
+      (head) => `${head}\n${metatags}`
+    );
+
+    return res.send(htmlFinal);
+
+  } catch (error) {
+    console.error("ERROR GENERANDO PREVIEW PRODUCTORA:", error);
+    return res.status(500).send("Error cargando productora");
+  }
+});
 const supabase = createClient("https://uqrbykxgsarsfyyvmibr.supabase.co",process.env.SUPABASE_SECRET_KEY);
 
 
@@ -1349,12 +1428,9 @@ for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
         }
       }
 
-      // =========================================
-      // QR: MARCO Y ÁREA BLANCA
-      // =========================================
-      // const qrBase64 = String(qrImage || "").split("base64,").pop(); ULTIMA
+      /*  QR: MARCO Y ÁREA BLANCA */
 
-      const qrBase64 = String(qrActual || "").split("base64,").pop(); //NUEVA 
+      const qrBase64 = String(qrActual || "").split("base64,").pop();
 
       if (!qrBase64) {
         throw new Error("No se recibió una imagen QR válida.");
@@ -1379,9 +1455,8 @@ for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
         valign: "center"
       });
 
-      // =========================================
-      // INSTRUCCIÓN
-      // =========================================
+      /* INSTRUCCIÓN */ 
+
       doc.font("Helvetica-Bold")
         .fontSize(9)
         .fillColor(white)
@@ -1398,9 +1473,8 @@ for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
           align: "center"
         });
 
-      // =========================================
-      // FOLIO Y AVISO
-      // =========================================
+      /*  FOLIO Y AVISO */
+
       doc.moveTo(75, 785)
         .lineTo(pageW - 75, 785)
         .lineWidth(1)
@@ -1408,15 +1482,7 @@ for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
 
       doc.font("Helvetica")
         .fontSize(7)
-        .fillColor(muted)
-      /*  .text(`Folio: ${ticketToken}`, 65, 793, { // ULTIMA 
-          width: pageW - 130,
-          align: "center",
-          height: 12,
-          ellipsis: true
-        });
-*/ 
-// nueva 
+        .fillColor(muted) 
 
 .text(`Folio: ${tokenActual}  |  BOLETO ${indiceBoleto + 1} DE ${boletosPDF.length}`, 65, 793, {
   width: pageW - 130,
@@ -1441,8 +1507,6 @@ for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
           }
         );
 
-        // ultima 
-        // nueva
       }
       doc.end();
 
@@ -1733,7 +1797,6 @@ app.post(
 
       }
 
-
       if (!user.id_productora) {
 
         return res.status(403).json({
@@ -1743,18 +1806,8 @@ app.post(
 
       }
 
-
-      const token =
-        crypto.randomUUID();
-
-
-      const expires_at =
-        new Date(
-          Date.now() +
-          (8 * 60 * 60 * 1000)
-        );
-
-
+      const token = crypto.randomUUID();
+      const expires_at = new Date(Date.now() +(8 * 60 * 60 * 1000));
       const {
         error: insertError
       } = await supabase
@@ -2102,7 +2155,7 @@ if (!esOwner && !esAdminProductora) {
 
       idProductora = idProductoraSesion;
     }
-
+/* HOY 
     const { data, error } = await supabase
       .from("cosmic_usuarios")
       .select(`
@@ -2116,6 +2169,14 @@ if (!esOwner && !esAdminProductora) {
       .eq("id_productora", idProductora)
       .eq("rol", "rp")
       .order("id", { ascending: true });
+*/
+const { data, error } = await supabase
+  .from("cat_productoras")
+  .select("id, name, desc_slug, logo")
+  .ilike("name", nombre)
+  .limit(1)
+  .maybeSingle();
+  
 
     if (error) {
       throw error;
@@ -3192,11 +3253,21 @@ app.get("/api/productora/:slug", async (req, res) => {
     res.set("X-Productora-Cache", "MISS");
 
     // 2. Buscar por slug
-    const { data: porSlug, error: errorSlug } = await supabase
+   /* HOY  const { data: porSlug, error: errorSlug } = await supabase
       .from("cat_productoras")
       .select("id, name, desc_slug")
       .ilike("desc_slug", slug)
       .maybeSingle();
+*/
+
+const { data: porSlug, error: errorSlug } = await supabase
+  .from("cat_productoras")
+  .select("id, name, desc_slug, logo")
+  .ilike("desc_slug", slug)
+  .maybeSingle();
+
+
+  // FIN 
 
     tiempos.busquedaSlug = Math.round(performance.now() - marca);
     marca = performance.now();
@@ -3251,12 +3322,23 @@ app.get("/api/productora/:slug", async (req, res) => {
     if (prod.error) throw prod.error;
     if (eventos.error) throw eventos.error;
     if (features.error) throw features.error;
-
+/* hoy 
     const respuesta = {
       productora: prod.data?.[0] || null,
       eventos: eventos.data || [],
       features: features.data || []
     };
+
+    */
+
+    const respuesta = {
+  productora: prod.data?.[0]
+    ? { ...prod.data[0], logo: productora.logo }
+    : null,
+  eventos: eventos.data || [],
+  features: features.data || []
+};
+
 
     if (!respuesta.productora) {
       return res.status(404).json({
@@ -5017,8 +5099,6 @@ if (insertError) {
 console.log("REGISTROS INSERTADOS:", ticketsInsertados?.length);
 console.log("TICKETS INSERTADOS:", ticketsInsertados);
 
-
-
     if (insertError) {
       console.error("ERROR INSERTANDO TICKET:");
       console.error(insertError);
@@ -5035,44 +5115,14 @@ await supabase.rpc(
 );
 
 
-// =========================================
-// 1. GENERAR QR, PDF Y ENVIAR CORREO
-// =========================================
-
+/* GENERAR QR, PDF Y ENVIAR CORREO */
 try {
-
-  // DATOS DEL CLIENTE
-  const nombreCliente =
-    pago.metadata?.nombre || "Cliente Mercado Pago";
-
-  const correoCliente = String(
-    pago.metadata?.correo || pago.payer?.email || ""
-  ).trim().toLowerCase();
-
-  // GENERAR QR VIEJO 
-  /*
-  const qrImage = await QRCode.toDataURL(ticketToken, {
-    width: 300,
-    margin: 2,
-    errorCorrectionLevel: "H"
-  });
-  */
-
-  // NUEVO 
-
-  // GENERAR UN QR POR CADA BOLETO COMPRADO
-const boletosPDF = [];
-
-/*
-for (let indiceBoleto = 0; indiceBoleto < cantidad; indiceBoleto++) {
-  const tokenBoleto = indiceBoleto === 0
-    ? ticketToken
-    : crypto.randomUUID();
-*/
+  const nombreCliente = pago.metadata?.nombre || "Cliente Mercado Pago";
+  const correoCliente = String(pago.metadata?.correo || pago.payer?.email || "").trim().toLowerCase();
+  const boletosPDF = [];
 
 for (let indiceBoleto = 0; indiceBoleto < cantidad; indiceBoleto++) {
   const tokenBoleto = ticketTokens[indiceBoleto];
-
   const qrBoleto = await QRCode.toDataURL(tokenBoleto, {
     width: 300,
     margin: 2,
@@ -5085,27 +5135,10 @@ for (let indiceBoleto = 0; indiceBoleto < cantidad; indiceBoleto++) {
   });
 }
 
-
-  // IMAGEN DEL EVENTO
   const imagenEventoUrl = evento.image
     ? `https://www.cosmicpass.space/${evento.image.replace(/^\/+/, "")}`
     : null;
 
-  // GENERAR PDF VIEJO
-
-  /*const pdfBuffer = await generarBoletoPDF({
-    evento,
-    nombre: nombreCliente,
-    tipoTicket: ticketInfo.tipo_ticket,
-    fechaFin: ticketInfo.fecha_fin,
-    ticketToken,
-    qrImage,
-    imagenEventoUrl
-  });*/
-
-  // NUEVO 
-
-  // GENERAR PDF CON UNA PÁGINA POR BOLETO
 const pdfBuffer = await generarBoletoPDF({
   evento,
   nombre: nombreCliente,
@@ -5118,6 +5151,7 @@ const pdfBuffer = await generarBoletoPDF({
 });
 
   // VALIDAR CORREO
+
   if (!correoCliente) {
     console.error(
       "COMPRA REGISTRADA, PERO SIN CORREO DEL CLIENTE:",
@@ -5126,18 +5160,12 @@ const pdfBuffer = await generarBoletoPDF({
     return res.sendStatus(200);
   }
 
-  // =========================================
   // ENVIAR CORREO COSMIC PASS
-  // =========================================
 
   await transporter.sendMail({
-
     from: '"Cosmic Pass" <cosmicpass0484@gmail.com>',
-
     to: correoCliente,
-
     subject: "¡Tu compra está confirmada! 🎟️",
-
     html: `
 <!DOCTYPE html>
 <html lang="es">
