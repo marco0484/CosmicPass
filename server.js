@@ -230,17 +230,10 @@ async function requerirSesion(req, res, next) {
     const userId = Number(sesion.id);
 
     if (!userId) {
-
-      return res.redirect(
-        "/login.html?redirect=/generador/"
-      );
-
+      return res.redirect("/login.html?redirect=/generador/");
     }
 
-
-    /* ===================================== */
-    /* VALIDAR USUARIO EN BD */
-    /* ===================================== */
+    /* VALIDAR USUARIO EN BD  */
 
     const {
       data: usuario,
@@ -429,10 +422,7 @@ const { error } =
 
 if (error) {
 
-  console.error(
-    "ERROR INSERTANDO TICKET STRIPE:"
-  );
-
+  console.error("ERROR INSERTANDO TICKET STRIPE:");
   console.error(error);
 
 } else {
@@ -442,12 +432,8 @@ if (error) {
   await supabase.rpc(
     "descontar_stock",
     {
-      p_ticket_id: Number(
-        session.metadata.ticket_id
-      ),
-      p_cantidad: Number(
-        session.metadata.cantidad
-      )
+      p_ticket_id: Number(session.metadata.ticket_id),
+      p_cantidad: Number(session.metadata.cantidad)
     }
   );
 
@@ -462,9 +448,7 @@ if (stockError) {
 }
 
 
-/* ================================
-   OBTENER TIPO DE TICKET
-================================ */
+/* OBTENER TIPO DE TICKET  */
 
 const {
   data: ticketInfo,
@@ -484,20 +468,13 @@ const {
 
 if (ticketError || !ticketInfo) {
 
-  console.error(
-    "ERROR OBTENIENDO TIPO DE TICKET:"
-  );
-
+  console.error("ERROR OBTENIENDO TIPO DE TICKET:");
   console.error(ticketError);
-
   return res.sendStatus(200);
 
 }
 
-
-/* ================================
-   OBTENER EVENTO
-================================ */
+/*  OBTENER EVENTO */
 
 const {
   data: evento,
@@ -875,11 +852,7 @@ WhatsApp:
     });
 
   } catch (mailError) {
-
-    console.error(
-      "ERROR ENVIANDO CORREO STRIPE:",
-      mailError
-    );
+    console.error("ERROR ENVIANDO CORREO STRIPE:",mailError);
   }
 }
 }
@@ -898,15 +871,6 @@ WhatsApp:
     }
   }
 );
-
-/* HOY 
-app.get("/productora/:slug", (req, res) => {
-  res.sendFile(
-    path.join(__dirname, "public", "productora.html")
-  );
-});
-
-*/
 
 app.get("/productora/:slug", async (req, res) => {
   try {
@@ -1069,10 +1033,6 @@ async function generarBoletoPDF({
         await respuestaImagen.arrayBuffer()
       );
 
-      console.log(
-        "IMAGEN PDF DESCARGADA:",
-        imagenEventoBuffer.length
-      );
     } catch (error) {
       console.error(
         "ERROR DESCARGANDO IMAGEN PDF:",
@@ -1376,19 +1336,13 @@ for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
           ellipsis: true
         });
 
-      // =========================================
-      // FECHA LÍMITE PARA CORTESÍAS
-      // =========================================
+      /*  FECHA LÍMITE PARA CORTESÍAS */
       if (
         String(tipoTicket || "").trim().toLowerCase() === "cortesia" &&
         fechaFin
       ) {
         const fechaTexto = String(fechaFin).trim();
-
-        const fechaSinZona =
-          /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?$/
-            .test(fechaTexto);
-
+        const fechaSinZona = /^\d{4}-\d{2}-\d{2}[ T]\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(fechaTexto);
         const fechaLimite = fechaSinZona
           ? new Date(
               Number(fechaTexto.slice(0, 4)),
@@ -1399,9 +1353,6 @@ for (let indiceBoleto = 0; indiceBoleto < boletosPDF.length; indiceBoleto++) {
               Number(fechaTexto.slice(17, 19))
             )
           : new Date(fechaTexto);
-
-        console.log("DEBUG fechaFin original:", fechaTexto);
-        console.log("DEBUG fechaLimite:", fechaLimite.toString());
 
         if (!Number.isNaN(fechaLimite.getTime())) {
           doc.font("Helvetica-Bold")
@@ -2155,28 +2106,13 @@ if (!esOwner && !esAdminProductora) {
 
       idProductora = idProductoraSesion;
     }
-/* HOY 
-    const { data, error } = await supabase
-      .from("cosmic_usuarios")
-      .select(`
-        id,
-        nombre,
-        usuario,
-        rol,
-        activo,
-        id_productora
-      `)
-      .eq("id_productora", idProductora)
-      .eq("rol", "rp")
-      .order("id", { ascending: true });
-*/
+
 const { data, error } = await supabase
   .from("cat_productoras")
   .select("id, name, desc_slug, logo")
   .ilike("name", nombre)
   .limit(1)
   .maybeSingle();
-  
 
     if (error) {
       throw error;
@@ -3253,12 +3189,6 @@ app.get("/api/productora/:slug", async (req, res) => {
     res.set("X-Productora-Cache", "MISS");
 
     // 2. Buscar por slug
-   /* HOY  const { data: porSlug, error: errorSlug } = await supabase
-      .from("cat_productoras")
-      .select("id, name, desc_slug")
-      .ilike("desc_slug", slug)
-      .maybeSingle();
-*/
 
 const { data: porSlug, error: errorSlug } = await supabase
   .from("cat_productoras")
@@ -3322,23 +3252,14 @@ const { data: porSlug, error: errorSlug } = await supabase
     if (prod.error) throw prod.error;
     if (eventos.error) throw eventos.error;
     if (features.error) throw features.error;
-/* hoy 
-    const respuesta = {
-      productora: prod.data?.[0] || null,
-      eventos: eventos.data || [],
-      features: features.data || []
-    };
 
-    */
-
-    const respuesta = {
-  productora: prod.data?.[0]
-    ? { ...prod.data[0], logo: productora.logo }
-    : null,
-  eventos: eventos.data || [],
-  features: features.data || []
-};
-
+const respuesta = {
+                    productora: prod.data?.[0]
+                      ? { ...prod.data[0], logo: productora.logo }
+                      : null,
+                    eventos: eventos.data || [],
+                    features: features.data || []
+                  };
 
     if (!respuesta.productora) {
       return res.status(404).json({
@@ -4346,21 +4267,10 @@ if (eventoError || !evento) {
   });
 }
 
-console.log("========== DEBUG IMAGEN CORTESÍA ==========");
-console.log("ID EVENTO:", ticket.id_evento);
-console.log("NOMBRE:", evento.name);
-console.log("IMAGE:", evento.image);
-console.log("TIPO IMAGE:", typeof evento.image);
-console.log("==========================================");
-
-
 // CONSTRUIR URL PUBLICA DE LA IMAGEN DEL EVENTO
 const imagenEventoUrl = evento.image
   ? `https://www.cosmicpass.space/${evento.image.replace(/^\/+/, "")}`
   : null;
-
-console.log("URL PUBLICA IMAGEN:", imagenEventoUrl);
-
 
     if (ticket.stock_disponible !== null && ticket.stock_disponible < Number(cantidad)) {
       return res.status(400).json({
@@ -4370,13 +4280,11 @@ console.log("URL PUBLICA IMAGEN:", imagenEventoUrl);
     }
 
     const ticketToken = crypto.randomUUID();
-
     const qrImage = await QRCode.toDataURL(ticketToken, {
                                                           width:300,
                                                           margin:2,
                                                           errorCorrectionLevel:"H"
                                                         });
-
 
 const pdfBuffer = await generarBoletoPDF({
   evento,
@@ -5008,8 +4916,6 @@ app.post("/webhook-mp", async (req, res) => {
       return res.sendStatus(200);
     }
 
-    /* tt */
-
 const {
   data: evento,
   error: eventoError
@@ -5030,30 +4936,7 @@ if (eventoError || !evento) {
   return res.sendStatus(200);
 }
 
-/*
-
-    const ticketToken = crypto.randomUUID();
-
-    const { error: insertError } =
-      await supabase
-        .from("tickets")
-        .insert([{
-          evento_id: ticketInfo.id_evento,
-          nombre_cliente: pago.metadata?.nombre || "Cliente Mercado Pago",
-          correo: pago.metadata?.correo || pago.payer?.email || null,
-          telefono: pago.metadata?.telefono || null, cantidad,
-          monto: pago.transaction_amount,
-          metodo_pago: "MERCADO_PAGO",
-          payment_id: String(pago.id),
-          payment_status: pago.status,
-          fecha_pago: new Date(),
-          ticket_type_id: ticketInfo.id,
-          ticket_token: ticketToken
-                }]);
-                */
-
-                const ticketToken = crypto.randomUUID();
-
+const ticketToken = crypto.randomUUID();
 const ticketTokens = Array.from(
   { length: cantidad },
   (_, indice) => indice === 0
@@ -5082,10 +4965,6 @@ const registrosTickets = ticketTokens.map((token, indice) => ({
 }));
 
 
-console.log("CANTIDAD RECIBIDA:", cantidad);
-console.log("TOKENS GENERADOS:", ticketTokens.length);
-console.log("REGISTROS PREPARADOS:", registrosTickets.length);
-
 const { data: ticketsInsertados, error: insertError } = await supabase
   .from("tickets")
   .insert(registrosTickets)
@@ -5095,9 +4974,6 @@ if (insertError) {
   console.error("ERROR INSERTANDO TICKETS:", insertError);
   throw insertError;
 }
-
-console.log("REGISTROS INSERTADOS:", ticketsInsertados?.length);
-console.log("TICKETS INSERTADOS:", ticketsInsertados);
 
     if (insertError) {
       console.error("ERROR INSERTANDO TICKET:");
@@ -5343,7 +5219,6 @@ COSMIC PASS
 
   });
 
-  console.log( "CORREO MERCADO PAGO ENVIADO CORRECTAMENTE:", correoCliente);
 
 } catch (mailError) {
 
