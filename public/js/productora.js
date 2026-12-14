@@ -558,18 +558,20 @@ if (btnContinuar) btnContinuar.disabled = false;
 
   globalQty.disabled = false;
 
-  const cantidad = Math.min(
-    3,
-    Math.max(1, Number(globalQty.value) || 1)
-  );
+const maxTickets = Math.min(10, Number(ticket.stock_disponible) || 1);
 
-  globalQty.value = String(cantidad);
-  ticketQuantity = cantidad;
+const cantidad = Math.min(
+  maxTickets,
+  Math.max(1, Number(globalQty.value) || 1)
+);
+
+globalQty.max = String(maxTickets);
+globalQty.value = String(cantidad);
+ticketQuantity = cantidad;
 
   globalTotal.innerHTML =
     `Total: $${Number(ticket.precio) * ticketQuantity}`;
 };
-
 
   updateGlobalTotal();
   globalQty.onchange = updateGlobalTotal;
@@ -859,11 +861,8 @@ if (Number(selectedTicket.precio) === 0 || metodo === "free access") {
   pendingPaymentMethod = "free_access";
   ticketQuantity = 1;
 
-  const globalQty =
-    document.getElementById("global-ticket-qty");
-
-  const globalTotal =
-    document.getElementById("global-ticket-total");
+  const globalQty   = document.getElementById("global-ticket-qty");
+  const globalTotal = document.getElementById("global-ticket-total");
 
   if(globalQty){
     globalQty.value = "1";
@@ -876,14 +875,9 @@ if (Number(selectedTicket.precio) === 0 || metodo === "free access") {
 
   openUserDataModal();
 
-  const userModalTitle =
-    document.querySelector("#user-data-modal h2");
-
-  const userModalSub =
-    document.querySelector("#user-data-modal .ticket-sub");
-
-  const userModalBtn =
-    document.querySelector("#user-data-modal .btn-buy-final");
+  const userModalTitle = document.querySelector("#user-data-modal h2");
+  const userModalSub = document.querySelector("#user-data-modal .ticket-sub");
+  const userModalBtn = document.querySelector("#user-data-modal .btn-buy-final");
 
   if(userModalTitle)
     userModalTitle.innerText = "Completa tus datos";

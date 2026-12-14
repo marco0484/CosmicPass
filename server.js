@@ -5312,25 +5312,15 @@ COSMIC PASS
 
   });
 
-  console.log(
-    "CORREO MERCADO PAGO ENVIADO CORRECTAMENTE:",
-    correoCliente
-  );
+  console.log( "CORREO MERCADO PAGO ENVIADO CORRECTAMENTE:", correoCliente);
 
 } catch (mailError) {
 
-  console.error(
-    "ERROR GENERANDO PDF O ENVIANDO CORREO MERCADO PAGO:"
-  );
-
+  console.error("ERROR GENERANDO PDF O ENVIANDO CORREO MERCADO PAGO:");
   console.error(mailError);
-
 }
 
 return res.sendStatus(200);
-
-
-
   } catch (err) {
 
     console.error("ERROR WEBHOOK MP:");
@@ -5341,11 +5331,9 @@ return res.sendStatus(200);
 });
 
 
-/* =========================================
-   ESTACIONAMIENTO COSMIC PASS
-========================================= */
-
+/* ESTACIONAMIENTO COSMIC PASS */
 // Eventos disponibles para la productora de la sesión.
+
 app.get("/admin/parking/eventos", requerirSesion, async (req, res) => {
   try {
     const idProductora = Number(req.usuario.id_productora);
