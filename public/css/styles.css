@@ -5486,8 +5486,9 @@ body:has(.producer-hero) footer{
 
 
 
+
 /* =========================================
-   ARTISTAS CONFIRMADOS - CÍRCULOS
+   ARTISTAS CONFIRMADOS - DISEÑO CIRCULAR
 ========================================= */
 
 .trust .trust-grid{
@@ -5495,7 +5496,9 @@ body:has(.producer-hero) footer{
     grid-template-columns:repeat(3,260px) !important;
     justify-content:center !important;
     align-items:center !important;
-    gap:40px !important;
+    column-gap:70px !important;
+    row-gap:60px !important;
+    width:100%;
 }
 
 .trust .trust-grid .trust-item{
@@ -5507,9 +5510,10 @@ body:has(.producer-hero) footer{
     min-height:260px !important;
     max-height:260px !important;
     aspect-ratio:1/1 !important;
-    border-radius:50% !important;
-    overflow:hidden !important;
+    margin:0 !important;
     padding:0 !important;
+    overflow:hidden !important;
+    border-radius:50% !important;
     isolation:isolate;
 }
 
@@ -5523,6 +5527,7 @@ body:has(.producer-hero) footer{
     max-height:none !important;
     object-fit:cover !important;
     border-radius:50% !important;
+    transition:transform .4s ease;
 }
 
 .trust .trust-grid .trust-item h3{
@@ -5532,16 +5537,45 @@ body:has(.producer-hero) footer{
     right:0;
     bottom:0;
     margin:0 !important;
-    padding:35px 8px 25px !important;
-    text-align:center;
+    padding:40px 10px 25px !important;
     color:#fff;
-    background:linear-gradient(transparent,rgba(0,0,0,.85));
+    text-align:center;
+    font-size:21px;
+    font-weight:700;
+    background:linear-gradient(
+        transparent,
+        rgba(0,0,0,.85)
+    );
 }
 
+.trust .trust-grid .trust-item:hover .trust-item-image{
+    transform:scale(1.07);
+}
+
+/* TABLETS */
+@media(min-width:601px) and (max-width:1050px){
+    .trust .trust-grid{
+        grid-template-columns:repeat(2,240px) !important;
+        column-gap:55px !important;
+        row-gap:45px !important;
+    }
+    .trust .trust-grid .trust-item{
+        width:240px !important;
+        min-width:240px !important;
+        max-width:240px !important;
+        height:240px !important;
+        min-height:240px !important;
+        max-height:240px !important;
+    }
+}
+
+/* MÓVILES */
 @media(max-width:600px){
     .trust .trust-grid{
         grid-template-columns:repeat(2,minmax(0,170px)) !important;
-        gap:20px !important;
+        justify-content:center !important;
+        column-gap:24px !important;
+        row-gap:32px !important;
     }
     .trust .trust-grid .trust-item{
         width:170px !important;
@@ -5552,7 +5586,7 @@ body:has(.producer-hero) footer{
         max-height:170px !important;
     }
     .trust .trust-grid .trust-item h3{
-        font-size:14px;
-        padding:25px 5px 15px !important;
+        font-size:15px;
+        padding:28px 5px 17px !important;
     }
 }
