@@ -3050,13 +3050,6 @@ section{
     margin-top:12px;
   }
 
-  .access-row{
-    grid-template-columns:58px 1fr;
-    gap:8px;
-    padding:10px;
-    border-radius:12px;
-  }
-
   .access-row span{
     font-size:10px;
   }
@@ -3101,6 +3094,8 @@ section{
   .access-row{
     grid-template-columns:1fr;
     gap:6px;
+    padding:10px;
+    border-radius:12px;
   }
 
   .access-live-top{
@@ -3295,7 +3290,6 @@ section{
   .event-card:active h3{
     color:var(--primary);
   }
-
   .ticket-content{
     width:min(92%,720px);
     padding:24px;
@@ -4543,90 +4537,15 @@ section{
   line-height:1.6;
 }
 
-/* RESPONSIVE */
-@media(max-width:700px){
-
-  .access-live-top{
-    align-items:flex-start;
-    gap:12px;
-  }
-  .access-live-top strong{
-    font-size:19px;
-  }
-  .access-live-top small{
-    padding:8px 10px;
-    font-size:9px;
-  }
-  .access-counter{
-    gap:0;
-    margin:18px 0 22px;
-    padding:17px 0;
-  }
-  .access-counter div{
-    padding:5px 10px;
-  }
-  .access-counter span{
-    min-height:29px;
-    margin-bottom:8px;
-    font-size:10px;
-    line-height:1.35;
-  }
-  .access-counter strong{
-    font-size:25px;
-  }
-  .access-row{
-    grid-template-columns:58px minmax(0,1fr);
-    gap:10px;
-    min-height:59px;
-    padding:12px;
-  }
-  .access-row span{
-    font-size:10px;
-  }
-  .access-row p{
-    font-size:11px;
-  }
-  .access-benefits{
-    grid-template-columns:1fr;
-    gap:10px;
-  }
-  .access-mini-card{
-    padding:15px;
-  }
-  .mini-top{
-    margin-bottom:8px;
-  }
-}
-
-@media(max-width:380px){
-  .access-live-top{
-    flex-direction:column;
-  }
-  .access-counter div{
-    padding:5px 7px;
-  }
-  .access-counter span{
-    font-size:9px;
-  }
-  .access-counter strong{
-    font-size:22px;
-  }
-  .access-row{
-    grid-template-columns:48px minmax(0,1fr);
-    gap:8px;
-    padding:10px;
-  }
-}
-
-/* ==========================================
-   CENTRO DE CONTROL — AJUSTE MOBILE
-========================================== */
+/* RESPONSIVE — CENTRO DE CONTROL */
 @media(max-width:700px){
   .access-live-card{
     padding:15px;
     border-radius:17px;
   }
   .access-live-top{
+    align-items:flex-start;
+    gap:12px;
     padding-bottom:17px;
   }
   .access-live-top span{
@@ -4643,6 +4562,7 @@ section{
     font-size:8px;
   }
   .access-counter{
+    gap:0;
     margin:14px 0 17px;
     padding:13px 0;
     border-radius:12px;
@@ -4654,6 +4574,7 @@ section{
     min-height:25px;
     margin-bottom:6px;
     font-size:9px;
+    line-height:1.35;
   }
   .access-counter strong{
     font-size:22px;
@@ -4681,6 +4602,7 @@ section{
     margin-right:7px;
   }
   .access-benefits{
+    grid-template-columns:1fr;
     gap:8px;
     margin-top:12px;
   }
