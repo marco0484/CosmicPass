@@ -4816,6 +4816,9 @@ const preference = new Preference(mpClientProductora);    const result = await p
     currency_id: "MXN"
   }
 ],
+  payment_methods: {
+                      installments: 1
+                    },
 metadata: {
   nombre,
   correo,
