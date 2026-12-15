@@ -357,16 +357,60 @@
       }
 
       .tarjeta {
-        padding: 20px;
+        display: grid;
+        grid-template-columns: 82px minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        align-items: center;
+        column-gap: 14px;
+        row-gap: 5px;
+        padding: 16px;
+        border-radius: 15px;
       }
 
       .avatar {
-        width: 60px;
-        height: 60px;
+        grid-column: 1;
+        grid-row: 1 / span 3;
+        align-self: center;
+        width: 82px;
+        height: 82px;
+        margin: 0;
+        border-width: 2px;
+      }
+
+      .estado {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+        font-size: 10px;
+      }
+
+      .nombre-rp {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+        font-size: 18px;
+        line-height: 1.2;
       }
 
       .subtitulo {
-        min-height: auto;
+        grid-column: 2;
+        grid-row: 3;
+        min-height: 0;
+        margin: 0;
+        font-size: 12px;
+        line-height: 1.35;
+      }
+
+      .contactos {
+        grid-column: 1 / -1;
+        margin-top: 10px;
+        gap: 8px;
+      }
+
+      .boton-contacto {
+        min-height: 40px;
+        padding: 9px 11px;
+        font-size: 13px;
       }
 
       footer {
@@ -429,13 +473,11 @@
 
       const parametros = new URLSearchParams(window.location.search);
       const slug = (parametros.get("productora") || "").trim();
-      const evento = (parametros.get("evento") || "").trim();
 
       const lista = document.getElementById("lista-rps");
       const contador = document.getElementById("contador-rps");
       const nombreProductora = document.getElementById("nombre-productora");
       const volver = document.getElementById("volver-productora");
-      const descripcion = document.querySelector(".descripcion");
 
       // Escapar texto antes de insertarlo en el HTML
       function escaparHTML(valor) {
@@ -538,11 +580,9 @@ function crearTarjeta(rp) {
   const botones = [];
 
   if (telefono) {
-    const productora = nombreProductora.textContent.trim() || slug.replace(/-/g, " ");
-    const textoMensaje = evento
-      ? `Hola, me interesa obtener información sobre el evento "${evento}" de ${productora}. ¿Me podrías compartir más detalles?`
-      : `Hola, me interesa obtener información sobre un evento de ${productora}. ¿Me podrías compartir más detalles?`;
-    const mensaje = encodeURIComponent(textoMensaje);
+    const mensaje = encodeURIComponent(
+      "Hola, te contacto desde Cosmic Pass. Me gustaría recibir información sobre sus eventos."
+    );
 
     botones.push(`
       <a
@@ -625,10 +665,6 @@ function crearTarjeta(rp) {
 
           nombreProductora.textContent =
             datos.productora || slug.replace(/-/g, " ");
-
-          if (evento && descripcion) {
-            descripcion.innerHTML = `Contacta directamente a los representantes autorizados de <strong id="nombre-productora">${escaparHTML(nombreProductora.textContent)}</strong> para recibir información sobre <strong>${escaparHTML(evento)}</strong>.`;
-          }
 
           const rps = Array.isArray(datos.rps) ? datos.rps : [];
 

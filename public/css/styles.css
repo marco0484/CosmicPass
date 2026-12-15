@@ -5441,55 +5441,49 @@ body:has(.producer-hero) footer{
 
 @media(max-width:600px){
   .producer-hero #producer-tag{
-    display:grid;
-    grid-template-columns:repeat(2,minmax(0,1fr));
-    justify-content:center;
-    gap:8px;
-    width:100%;
-    max-width:100%;
-    margin:18px auto 5px;
+    display:grid !important;
+    grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    gap:10px !important;
+    width:100% !important;
+    max-width:100% !important;
+    margin:20px auto 5px !important;
   }
   #producer-tag .feature-header-card{
-    display:flex;
-    width:100%;
-    min-width:0;
-    min-height:46px;
-    padding:9px 10px;
-    gap:7px;
-    border-radius:12px;
-    box-sizing:border-box;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:flex-start !important;
+    width:100% !important;
+    min-width:0 !important;
+    min-height:64px !important;
+    padding:12px !important;
+    gap:9px !important;
+    border-radius:15px !important;
+    box-sizing:border-box !important;
+  }
+  #producer-tag .feature-header-card:first-child{
+    grid-column:1 / -1 !important;
+    min-height:82px !important;
   }
   #producer-tag .feature-header-card .icon{
-    width:23px;
-    height:23px;
-    flex:0 0 23px;
-    font-size:15px;
+    width:28px !important;
+    height:28px !important;
+    flex:0 0 28px !important;
+    font-size:17px !important;
   }
   #producer-tag .feature-header-card .text{
-    min-width:0;
-    font-size:11px;
-    line-height:1.2;
-    text-align:left;
-    overflow-wrap:anywhere;
+    min-width:0 !important;
+    font-size:12px !important;
+    line-height:1.35 !important;
+    text-align:left !important;
+    overflow-wrap:break-word !important;
   }
   #producer-tag .feature-header-card:nth-child(3){
-    grid-column:1 / -1;
-    justify-content:flex-start;
-    align-items:flex-start;
-  }
-  #producer-tag .feature-header-card:nth-child(3) .text{
-    flex:1;
-    width:100%;
+    grid-column:auto !important;
+    align-items:center !important;
   }
 }
 
-
-
-
-
-/* =========================================
-   ARTISTAS CONFIRMADOS - DISEÑO CIRCULAR
-========================================= */
+/* ARTISTAS CONFIRMADOS - DISEÑO CIRCULAR */
 
 .trust .trust-grid{
     display:grid !important;
