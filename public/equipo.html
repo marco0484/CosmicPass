@@ -4,53 +4,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#101114">
-  <meta name="description" content="Conoce al equipo detrás de Cosmic Pass.">
-  <title>Conoce al equipo | Cosmic Pass</title>
+  <meta name="theme-color" content="#050816">
+  <meta name="description" content="Conoce a las personas detrás de Cosmic Pass.">
+  <title>Equipo | Cosmic Pass</title>
   <link rel="icon" type="image/webp" href="/images/cp.webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/equipo.css">
   <script src="/js/equipo.js" defer></script>
 </head>
 <body>
   <div class="team-shell">
-    <aside class="team-sidebar">
+
+    <header class="team-header">
       <a href="/" class="team-brand">
         <img src="/images/cp.webp" alt="Cosmic Pass">
         <span>
           <strong>Cosmic Pass</strong>
-          <small>THE TEAM</small>
+          <small>EXPERIENCES BEYOND LIMITS</small>
         </span>
       </a>
 
-      <nav>
-        <a href="/" class="team-nav-link">
-          <span class="team-nav-icon">⌂</span>
-          <span>Inicio</span>
-        </a>
-        <a href="/equipo" class="team-nav-link active">
-          <span class="team-nav-icon">✦</span>
-          <span>El equipo</span>
-        </a>
+      <nav class="team-header-nav">
+        <a href="/">Inicio</a>
+        <a href="/#contacto">Contacto</a>
+        <a href="/" class="team-header-cta">Volver a Cosmic Pass ↗</a>
       </nav>
-
-      <a href="/" class="team-back">← Volver a Cosmic Pass</a>
-    </aside>
+    </header>
 
     <main class="team-main">
-      <header class="team-topbar">
-        <div>
-          <p>CONOCE A LAS PERSONAS DETRÁS DE LA PLATAFORMA</p>
-          <h1>Nuestro equipo</h1>
-        </div>
-        <a href="/" class="team-home-button">Cosmic Pass ↗</a>
-      </header>
 
       <section class="team-intro">
         <span class="team-section-label">THE PEOPLE BEHIND THE EXPERIENCE</span>
-        <h2>Las ideas se convierten<br>en experiencias.</h2>
+        <h1>Las ideas se convierten<br>en experiencias.</h1>
         <p>
           Somos el equipo que trabaja detrás de Cosmic Pass.
           Tecnología, creatividad y pasión por crear mejores
@@ -86,7 +70,7 @@
         <div class="team-section-heading">
           <div>
             <span class="team-section-label">COSMIC PASS CREW</span>
-            <h2>Las personas</h2>
+            <h2>Las personas detrás de Cosmic Pass</h2>
           </div>
           <span class="team-count" id="team-count">Cargando...</span>
         </div>
@@ -107,13 +91,16 @@
           concentrarse en lo más importante: hacer que cada evento
           sea inolvidable.
         </p>
-        <a href="/" class="team-mission-link">Descubre Cosmic Pass <span>→</span></a>
+        <a href="/" class="team-mission-link">
+          Descubre Cosmic Pass <span>→</span>
+        </a>
       </section>
 
       <footer class="team-footer">
         <span>© <span id="team-year"></span> Cosmic Pass</span>
         <span>Built for experiences.</span>
       </footer>
+
     </main>
   </div>
 </body>
