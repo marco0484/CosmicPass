@@ -174,20 +174,30 @@
       transform: translateY(-4px);
       border-color: rgba(22, 140, 255, 0.55);
     }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  flex-shrink: 0;
+  margin-bottom: 18px;
+  border: 2px solid rgba(22, 140, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(22, 140, 255, 0.12);
+  color: #79bdff;
+  font-size: 24px;
+  font-weight: 800;
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(22, 140, 255, 0.12);
+}
 
-    .avatar {
-      display: grid;
-      place-items: center;
-      width: 61px;
-      height: 61px;
-      margin-bottom: 18px;
-      border: 1px solid rgba(22, 140, 255, 0.3);
-      border-radius: 16px;
-      background: rgba(22, 140, 255, 0.12);
-      color: #79bdff;
-      font-size: 24px;
-      font-weight: 800;
-    }
+.avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
 
     .estado {
       display: flex;
@@ -351,8 +361,8 @@
       }
 
       .avatar {
-        width: 54px;
-        height: 54px;
+        width: 60px;
+        height: 60px;
       }
 
       .subtitulo {
@@ -493,74 +503,95 @@
         return digitos;
       }
 
-      function crearTarjeta(rp) {
-        const nombre = String(rp.nombre || "").trim() || "Representante";
-        const inicial = nombre.charAt(0).toUpperCase();
-        const telefono = normalizarTelefono(rp.telefono);
-        const instagram = normalizarInstagram(rp.instagram);
+function crearTarjeta(rp) {
+  const nombre = String(rp.nombre || "").trim() || "Representante";
+  const inicial = nombre.charAt(0).toUpperCase();
+  const telefono = normalizarTelefono(rp.telefono);
+  const instagram = normalizarInstagram(rp.instagram);
+  const foto = String(rp.foto_url || "").trim();
 
-        const tarjeta = document.createElement("article");
-        tarjeta.className = "tarjeta";
+  const tarjeta = document.createElement("article");
+  tarjeta.className = "tarjeta";
 
-        const botones = [];
+  // Avatar con fotografía o inicial de respaldo
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
 
-        if (telefono) {
-          const mensaje = encodeURIComponent(
-            "Hola, te contacto desde Cosmic Pass. Me gustaría recibir información sobre sus eventos."
-          );
+  if (foto) {
+    const img = document.createElement("img");
+    img.src = foto;
+    img.alt = `Fotografía de ${nombre}`;
+    img.loading = "lazy";
 
-          botones.push(`
-            <a
-              class="boton-contacto whatsapp"
-              href="https://wa.me/${telefono}?text=${mensaje}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              WhatsApp ↗
-            </a>
-          `);
-        }
+    img.onerror = () => {
+      avatar.replaceChildren();
+      avatar.textContent = inicial;
+    };
 
-        if (instagram) {
-          botones.push(`
-            <a
-              class="boton-contacto instagram"
-              href="${escaparHTML(instagram)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram ↗
-            </a>
-          `);
-        }
+    avatar.appendChild(img);
+  } else {
+    avatar.textContent = inicial;
+  }
 
-        tarjeta.innerHTML = `
-          <div class="avatar" aria-hidden="true">
-            ${escaparHTML(inicial)}
-          </div>
+  const botones = [];
 
-          <div class="estado">
-            <span class="punto"></span>
-            RP autorizado
-          </div>
+  if (telefono) {
+    const mensaje = encodeURIComponent(
+      "Hola, te contacto desde Cosmic Pass. Me gustaría recibir información sobre sus eventos."
+    );
 
-          <h3 class="nombre-rp">${escaparHTML(nombre)}</h3>
+    botones.push(`
+      <a
+        class="boton-contacto whatsapp"
+        href="https://wa.me/${telefono}?text=${mensaje}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp ↗
+      </a>
+    `);
+  }
 
-          <p class="subtitulo">
-            Representante de la productora
-          </p>
+  if (instagram) {
+    botones.push(`
+      <a
+        class="boton-contacto instagram"
+        href="${escaparHTML(instagram)}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Instagram ↗
+      </a>
+    `);
+  }
 
-          <div class="contactos">
-            ${
-              botones.length
-                ? botones.join("")
-                : '<div class="sin-contacto">Sin datos de contacto disponibles</div>'
-            }
-          </div>
-        `;
+  tarjeta.innerHTML = `
+    <div class="avatar-container"></div>
 
-        return tarjeta;
+    <div class="estado">
+      <span class="punto"></span>
+      RP autorizado
+    </div>
+
+    <h3 class="nombre-rp">${escaparHTML(nombre)}</h3>
+
+    <p class="subtitulo">
+      Representante de la productora
+    </p>
+
+    <div class="contactos">
+      ${
+        botones.length
+          ? botones.join("")
+          : '<div class="sin-contacto">Sin datos de contacto disponibles</div>'
       }
+    </div>
+  `;
+
+  tarjeta.querySelector(".avatar-container").replaceWith(avatar);
+
+  return tarjeta;
+}
 
       async function cargarRPs() {
         if (!slug) {

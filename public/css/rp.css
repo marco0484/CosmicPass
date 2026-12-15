@@ -291,25 +291,33 @@ body {
   align-items: flex-start;
 }
 
-.rp-avatar {
-  width: 45px;
-  height: 45px;
-
-  border-radius: 50%;
-
-  background: #ececf0;
-
+.avatar {
   display: grid;
   place-items: center;
-
-  font-weight: 700;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 18px;
+  border: 2px solid rgba(22, 140, 255, 0.45);
+  border-radius: 50%;
+  background: rgba(22, 140, 255, 0.12);
+  color: #79bdff;
+  font-size: 24px;
+  font-weight: 800;
+  object-fit: cover;
+  overflow: hidden;
+  box-shadow: 0 0 18px rgba(22, 140, 255, 0.12);
+}
+.avatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
 
 .rp-status {
   font-size: 11px;
   padding: 5px 9px;
   border-radius: 20px;
-
   background: #e9f7ee;
   color: #21864a;
 }
@@ -328,7 +336,6 @@ body {
   margin-top: 17px;
   padding-top: 15px;
   border-top: 1px solid #eee;
-
   font-size: 13px;
   color: #666;
 }
@@ -378,19 +385,14 @@ body {
   font-size: 12px;
 }
 
-
 /* EMPTY */
 
 .empty-state {
   grid-column: 1 / -1;
-
   background: white;
   border: 1px dashed #d8d9df;
-
   border-radius: 15px;
-
   padding: 60px 20px;
-
   text-align: center;
 }
 

@@ -3639,7 +3639,7 @@ app.get("/api/productora/:slug/rps", async (req, res) => {
     const { data: perfiles, error: errorPerfiles } =
       await supabase
         .from("cat_rps")
-        .select("id_rp_user, nombre, telefono, instagram")
+        .select("id_rp_user, nombre, telefono, instagram, foto_url")
         .eq("id_productora", productora.id)
         .eq("activo", true);
 
@@ -3672,13 +3672,14 @@ app.get("/api/productora/:slug/rps", async (req, res) => {
       (usuarios || []).map(usuario => Number(usuario.id))
     );
 
-    const rpsPublicos = perfilesRP
-      .filter(rp => idsActivos.has(Number(rp.id_rp_user)))
-      .map(rp => ({
-        nombre: rp.nombre,
-        telefono: rp.telefono,
-        instagram: rp.instagram
-      }));
+const rpsPublicos = perfilesRP
+  .filter(rp => idsActivos.has(Number(rp.id_rp_user)))
+  .map(rp => ({
+    nombre: rp.nombre,
+    telefono: rp.telefono,
+    instagram: rp.instagram,
+    foto_url: rp.foto_url || null
+  }));
 
     return res.json({
       success: true,
