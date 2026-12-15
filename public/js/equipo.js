@@ -59,7 +59,6 @@ function renderTeamMember(member) {
     <article class="team-card">
       <div class="team-card-top">
         ${avatar}
-        <span class="team-member-tag">COSMIC TEAM</span>
       </div>
       <h3>${nombre}</h3>
       <div class="team-role">${puesto}</div>
