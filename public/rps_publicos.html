@@ -579,22 +579,24 @@ function crearTarjeta(rp) {
 
   const botones = [];
 
-  if (telefono) {
-    const mensaje = encodeURIComponent(
-      "Hola, te contacto desde Cosmic Pass. Me gustaría recibir información sobre sus eventos."
-    );
+if (telefono) {
+  const productora = nombreProductora.textContent.trim() || slug.replace(/-/g, " ");
 
-    botones.push(`
-      <a
-        class="boton-contacto whatsapp"
-        href="https://wa.me/${telefono}?text=${mensaje}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        WhatsApp ↗
-      </a>
-    `);
-  }
+  const textoMensaje = `Hola, me gustaría recibir información sobre los eventos de ${productora}. ¿Me podrías compartir los próximos eventos y sus detalles?`;
+
+  const mensaje = encodeURIComponent(textoMensaje);
+
+  botones.push(`
+    <a
+      class="boton-contacto whatsapp"
+      href="https://wa.me/${telefono}?text=${mensaje}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      WhatsApp ↗
+    </a>
+  `);
+}
 
   if (instagram) {
     botones.push(`
