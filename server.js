@@ -947,7 +947,48 @@ app.get("/productora/:slug", async (req, res) => {
     return res.status(500).send("Error cargando productora");
   }
 });
+
 const supabase = createClient("https://uqrbykxgsarsfyyvmibr.supabase.co",process.env.SUPABASE_SECRET_KEY);
+
+// API pública: consultar integrantes activos
+app.get("/api/equipo", async (req, res) => {
+  try {
+    const { data, error } = await supabase
+      .from("cat_equipo")
+      .select(`
+        id,
+        nombre,
+        puesto,
+        descripcion,
+        foto_url,
+        instagram_url,
+        linkedin_url
+      `)
+      .eq("activo", true)
+      .order("orden", { ascending: true })
+      .order("nombre", { ascending: true });
+
+    if (error) throw error;
+
+    res.set("Cache-Control", "public, max-age=60, s-maxage=300");
+
+    return res.json(data || []);
+
+  } catch (error) {
+    console.error("ERROR CONSULTANDO EQUIPO:", error);
+
+    return res.status(500).json({
+      error: "No fue posible cargar el equipo."
+    });
+  }
+});
+
+// Página pública del equipo
+app.get("/equipo", (req, res) => {
+  res.sendFile(
+    path.join(__dirname, "public", "equipo.html")
+  );
+});
 
 
 app.post("/api/medios/solicitudes", async (req, res) => {
@@ -2028,11 +2069,8 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
     // RESPUESTA
 
     return res.status(201).json({
-
       ok: true,
-
       message: "RP creado correctamente.",
-
       rp: {
         id: nuevoRP.id,
         id_rp_user: nuevoUsuario.id,
@@ -2044,20 +2082,15 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
         activo: nuevoUsuario.activo,
         id_productora: nuevoUsuario.id_productora
       },
-
       credenciales: {
         usuario: nuevoUsuario.usuario,
         password_temporal: passwordTemporal
       }
-
     });
 
   } catch (error) {
 
-    console.error(
-      "ERROR POST /admin/rps:",
-      error
-    );
+    console.error("ERROR POST /admin/rps:",error);
 
     return res.status(500).json({
       ok: false,
