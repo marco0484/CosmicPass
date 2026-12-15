@@ -429,11 +429,13 @@
 
       const parametros = new URLSearchParams(window.location.search);
       const slug = (parametros.get("productora") || "").trim();
+      const evento = (parametros.get("evento") || "").trim();
 
       const lista = document.getElementById("lista-rps");
       const contador = document.getElementById("contador-rps");
       const nombreProductora = document.getElementById("nombre-productora");
       const volver = document.getElementById("volver-productora");
+      const descripcion = document.querySelector(".descripcion");
 
       // Escapar texto antes de insertarlo en el HTML
       function escaparHTML(valor) {
@@ -536,9 +538,11 @@ function crearTarjeta(rp) {
   const botones = [];
 
   if (telefono) {
-    const mensaje = encodeURIComponent(
-      "Hola, te contacto desde Cosmic Pass. Me gustaría recibir información sobre sus eventos."
-    );
+    const productora = nombreProductora.textContent.trim() || slug.replace(/-/g, " ");
+    const textoMensaje = evento
+      ? `Hola, me interesa obtener información sobre el evento "${evento}" de ${productora}. ¿Me podrías compartir más detalles?`
+      : `Hola, me interesa obtener información sobre un evento de ${productora}. ¿Me podrías compartir más detalles?`;
+    const mensaje = encodeURIComponent(textoMensaje);
 
     botones.push(`
       <a
@@ -621,6 +625,10 @@ function crearTarjeta(rp) {
 
           nombreProductora.textContent =
             datos.productora || slug.replace(/-/g, " ");
+
+          if (evento && descripcion) {
+            descripcion.innerHTML = `Contacta directamente a los representantes autorizados de <strong id="nombre-productora">${escaparHTML(nombreProductora.textContent)}</strong> para recibir información sobre <strong>${escaparHTML(evento)}</strong>.`;
+          }
 
           const rps = Array.isArray(datos.rps) ? datos.rps : [];
 
