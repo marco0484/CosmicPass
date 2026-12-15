@@ -2,10 +2,13 @@
 const API_EQUIPO = "/api/equipo";
 
 const teamGrid = document.getElementById("team-grid");
-const teamTotal = document.getElementById("team-total");
 const teamCount = document.getElementById("team-count");
 
-document.getElementById("team-year").textContent = new Date().getFullYear();
+const teamYear = document.getElementById("team-year");
+
+if (teamYear) {
+  teamYear.textContent = new Date().getFullYear();
+}
 
 function escapeTeamHTML(value = "") {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -86,8 +89,9 @@ async function cargarEquipo() {
       throw new Error("La respuesta de equipo no es válida.");
     }
 
-    teamTotal.textContent = equipo.length;
-    teamCount.textContent = `${equipo.length} integrantes`;
+    if (teamCount) {
+      teamCount.textContent = `${equipo.length} integrantes`;
+    }
 
     if (!equipo.length) {
       teamGrid.innerHTML = `
@@ -111,8 +115,9 @@ async function cargarEquipo() {
       </div>
     `;
 
-    teamCount.textContent = "No disponible";
-    teamTotal.textContent = "—";
+    if (teamCount) {
+      teamCount.textContent = "No disponible";
+    }
   }
 }
 
