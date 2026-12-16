@@ -2291,8 +2291,6 @@ app.get("/admin/rps/resumen", requerirSesion, async (req, res) => {
       throw asignacionesError;
     }
 
-    /*  RPS  */
-
     const {
       data: rps,
       error: rpsError
@@ -2337,8 +2335,6 @@ app.get("/admin/rps/resumen", requerirSesion, async (req, res) => {
       tickets = ticketsData || [];
     }
 
-    /* ARMAR RESUMEN  */
-
     const resumen =
       (rps || []).map(rp => {
 
@@ -2365,9 +2361,7 @@ app.get("/admin/rps/resumen", requerirSesion, async (req, res) => {
                 total + Number(t.cantidad || 1),
               0
             );
-
-        const disponibles =
-          Math.max(asignados - vendidos, 0);
+        const disponibles = Math.max(asignados - vendidos, 0);
 
         return {
           id: rp.id,
@@ -2400,10 +2394,6 @@ app.get("/admin/rps/resumen", requerirSesion, async (req, res) => {
   }
 });
 
-
-// ============================================================
-// OBTENER TIPOS DE BOLETO PARA ASIGNAR A UN RP
-// ============================================================
 app.get("/admin/rps/tipos-ticket", requerirSesion, async (req, res) => {
   try {
     const rol = String(req.usuario.rol || "").toLowerCase();
@@ -3053,12 +3043,6 @@ if (
         throw updateError;
       }
 
-      /*
-      ==========================================
-      RESPUESTA
-      ==========================================
-      */
-
       return res.json({
         success: true,
         message: `${cantidadAgregar} cortesías activadas correctamente`,
@@ -3222,15 +3206,11 @@ app.get("/api/productora/:slug", async (req, res) => {
     res.set("X-Productora-Cache", "MISS");
 
     // 2. Buscar por slug
-
 const { data: porSlug, error: errorSlug } = await supabase
   .from("cat_productoras")
   .select("id, name, desc_slug, logo")
   .ilike("desc_slug", slug)
-  .maybeSingle();
-
-
-  // FIN 
+  .maybeSingle(); 
 
     tiempos.busquedaSlug = Math.round(performance.now() - marca);
     marca = performance.now();
@@ -3330,9 +3310,6 @@ const respuesta = {
   }
 });
 
-
-
-
 app.get("/api/productora/:slug/mercancia", async (req, res) => {
   try {
     const { slug } = req.params;
@@ -3388,7 +3365,6 @@ app.get("/api/productora/:slug/mercancia", async (req, res) => {
     });
   }
 });
-
 
 
 app.get("/api/productora/:slug/talleres", async (req, res) => {
@@ -3495,11 +3471,11 @@ app.get("/api/productora/:slug/eventos-pasados", async (req, res) => {
     hoy.setHours(0, 0, 0, 0);
 
     const eventosPasados = (eventosData || []).filter(evento => {
-      const fecha = evento.event_date || evento.date || evento.fecha;
+    const fecha = evento.event_date || evento.date || evento.fecha;
 
       if (!fecha) return false;
 
-      const fechaEvento = new Date(String(fecha).replace(" ", "T"));
+    const fechaEvento = new Date(String(fecha).replace(" ", "T"));
 
       if (Number.isNaN(fechaEvento.getTime())) return false;
 
@@ -3668,10 +3644,7 @@ app.get("/api/productora/:slug/rps", async (req, res) => {
 
     if (errorUsuarios) throw errorUsuarios;
 
-    const idsActivos = new Set(
-      (usuarios || []).map(usuario => Number(usuario.id))
-    );
-
+const idsActivos = new Set((usuarios || []).map(usuario => Number(usuario.id)));
 const rpsPublicos = perfilesRP
   .filter(rp => idsActivos.has(Number(rp.id_rp_user)))
   .map(rp => ({
