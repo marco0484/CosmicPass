@@ -2015,9 +2015,7 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
       });
     }
 
-    // =========================
-    // CREAR CAT_RPS
-    // =========================
+    /* CREAR CAT_RPS */
 
     const {
       data: nuevoRP,
@@ -2046,14 +2044,8 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
     // SI FALLA CAT_RPS //
 
     if (rpError) {
-
-      console.error(
-        "Error creando cat_rps:",
-        rpError
-      );
-
-      // Eliminamos el usuario creado
-      // para no dejar un RP incompleto.
+      console.error("Error creando cat_rps:",rpError);
+      // Eliminamos el usuario creado  para no dejar un RP incompleto.
 
       await supabase
         .from("cosmic_usuarios")
@@ -2105,12 +2097,8 @@ app.get("/admin/rps", requerirSesion, async (req, res) => {
     const rol = String(req.usuario.rol || "").toLowerCase();
     const idProductoraSesion = Number(req.usuario.id_productora) || null;
 
-    const esOwner =
-      rol === "owner" ||
-      (rol === "admin" && !idProductoraSesion);
-
-      const esAdminProductora =
-  rol === "admin" && idProductoraSesion;
+    const esOwner = rol === "owner" || (rol === "admin" && !idProductoraSesion);
+    const esAdminProductora = rol === "admin" && idProductoraSesion;
 
 if (!esOwner && !esAdminProductora) {
   return res.status(403).json({
