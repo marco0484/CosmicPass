@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>¡Todo listo!</title>
+  <title>¡Todo listo! | Cosmic Pass</title>
   <link rel="icon" type="image/png" sizes="32x32" href="images/cp.webp">
   <link rel="stylesheet" href="/css/pago-confirmado.css">
-  <script src="/js/pago-confirmado.js" defer></script>
+
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3PHJK2BYG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag("js", new Date());
+    gtag("config", "G-Q3PHJK2BYG");
+  </script>
 </head>
 <body>
   <main class="success-container">
@@ -57,7 +64,27 @@
         </div>
       </div>
     </section>
-     <footer class="history-footer">  <p>Desarrollado por <strong>Matehuala Digital Engineering</strong></p> </footer>
+
+    <footer class="history-footer">
+      <p>Desarrollado por <strong>Matehuala Digital Engineering</strong></p>
+    </footer>
   </main>
+
+  <script>
+    // Redirección automática después de 15 segundos
+    let seconds = 15;
+    const counter = document.getElementById("seconds");
+
+    const countdown = setInterval(() => {
+      seconds--;
+
+      if (counter) counter.textContent = seconds;
+
+      if (seconds <= 0) {
+        clearInterval(countdown);
+        window.location.href = "https://www.cosmicpass.space";
+      }
+    }, 1000);
+  </script>
 </body>
 </html>

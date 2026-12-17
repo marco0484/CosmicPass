@@ -6,8 +6,28 @@
   <title>Pago no completado | Cosmic Pass</title>
   <link rel="icon" type="image/png" sizes="32x32" href="images/cp.webp">
   <link rel="stylesheet" href="/css/pago-no-completado.css">
-  <script src="/js/pago-no-completado.js" defer></script>
+
+  <!-- Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q3PHJK2BYG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag("js", new Date());
+    gtag("config", "G-Q3PHJK2BYG");
+
+    // Año dinámico del footer
+    document.addEventListener("DOMContentLoaded", () => {
+      const teamYear = document.getElementById("team-year");
+
+      if (teamYear) {
+        teamYear.textContent = new Date().getFullYear();
+      }
+    });
+  </script>
 </head>
 <body>
   <main class="error-container">
