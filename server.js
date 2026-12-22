@@ -5347,6 +5347,14 @@ app.get("/admin/parking/registros", requerirSesion, async (req, res) => {
 });
 
 
+// Ultimo get ultimo paso para mostrar vistas independientes 
+app.get("/rp/ravelife", (req, res) => {
+    res.sendFile(
+        path.join(__dirname, "public", "ravelife.html")
+    );
+});
+
+
 // Registrar entrada.
 app.post("/admin/parking/entrada", requerirSesion, async (req, res) => {
   try {
