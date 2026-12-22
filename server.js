@@ -3603,7 +3603,7 @@ app.get("/api/productora/:slug/rps", async (req, res) => {
     const { data: perfiles, error: errorPerfiles } =
       await supabase
         .from("cat_rps")
-        .select("id_rp_user, nombre, telefono, instagram, foto_url")
+        .select("id_rp_user, nombre, telefono, instagram, foto_url,url")
         .eq("id_productora", productora.id)
         .eq("activo", true);
 
@@ -3639,7 +3639,8 @@ const rpsPublicos = perfilesRP
     nombre: rp.nombre,
     telefono: rp.telefono,
     instagram: rp.instagram,
-    foto_url: rp.foto_url || null
+    foto_url: rp.foto_url || null,
+    url: rp.url || null
   }));
 
     return res.json({
