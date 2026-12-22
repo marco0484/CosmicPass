@@ -63,11 +63,15 @@
     return `https://www.instagram.com/${usuario}/`;
   }
 
-  function normalizarURL(valor) {
-  const texto = String(valor || "").trim();
-  
+function normalizarURL(valor) {
+  let texto = String(valor || "").trim();
 
   if (!texto) return "";
+
+  // Agregar HTTPS cuando no tenga protocolo
+  if (!/^https?:\/\//i.test(texto)) {
+    texto = `https://${texto}`;
+  }
 
   try {
     const url = new URL(texto);
