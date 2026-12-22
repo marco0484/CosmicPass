@@ -168,7 +168,7 @@ function normalizarURL(valor) {
       target="_blank"
       rel="noopener noreferrer"
     >
-      Ver enlace ↗
+      Conocenos Mas ↗
     </a>
   `);
 }
