@@ -63,6 +63,25 @@
     return `https://www.instagram.com/${usuario}/`;
   }
 
+  function normalizarURL(valor) {
+  const texto = String(valor || "").trim();
+  
+
+  if (!texto) return "";
+
+  try {
+    const url = new URL(texto);
+
+    if (!["http:", "https:"].includes(url.protocol)) {
+      return "";
+    }
+
+    return url.href;
+  } catch {
+    return "";
+  }
+}
+
   function normalizarTelefono(valor) {
     const texto = String(valor || "").trim();
     const digitos = texto.replace(/\D/g, "");
@@ -80,7 +99,7 @@
     const telefono = normalizarTelefono(rp.telefono);
     const instagram = normalizarInstagram(rp.instagram);
     const foto = String(rp.foto_url || "").trim();
-
+    const url = normalizarURL(rp.url);
     const tarjeta = document.createElement("article");
     tarjeta.className = "tarjeta";
 
@@ -135,6 +154,20 @@
         </a>
       `);
     }
+
+
+    if (url) {
+  botones.push(`
+    <a
+      class="boton-contacto enlace-externo"
+      href="${escaparHTML(url)}"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Ver enlace ↗
+    </a>
+  `);
+}
 
     tarjeta.innerHTML = `
       <div class="avatar-container"></div>

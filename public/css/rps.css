@@ -299,6 +299,19 @@ footer span {
   font-weight:800;
 }
 
+
+.boton-contacto.enlace-externo {
+  background: linear-gradient(135deg, #7047ff, #a044ff);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.boton-contacto.enlace-externo:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
 /* TABLETS */
 @media(max-width:850px) {
   .grid-rps {
