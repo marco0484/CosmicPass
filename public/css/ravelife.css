@@ -1128,3 +1128,64 @@ img {
   }
 
 }
+
+
+/* ==========================================
+   MOBILE NAVIGATION
+========================================== */
+
+@media(max-width:767px) {
+  .desktop-nav {
+    display:none;
+    position:absolute;
+    top:var(--header-height);
+    left:0;
+    right:0;
+    padding:25px 6%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    background:rgba(8,8,8,.98);
+    border-bottom:1px solid var(--border);
+  }
+
+  .site-header.nav-open .desktop-nav {
+    display:flex;
+  }
+
+  .desktop-nav a {
+    padding:17px 0;
+    border-bottom:1px solid var(--border);
+    font-family:var(--font-mono);
+    font-size:12px;
+  }
+
+  .desktop-nav a span {
+    float:right;
+    color:var(--accent);
+  }
+}
+
+/* ==========================================
+   CUSTOM CURSOR
+========================================== */
+
+.cursor {
+  position:fixed;
+  top:0;
+  left:0;
+  z-index:500;
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  background:var(--accent);
+  pointer-events:none;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s;
+  mix-blend-mode:difference;
+}
+
+.cursor.hover {
+  width:28px;
+  height:28px;
+}
