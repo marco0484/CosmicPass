@@ -1,12 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="RAVELIFE: medio audiovisual dedicado a promover la cultura rave en México. Fotografía, aftermovies, tomas aéreas con dron y difusión de eventos.">
+  <meta name="description" content="RAVELIFE: fotografía, video, aftermovies y promoción de la cultura rave en México.">
 
-  <title>RAVELIFE® — Promoviendo la Cultura Rave</title>
+  <title>RAVELIFE® — Rave Culture / Mexico</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,11 +26,9 @@
   <a class="brand" href="#top">RAVE<span>LIFE</span><sup>®</sup></a>
 
   <nav class="desktop-nav">
-    <a href="#about">ABOUT <span>01</span></a>
+    <a href="#work">ARCHIVE <span>01</span></a>
     <a href="#services">SERVICES <span>02</span></a>
-    <a href="#work">ARCHIVE <span>03</span></a>
-    <a href="#socials">SOCIALS <span>04</span></a>
-    <a href="#contact">CONTACT <span>05</span></a>
+    <a href="#contact">CONTACT <span>03</span></a>
   </nav>
 
   <a class="availability" href="#contact">
@@ -37,7 +36,8 @@
   </a>
 
   <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">
-    <span></span><span></span>
+    <span></span>
+    <span></span>
   </button>
 
 </header>
@@ -48,12 +48,12 @@
 
   <section class="hero">
 
-    <div class="hero-image"></div>
+    <div class="hero-image" style="background-image:url('/images/ravelife/portada.jpeg')"></div>
     <div class="hero-shade"></div>
 
     <div class="hero-top mono">
       <span>RAVE CULTURE / MEXICO</span>
-      <span>PHOTOGRAPHY / VIDEO / PROMOTION</span>
+      <span>PHOTO / VIDEO / COMMUNITY</span>
     </div>
 
     <div class="hero-content">
@@ -70,12 +70,12 @@
       <div class="hero-bottom reveal">
 
         <p>
-          Capturamos, compartimos<br>
-          y promovemos la cultura rave.
+          Capturamos la energía<br>
+          de la escena rave.
         </p>
 
-        <a href="#about" class="circle-link">
-          <span>DISCOVER<br>RAVELIFE</span>
+        <a href="#work" class="circle-link">
+          <span>EXPLORE<br>OUR WORK</span>
           <b>↘</b>
         </a>
 
@@ -93,41 +93,246 @@
   </section>
 
 
-  <!-- INTRO -->
+  <!-- VISUAL ARCHIVE -->
 
-  <section class="intro section-pad" id="about">
+  <section class="work section-pad" id="work">
 
-    <p class="section-kicker mono reveal">
-      [ WELCOME TO RAVELIFE ]
-    </p>
+    <div class="section-heading reveal">
 
-    <div class="intro-copy reveal">
+      <div>
+        <p class="section-kicker mono">[ 01 — VISUAL ARCHIVE ]</p>
+        <h2>INSIDE THE<br><em>RAVE.</em></h2>
+      </div>
 
-      <h2>
-        La cultura rave<br>
-        <span>merece ser<br>compartida.</span>
-      </h2>
-
-      <p>
-        RAVELIFE es un medio dedicado a dar visibilidad a la
-        cultura rave en México.
-
-        A través de fotografía, video, tomas aéreas y contenido
-        promocional, compartimos la esencia de los eventos,
-        conectamos a la comunidad y ayudamos a que nuevas
-        experiencias lleguen a más personas.
-
-        No solamente documentamos lo que sucede:
-        también impulsamos y difundimos lo que está pasando
-        dentro de la escena.
+      <p class="heading-note">
+        Real moments.<br>
+        Real experiences.
       </p>
 
     </div>
 
-    <div class="intro-meta mono reveal">
-      <span>RAVE CULTURE / MEDIA / PROMOTION</span>
-      <span>SHARE THE FREQUENCY ↓</span>
+    <p class="social-intro reveal">
+      Personas, música y momentos que hacen única
+      a la cultura rave.
+    </p>
+
+    <div class="filter-bar mono reveal">
+      <button class="filter active" data-filter="all">ALL MOMENTS</button>
+      <button class="filter" data-filter="photo">PHOTOGRAPHY</button>
+      <button class="filter" data-filter="video">EVENTS</button>
+      <span class="filter-note">RAVELIFE / MX</span>
     </div>
+
+    <div class="ravelife-gallery project-grid">
+
+      <article class="gallery-item project gallery-feature reveal"
+        data-type="photo"
+        data-title="THE RAVE EXPERIENCE"
+        data-location="RAVELIFE / MEXICO"
+        data-description="Capturamos la energía, los colores y la esencia de cada experiencia.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/portada.jpeg')"></div>
+          <span class="project-number mono">01 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>THE RAVE EXPERIENCE</h3>
+              <p class="mono">EVENT / CULTURE</p>
+            </div>
+            <span class="mono">RAVELIFE</span>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="photo"
+        data-title="PEOPLE OF RAVE"
+        data-location="RAVELIFE / MEXICO"
+        data-description="La comunidad y las conexiones que mantienen viva la cultura rave.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/amigos.jpeg')"></div>
+          <span class="project-number mono">02 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>PEOPLE OF RAVE</h3>
+              <p class="mono">COMMUNITY / PEOPLE</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="photo"
+        data-title="UNITED BY MUSIC"
+        data-location="RAVELIFE / MEXICO"
+        data-description="Cada persona forma parte de una misma experiencia.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/publico.jpeg')"></div>
+          <span class="project-number mono">03 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>UNITED BY MUSIC</h3>
+              <p class="mono">THE CROWD / EXPERIENCE</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="video"
+        data-title="BEHIND THE SCENE"
+        data-location="RAVELIFE / MEXICO"
+        data-description="Los momentos que suceden detrás de cada presentación.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/djbackstage.jpeg')"></div>
+          <span class="project-number mono">04 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>BEHIND THE SCENE</h3>
+              <p class="mono">BACKSTAGE / ARTISTS</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project gallery-feature reveal"
+        data-type="video"
+        data-title="BEHIND THE MUSIC"
+        data-location="RAVELIFE / MEXICO"
+        data-description="Una mirada a los artistas y al ambiente detrás del escenario.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/backstage2.jpeg')"></div>
+          <span class="project-number mono">05 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>BEHIND THE MUSIC</h3>
+              <p class="mono">BACKSTAGE / EXPERIENCE</p>
+            </div>
+            <span class="mono">RAVELIFE</span>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="photo"
+        data-title="THE PEOPLE BEHIND IT"
+        data-location="RAVELIFE / MEXICO"
+        data-description="Artistas, DJs y personas que hacen posible cada encuentro.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/djs.jpeg')"></div>
+          <span class="project-number mono">06 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>THE PEOPLE BEHIND IT</h3>
+              <p class="mono">ARTISTS / CREW</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="photo"
+        data-title="FROM ABOVE"
+        data-location="RAVELIFE / MEXICO"
+        data-description="Perspectivas diferentes de la música y sus protagonistas.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/djdesdearriba.jpeg')"></div>
+          <span class="project-number mono">07 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>FROM ABOVE</h3>
+              <p class="mono">VISUAL / PERSPECTIVE</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="photo"
+        data-title="BEHIND THE DECKS"
+        data-location="RAVELIFE / MEXICO"
+        data-description="La cabina, los artistas y la energía frente al público.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/djdesdearriba2.jpeg')"></div>
+          <span class="project-number mono">08 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>BEHIND THE DECKS</h3>
+              <p class="mono">DJ / STAGE</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="photo"
+        data-title="ANOTHER POINT OF VIEW"
+        data-location="RAVELIFE / MEXICO"
+        data-description="Una perspectiva diferente de los espacios y la producción de los eventos.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/fotoaerea.jpeg')"></div>
+          <span class="project-number mono">09 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>ANOTHER POINT OF VIEW</h3>
+              <p class="mono">AERIAL / VISUALS</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+      <article class="gallery-item project reveal"
+        data-type="photo"
+        data-title="THE RAVE FAMILY"
+        data-location="RAVELIFE / MEXICO"
+        data-description="El equipo y las personas que forman parte de cada experiencia.">
+
+        <button class="project-open">
+          <div class="project-image" style="background-image:url('/images/ravelife/cosmicspaceteam.jpeg')"></div>
+          <span class="project-number mono">10 / 10</span>
+          <span class="project-plus">↗</span>
+          <div class="gallery-caption project-caption">
+            <div>
+              <h3>THE RAVE FAMILY</h3>
+              <p class="mono">TEAM / COMMUNITY</p>
+            </div>
+          </div>
+        </button>
+
+      </article>
+
+    </div>
+
+    <p class="work-foot mono">
+      RAVELIFE / MEXICO
+      <span>SHARE THE CULTURE.</span>
+    </p>
 
   </section>
 
@@ -139,7 +344,7 @@
     <div class="section-heading reveal">
 
       <div>
-        <p class="section-kicker mono">[ 01 — WHAT WE DO ]</p>
+        <p class="section-kicker mono">[ 02 — WHAT WE DO ]</p>
         <h2>WE MAKE IT<br><em>VISIBLE.</em></h2>
       </div>
 
@@ -151,8 +356,8 @@
     </div>
 
     <p class="social-intro reveal">
-      Creamos contenido y damos difusión a eventos, festivales
-      y proyectos que forman parte de la cultura rave.
+      Contenido audiovisual y difusión para eventos,
+      festivales y proyectos de la escena electrónica.
     </p>
 
     <div class="service-grid">
@@ -161,10 +366,7 @@
         <span class="mono">01 / PHOTOGRAPHY</span>
         <div class="service-symbol">◎</div>
         <h3>EVENT<br>PHOTOGRAPHY.</h3>
-        <p>
-          Fotografía de eventos, artistas, público y experiencias
-          que reflejan la identidad de cada encuentro.
-        </p>
+        <p>Fotografía de eventos, artistas, público y experiencias.</p>
         <span class="service-index mono">CAPTURE THE MOMENT ↗</span>
       </article>
 
@@ -172,10 +374,7 @@
         <span class="mono">02 / VIDEO PRODUCTION</span>
         <div class="service-symbol">▶</div>
         <h3>VIDEO &<br>AFTERMOVIES.</h3>
-        <p>
-          Producciones audiovisuales, aftermovies y videos
-          promocionales para revivir y compartir cada evento.
-        </p>
+        <p>Videos promocionales y producciones para revivir cada evento.</p>
         <span class="service-index mono">RELIVE THE EXPERIENCE ↗</span>
       </article>
 
@@ -183,10 +382,7 @@
         <span class="mono">03 / AERIAL CONTENT</span>
         <div class="service-symbol">⌁</div>
         <h3>DRONE<br>CONTENT.</h3>
-        <p>
-          Tomas aéreas y perspectivas diferentes para mostrar
-          la magnitud, producción y ambiente de cada evento.
-        </p>
+        <p>Tomas aéreas y perspectivas diferentes de cada producción.</p>
         <span class="service-index mono">SEE IT DIFFERENTLY ↗</span>
       </article>
 
@@ -194,10 +390,7 @@
         <span class="mono">04 / EVENT PROMOTION</span>
         <div class="service-symbol">↗</div>
         <h3>EVENT<br>PROMOTION.</h3>
-        <p>
-          Difusión de raves, festivales y productoras para
-          conectar sus propuestas con más personas de la comunidad.
-        </p>
+        <p>Difusión de raves, festivales y proyectos de la comunidad.</p>
         <span class="service-index mono">SPREAD THE FREQUENCY ↗</span>
       </article>
 
@@ -206,363 +399,12 @@
   </section>
 
 
-  <!-- VISUAL ARCHIVE -->
-
-  <section class="work section-pad" id="work">
-
-    <div class="section-heading reveal">
-
-      <div>
-        <p class="section-kicker mono">[ 02 — VISUAL ARCHIVE ]</p>
-        <h2>THE RAVE<br><em>EXPERIENCE.</em></h2>
-      </div>
-
-      <p class="heading-note">
-        Events.<br>
-        People. Culture.
-      </p>
-
-    </div>
-
-    <p class="social-intro reveal">
-      Una colección de momentos, lugares y experiencias
-      que forman parte de la escena rave.
-    </p>
-
-    <div class="filter-bar mono reveal">
-
-      <button class="filter active" data-filter="all">ALL MOMENTS</button>
-      <button class="filter" data-filter="photo">PHOTOGRAPHY</button>
-      <button class="filter" data-filter="video">VIDEO STILLS</button>
-
-      <span class="filter-note">RAVELIFE / MX</span>
-
-    </div>
-
-    <div class="project-grid">
-
-      <article class="project project-large reveal"
-        data-type="photo"
-        data-title="RAVE CULTURE"
-        data-location="MEXICO / RAVELIFE"
-        data-description="Retratando la esencia de la cultura rave y las personas que la hacen posible.">
-
-        <button class="project-open">
-          <div class="project-image image-one"></div>
-          <span class="project-number mono">01 / 06</span>
-          <span class="project-plus">↗</span>
-
-          <div class="project-caption">
-            <div>
-              <h3>RAVE CULTURE</h3>
-              <p class="mono">PHOTOGRAPHY / COMMUNITY</p>
-            </div>
-            <span class="mono">2026</span>
-          </div>
-        </button>
-
-      </article>
-
-      <article class="project reveal"
-        data-type="video"
-        data-title="BEYOND THE BEATS"
-        data-location="MEXICO / RAVELIFE"
-        data-description="El sonido, la producción y la energía de cada experiencia.">
-
-        <button class="project-open">
-          <div class="project-image image-two"></div>
-          <span class="project-number mono">02 / 06</span>
-          <span class="project-plus">↗</span>
-
-          <div class="project-caption">
-            <div>
-              <h3>BEYOND THE BEATS</h3>
-              <p class="mono">VIDEO / FESTIVAL</p>
-            </div>
-            <span class="mono">2026</span>
-          </div>
-        </button>
-
-      </article>
-
-      <article class="project reveal"
-        data-type="photo"
-        data-title="PEOPLE OF RAVE"
-        data-location="MEXICO / RAVELIFE"
-        data-description="La comunidad, las conexiones y la identidad de quienes viven esta cultura.">
-
-        <button class="project-open">
-          <div class="project-image image-three"></div>
-          <span class="project-number mono">03 / 06</span>
-          <span class="project-plus">↗</span>
-
-          <div class="project-caption">
-            <div>
-              <h3>PEOPLE OF RAVE</h3>
-              <p class="mono">PEOPLE / CONNECTIONS</p>
-            </div>
-            <span class="mono">2026</span>
-          </div>
-        </button>
-
-      </article>
-
-      <article class="project project-large reveal"
-        data-type="photo"
-        data-title="FROM ABOVE"
-        data-location="MEXICO / RAVELIFE"
-        data-description="Una perspectiva diferente de los espacios y producciones que dan vida a cada rave.">
-
-        <button class="project-open">
-          <div class="project-image image-four"></div>
-          <span class="project-number mono">04 / 06</span>
-          <span class="project-plus">↗</span>
-
-          <div class="project-caption">
-            <div>
-              <h3>FROM ABOVE</h3>
-              <p class="mono">DRONE / AERIAL CONTENT</p>
-            </div>
-            <span class="mono">2026</span>
-          </div>
-        </button>
-
-      </article>
-
-      <article class="project reveal"
-        data-type="video"
-        data-title="THE AFTERMOVIE"
-        data-location="MEXICO / RAVELIFE"
-        data-description="Una forma de revivir y compartir lo que hace especial a cada evento.">
-
-        <button class="project-open">
-          <div class="project-image image-five"></div>
-          <span class="project-number mono">05 / 06</span>
-          <span class="project-plus">↗</span>
-
-          <div class="project-caption">
-            <div>
-              <h3>THE AFTERMOVIE</h3>
-              <p class="mono">VIDEO / EXPERIENCE</p>
-            </div>
-            <span class="mono">2026</span>
-          </div>
-        </button>
-
-      </article>
-
-      <article class="project reveal"
-        data-type="photo"
-        data-title="RAVE CONNECTION"
-        data-location="MEXICO / RAVELIFE"
-        data-description="Compartiendo historias y momentos que mantienen viva la comunidad.">
-
-        <button class="project-open">
-          <div class="project-image image-six"></div>
-          <span class="project-number mono">06 / 06</span>
-          <span class="project-plus">↗</span>
-
-          <div class="project-caption">
-            <div>
-              <h3>RAVE CONNECTION</h3>
-              <p class="mono">EDITORIAL / CULTURE</p>
-            </div>
-            <span class="mono">2026</span>
-          </div>
-        </button>
-
-      </article>
-
-    </div>
-
-    <p class="work-foot mono">
-      END OF SELECTED MOMENTS
-      <span>— MORE STORIES COMING</span>
-    </p>
-
-  </section>
-
-
-  <!-- VIDEO / AFTERMOVIES -->
-
-  <section class="motion" id="motion">
-
-    <div class="motion-bg"></div>
-    <div class="motion-overlay"></div>
-
-    <div class="motion-content section-pad">
-
-      <p class="section-kicker mono reveal">
-        [ 03 — VIDEO & AFTERMOVIES ]
-      </p>
-
-      <div class="motion-title reveal">
-
-        <span class="mono">MORE THAN A MEMORY</span>
-
-        <h2>
-          SEE IT.<br>
-          FEEL IT.<br>
-          <em>RELIVE IT.</em>
-        </h2>
-
-      </div>
-
-      <div class="motion-bottom reveal">
-
-        <p>
-          Aftermovies.<br>
-          Drone shots. Real experiences.
-        </p>
-
-        <a href="https://www.youtube.com/"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-link">
-          EXPLORE OUR VIDEOS <span>↗</span>
-        </a>
-
-      </div>
-
-    </div>
-
-    <div class="motion-tag mono">
-      RAVELIFE / VISUAL STORIES
-    </div>
-
-  </section>
-
-
-  <!-- SOCIAL NETWORKS -->
-
-  <section class="social-section section-pad" id="socials">
-
-    <div class="section-heading reveal">
-
-      <div>
-        <p class="section-kicker mono">[ 04 — CONNECT WITH US ]</p>
-        <h2>FOLLOW<br><em>THE CULTURE.</em></h2>
-      </div>
-
-      <p class="heading-note">
-        One community.<br>
-        One frequency.
-      </p>
-
-    </div>
-
-    <p class="social-intro reveal">
-      Descubre eventos, conoce nuevas propuestas, encuentra
-      contenido audiovisual y mantente conectado con lo que
-      sucede dentro de la cultura rave.
-    </p>
-
-    <div class="social-grid">
-
-      <a class="social-card instagram reveal"
-        href="https://www.instagram.com/"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        <div class="social-card-top">
-          <span class="mono">01 / SOCIAL NETWORK</span>
-          <span class="social-arrow">↗</span>
-        </div>
-
-        <div class="social-icon">
-          <i class="social-instagram">◎</i>
-        </div>
-
-        <div class="social-card-bottom">
-          <h3>INSTAGRAM</h3>
-          <p>Photography, reels & event coverage.</p>
-          <span class="mono">EXPLORE OUR CONTENT ↗</span>
-        </div>
-
-      </a>
-
-      <a class="social-card facebook reveal"
-        href="https://www.facebook.com/"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        <div class="social-card-top">
-          <span class="mono">02 / SOCIAL NETWORK</span>
-          <span class="social-arrow">↗</span>
-        </div>
-
-        <div class="social-icon">
-          <i class="social-facebook">f</i>
-        </div>
-
-        <div class="social-card-bottom">
-          <h3>FACEBOOK</h3>
-          <p>Events, announcements & rave community.</p>
-          <span class="mono">STAY CONNECTED ↗</span>
-        </div>
-
-      </a>
-
-      <a class="social-card tiktok reveal"
-        href="https://www.tiktok.com/"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        <div class="social-card-top">
-          <span class="mono">03 / SOCIAL NETWORK</span>
-          <span class="social-arrow">↗</span>
-        </div>
-
-        <div class="social-icon">
-          <i class="social-tiktok">♪</i>
-        </div>
-
-        <div class="social-card-bottom">
-          <h3>TIKTOK</h3>
-          <p>Short videos, highlights & rave moments.</p>
-          <span class="mono">WATCH THE FREQUENCY ↗</span>
-        </div>
-
-      </a>
-
-      <a class="social-card youtube reveal"
-        href="https://www.youtube.com/"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        <div class="social-card-top">
-          <span class="mono">04 / SOCIAL NETWORK</span>
-          <span class="social-arrow">↗</span>
-        </div>
-
-        <div class="social-icon">
-          <i class="social-youtube">▶</i>
-        </div>
-
-        <div class="social-card-bottom">
-          <h3>YOUTUBE</h3>
-          <p>Aftermovies & audiovisual productions.</p>
-          <span class="mono">WATCH OUR VIDEOS ↗</span>
-        </div>
-
-      </a>
-
-    </div>
-
-    <div class="social-footer mono reveal">
-      <span>FOLLOW RAVELIFE / @RAVELIFE</span>
-      <span>SHARE THE RAVE CULTURE.</span>
-    </div>
-
-  </section>
-
-
-  <!-- CONTACT / PROMOTION -->
+  <!-- CONTACT -->
 
   <section class="contact section-pad" id="contact">
 
     <p class="section-kicker mono reveal">
-      [ 05 — LET'S WORK TOGETHER ]
+      [ 03 — LET'S WORK TOGETHER ]
     </p>
 
     <h2 class="reveal">
@@ -573,14 +415,12 @@
     <div class="contact-bottom reveal">
 
       <p>
-        ¿Organizas un rave, festival o evento de música
-        electrónica?
+        ¿Organizas un rave, festival o evento de música electrónica?
 
         <br><br>
 
         En RAVELIFE podemos ayudarte a darle visibilidad
-        a tu proyecto mediante fotografía, video, tomas
-        aéreas y difusión en nuestros medios.
+        a tu proyecto mediante fotografía, video y difusión.
 
         <br><br>
 
@@ -689,11 +529,9 @@
   <div class="modal-visual"></div>
 
   <div class="modal-info">
-
     <p class="mono modal-location"></p>
     <h2 class="modal-title"></h2>
     <p class="modal-description"></p>
-
   </div>
 
 </div>
