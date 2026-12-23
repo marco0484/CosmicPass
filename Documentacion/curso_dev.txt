@@ -1,0 +1,15 @@
+Manual desarrollo web
+
+Componentes y despliegue básico:
+
+1.-HTML (Lo que ve el usuario)
+2.-CSS (Estilo de la pagina web)
+3.-JS (Funcionalidad de la pagina web)
+4.- Server.js (Logica de APIS y conexiones extarnas a la pagina web como una base de datos)
+4.-¿Hosting?, lugar de alojamiento de la pagina web
+
+Despliegue desde git, se ejecutan los siguientes comandos
+1. git status (Valida si existen cambios)
+2. git add . (Agrega todos los cambios)
+3. git commit -m"Comentario personalizado" (Confirma el cambio y aparece junto con el comentario para identicarlo)
+3. git push (Sube los cambios a la nube)

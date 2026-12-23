@@ -540,13 +540,9 @@ if (correoCliente) {
   try {
 
     await transporter.sendMail({
-
       from: '"Cosmic Pass" <cosmicpass0484@gmail.com>',
-
       to: correoCliente,
-
       subject: `¡Tus boletos están listos! 🎟️`,
-
       html: `
 <!DOCTYPE html>
 <html lang="es">
@@ -838,17 +834,14 @@ WhatsApp:
 
 </body>
 </html>
-`,
-
+            `,
       attachments: [
         {
           filename:     `Boleto-${evento.name}.pdf`,
           content:      pdfBuffer,
           contentType: "application/pdf"
         }
-
       ]
-
     });
 
   } catch (mailError) {
@@ -857,10 +850,7 @@ WhatsApp:
 }
 }
       }
-      return res.json({
-        received: true
-      });
-
+      return res.json({received: true});
     } catch (err) {
 
       console.error(err);
@@ -1837,11 +1827,7 @@ app.post(
 
 
     } catch (error) {
-
-      console.error(
-        "ERROR /generator/token:",
-        error
-      );
+      console.error("ERROR /generator/token:",error);
 
       return res.status(500).json({
         success: false,
@@ -1940,14 +1926,10 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
       }
 
       contador++;
-
-      usuarioNormalizado =
-        `${baseUsuario}${contador}`;
+      usuarioNormalizado = `${baseUsuario}${contador}`;
     }
 
-    // =========================
-    // GENERAR PASSWORD
-    // =========================
+    /*GENERAR PASSWORD */
 
     const passwordTemporal =
       `CP-${Math.random()
@@ -2041,11 +2023,11 @@ app.post("/admin/rps", requerirSesion, async (req, res) => {
       `)
       .single();
 
-    // SI FALLA CAT_RPS //
+    /* SI FALLA CAT_RPS */
 
     if (rpError) {
       console.error("Error creando cat_rps:",rpError);
-      // Eliminamos el usuario creado  para no dejar un RP incompleto.
+      /* Eliminamos el usuario creado  para no dejar un RP incompleto.*/
 
       await supabase
         .from("cosmic_usuarios")
