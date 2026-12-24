@@ -1005,7 +1005,7 @@ if (metodo === "mercado pago" || appliedPromotion) {
   const userModalSub = document.querySelector("#user-data-modal .ticket-sub");
   const userModalBtn = document.querySelector("#user-data-modal .btn-buy-final");
 
-// MERCADO PAGO O COMPRA CON PROMOCIÓN
+// COMPRA CON CÓDIGO PROMOCIONAL O MERCADO PAGO
 // MERCADO PAGO O BOLETO DE PROMOCIÓN
 const metodoNormalizado = metodo
   .normalize("NFD")
@@ -1052,6 +1052,19 @@ if (esMercadoPago || esPromocion || appliedPromotion) {
   return;
 }
 
+
+  if (userModalSub) {
+    userModalSub.innerText = appliedPromotion
+      ? "Tu promoción fue aplicada. Completa tus datos para continuar con tu compra."
+      : "Necesitamos estos datos para procesar tu compra.";
+  }
+
+  if (userModalBtn) {
+    userModalBtn.innerText = "Continuar con mi compra";
+  }
+
+  return;
+}
 
 if (metodo === "stripe") {
   try {
