@@ -1006,48 +1006,53 @@ if (metodo === "mercado pago" || appliedPromotion) {
   const userModalBtn = document.querySelector("#user-data-modal .btn-buy-final");
 
 // MERCADO PAGO O COMPRA CON PROMOCIÓN
-if (appliedPromotion || metodo === "Mercado pago") {
+// MERCADO PAGO O BOLETO DE PROMOCIÓN
+const metodoNormalizado = metodo
+  .normalize("NFD")
+  .replace(/[\u0300-\u036f]/g, "");
+
+const esPromocion = metodoNormalizado === "Promocion";
+const esMercadoPago = metodoNormalizado === "Mercado pago";
+
+if (esMercadoPago || esPromocion || appliedPromotion) {
 
   pendingPaymentMethod = "mercado_pago";
 
-  // Cerrar modal de selección
-  closeTicketModal();
-
-  // Abrir formulario de datos
-  openUserDataModal();
-
   const modalDatos = document.getElementById("user-data-modal");
 
-  if (modalDatos) {
-
-    const titulo = modalDatos.querySelector("h2");
-    const subtitulo = modalDatos.querySelector(".ticket-sub");
-    const boton = modalDatos.querySelector(".btn-buy-final");
-
-    if (titulo) {
-      titulo.innerText = "Completa tus datos";
-    }
-
-    if (subtitulo) {
-      subtitulo.innerText = appliedPromotion
-        ? "Tu descuento fue aplicado. Completa tus datos para continuar con tu compra."
-        : "Necesitamos tus datos para procesar tu compra.";
-    }
-
-    if (boton) {
-      boton.innerText = "Continuar con mi compra";
-    }
-
+  if (!modalDatos) {
+    console.error("No se encontró #user-data-modal");
+    return;
   }
 
-  console.log("Checkout iniciado:", {
-    metodo,
+  openUserDataModal();
+
+  const titulo = modalDatos.querySelector("h2");
+  const subtitulo = modalDatos.querySelector(".ticket-sub");
+  const boton = modalDatos.querySelector(".btn-buy-final");
+
+  if (titulo) {
+    titulo.innerText = "Completa tus datos";
+  }
+
+  if (subtitulo) {
+    subtitulo.innerText = "Completa tus datos para continuar con tu compra.";
+  }
+
+  if (boton) {
+    boton.innerText = "Continuar con mi compra";
+  }
+
+  console.log("Formulario abierto:", {
+    tipoTicket: selectedTicket.tipo_ticket,
     promocion: appliedPromotion,
     total: appliedPromotion?.total
   });
 
   return;
 }
+
+
 if (metodo === "stripe") {
   try {
     const res = await fetch(
