@@ -8,6 +8,7 @@ let ticketQuantity = 1;
 let generatingTicket = false;
 let selectedEventId = null;
 let pendingPaymentMethod = null;
+let appliedPromotion = null;
 const slug = window.location.pathname.split("/").pop();
 
 if (!slug) {
@@ -405,6 +406,86 @@ loadData();
 function irEvento(id) { window.location.href = `evento.html?id=${id}`;}
 function irHome() { window.location.href = "index.html";}
 
+async function aplicarCodigoPromocional() {
+
+  const input = document.getElementById("codigo-promocional");
+  const message = document.getElementById("promo-message");
+  const button = document.getElementById("btn-aplicar-promo");
+  const total = document.getElementById("global-ticket-total");
+
+  if (!input || !message || !button || !total) return;
+
+  const codigo = input.value.trim().toUpperCase();
+
+  if (!selectedTicket) {
+    message.textContent = "Primero selecciona un boleto.";
+    return;
+  }
+
+  if (!codigo) {
+    message.textContent = "Ingresa un código promocional.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Validando...";
+
+  try {
+
+    const response = await fetch(`${API}/validar-promocion`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        ticket_id: selectedTicket.id,
+        cantidad: ticketQuantity,
+        codigo: codigo
+      })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(data.error || "Código promocional no válido.");
+    }
+
+    appliedPromotion = {
+      ticket_id: selectedTicket.id,
+      cantidad: ticketQuantity,
+      codigo: codigo,
+      total: data.total
+    };
+
+    total.textContent = `Total: $${data.total}`;
+
+    message.textContent =
+      `¡Promoción aplicada! Ahorraste $${data.descuento}.`;
+
+  } catch (error) {
+
+    appliedPromotion = null;
+
+    message.textContent = error.message;
+
+    const cantidad = ticketQuantity;
+    total.textContent =
+      `Total: $${Number(selectedTicket.precio) * cantidad}`;
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Aplicar";
+
+  }
+}
+
+document.addEventListener("click", function(event) {
+  if (event.target && event.target.id === "btn-aplicar-promo") {
+    aplicarCodigoPromocional();
+  }
+});
+
 async function openTicketModal(eventName, eventId) {
   const modal = document.getElementById("ticket-modal");
   const title = document.getElementById("modal-event-name");
@@ -422,6 +503,13 @@ async function openTicketModal(eventName, eventId) {
   title.textContent ="Elige cómo pagar tu acceso";
   container.innerHTML = "<p>Cargando boletos...</p>";
   modal.classList.add("active");
+  appliedPromotion = null;
+
+const promoInput = document.getElementById("codigo-promocional");
+const promoMessage = document.getElementById("promo-message");
+
+if (promoInput) promoInput.value = "";
+if (promoMessage) promoMessage.textContent = "";
 
 pendingPaymentMethod = null;
 selectedTicket = null;
@@ -541,7 +629,7 @@ if (btnContinuar) btnContinuar.disabled = false;
   const globalTotal = document.getElementById("global-ticket-total");
 
 
-  const updateGlobalTotal = () => {
+const updateGlobalTotal = () => {
   const esCortesia = Number(ticket.precio) === 0;
 
   if (esCortesia) {
@@ -558,19 +646,32 @@ if (btnContinuar) btnContinuar.disabled = false;
 
   globalQty.disabled = false;
 
-const maxTickets = Math.min(10, Number(ticket.stock_disponible) || 1);
+  const cantidad = Math.min(
+    9,
+    Math.max(1, Number(globalQty.value) || 1)
+  );
 
-const cantidad = Math.min(
-  maxTickets,
-  Math.max(1, Number(globalQty.value) || 1)
-);
-
-globalQty.max = String(maxTickets);
 globalQty.value = String(cantidad);
 ticketQuantity = cantidad;
 
-  globalTotal.innerHTML =
-    `Total: $${Number(ticket.precio) * ticketQuantity}`;
+if (
+  appliedPromotion &&
+  appliedPromotion.cantidad !== cantidad
+) {
+  appliedPromotion = null;
+
+  const message = document.getElementById("promo-message");
+  const input = document.getElementById("codigo-promocional");
+
+  if (message) {
+    message.textContent = "La cantidad cambió. Aplica nuevamente tu código.";
+  }
+
+  if (input) input.value = "";
+}
+
+globalTotal.innerHTML =
+  `Total: $${Number(ticket.precio) * ticketQuantity}`;
 };
 
   updateGlobalTotal();
@@ -784,13 +885,14 @@ mostrarNotificacionCP("Ocurrió un error al generar el acceso gratuito. Inténta
         headers: {
           "Content-Type": "application/json"
         },
-        body: JSON.stringify({
-          ticket_id: selectedTicket.id,
-          cantidad: ticketQuantity,
-          nombre,
-          correo: email,
-          telefono
-        })
+body: JSON.stringify({
+  ticket_id: selectedTicket.id,
+  cantidad: ticketQuantity,
+  nombre,
+  correo: email,
+  telefono,
+  codigo_promocional: appliedPromotion?.codigo || null
+})
       }
     );
 
