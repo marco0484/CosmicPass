@@ -5713,3 +5713,26 @@ body:has(.producer-hero) footer{
   cursor: not-allowed;
   transform: none;
 }
+
+/* BOTÓN DE PAGO - MODAL DE DATOS */
+#user-data-modal .user-form .btn-buy-final {
+  width: 100%;
+  max-width: 280px;
+  min-height: 44px;
+  padding: 12px 18px;
+  font-size: 15px;
+  line-height: 1.2;
+  border-radius: 10px;
+  margin: 12px auto 0;
+  display: block;
+}
+
+@media (max-width: 480px) {
+  #user-data-modal .user-form .btn-buy-final {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    font-size: 14px;
+  }
+}

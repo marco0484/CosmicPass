@@ -984,13 +984,10 @@ if (Number(selectedTicket.precio) === 0 || metodo === "free access") {
     userModalTitle.innerText = "Completa tus datos";
 
   if(userModalSub)
-    userModalSub.innerText =
-      "Necesitamos estos datos para generar tu acceso gratuito.";
+    userModalSub.innerText = "Necesitamos estos datos para generar tu acceso gratuito.";
 
   if(userModalBtn)
-    userModalBtn.innerText =
-      "Generar acceso gratuito";
-
+    userModalBtn.innerText = "Generar acceso gratuito";
   return;
 }
 
@@ -1086,13 +1083,11 @@ if (metodo === "transferencia") {
 
   document.querySelector(
     ".ticket-sub"
-  ).innerText =
-    "Realiza la transferencia y envía tu comprobante para validar tu acceso.";
+  ).innerText = "Realiza la transferencia y envía tu comprobante para validar tu acceso.";
 
   document.getElementById(
     "ticket-options"
-  ).innerHTML =
-    selectedTicket.detalle_pago || "";
+  ).innerHTML = selectedTicket.detalle_pago || "";
 
 document.querySelector(".checkout-summary").style.display = "none";
 const btnContinuar = document.querySelector(".btn-buy-final");
