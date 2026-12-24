@@ -1036,6 +1036,162 @@ app.post("/api/medios/solicitudes", async (req, res) => {
   }
 });
 
+async function calcularPromocion(ticketId, cantidad, codigo) {
+  const { data: ticket, error } = await supabase
+    .from("ticket_types")
+.select(`
+  id,
+  id_evento,
+  id_productora,
+  tipo_ticket,
+  precio,
+  stock_disponible,
+  ind_activo,
+  fecha_inicio,
+  fecha_fin
+`)    .eq("id", ticketId)
+    .single();
+
+  if (error || !ticket || Number(ticket.ind_activo) !== 1) {
+    throw new Error("El tipo de boleto no está disponible.");
+  }
+
+  const qty = Number(cantidad);
+
+  if (!Number.isInteger(qty) || qty < 1 || qty > 10) {
+    throw new Error("La cantidad de boletos no es válida.");
+  }
+
+  if (
+    ticket.stock_disponible !== null &&
+    Number(ticket.stock_disponible) < qty
+  ) {
+    throw new Error("No hay suficientes boletos disponibles.");
+  }
+
+  const precioUnitario = Number(ticket.precio);
+  const subtotal = Number((precioUnitario * qty).toFixed(2));
+
+  if (!Number.isFinite(precioUnitario) || precioUnitario < 0) {
+    throw new Error("El precio del boleto no es válido.");
+  }
+
+  if (!codigo || !String(codigo).trim()) {
+    return {
+      ticket,
+      cantidad: qty,
+      subtotal,
+      descuento: 0,
+      total: subtotal,
+      promocion: null
+    };
+  }
+
+  const codigoNormalizado = String(codigo).trim().toUpperCase();
+
+const { data: promo, error: promoError } = await supabase
+  .from("cat_promociones")
+  .select("*")
+  .eq("id_productora", ticket.id_productora)
+  .ilike("codigo", codigoNormalizado)
+  .eq("activo", true)
+  .maybeSingle();
+
+  if (promoError || !promo) {
+    throw new Error("El código promocional no existe o no está activo.");
+  }
+
+  const ahora = Date.now();
+
+  if (promo.fecha_inicio && new Date(promo.fecha_inicio).getTime() > ahora) {
+    throw new Error("Esta promoción todavía no está vigente.");
+  }
+
+  if (promo.fecha_fin && new Date(promo.fecha_fin).getTime() < ahora) {
+    throw new Error("Esta promoción ha expirado.");
+  }
+
+  if (
+    promo.max_usos !== null &&
+    Number(promo.usos) >= Number(promo.max_usos)
+  ) {
+    throw new Error("Esta promoción alcanzó su límite de usos.");
+  }
+
+  if (
+    promo.id_evento !== null &&
+    Number(promo.id_evento) !== Number(ticket.id_evento)
+  ) {
+    throw new Error("Este código no aplica para este evento.");
+  }
+
+  if (
+    promo.ticket_type_id !== null &&
+    Number(promo.ticket_type_id) !== Number(ticket.id)
+  ) {
+    throw new Error("Este código no aplica para este tipo de boleto.");
+  }
+
+  let descuento = 0;
+
+  if (promo.tipo_descuento === "porcentaje") {
+    if (Number(promo.valor) > 100) {
+      throw new Error("La promoción tiene un porcentaje inválido.");
+    }
+
+    descuento = subtotal * (Number(promo.valor) / 100);
+  } else {
+    descuento = Number(promo.valor);
+  }
+
+  descuento = Number(Math.min(subtotal, descuento).toFixed(2));
+
+  return {
+    ticket,
+    cantidad: qty,
+    subtotal,
+    descuento,
+    total: Number((subtotal - descuento).toFixed(2)),
+    promocion: {
+      id: promo.id,
+      codigo: promo.codigo
+    }
+  };
+}
+
+
+app.post("/validar-promocion", async (req, res) => {
+  try {
+    const { ticket_id, cantidad = 1, codigo } = req.body;
+
+    if (!ticket_id || !codigo) {
+      return res.status(400).json({
+        success: false,
+        error: "Ingresa un código promocional."
+      });
+    }
+
+    const compra = await calcularPromocion(
+      Number(ticket_id),
+      Number(cantidad),
+      codigo
+    );
+
+    return res.json({
+      success: true,
+      codigo: compra.promocion.codigo,
+      subtotal: compra.subtotal,
+      descuento: compra.descuento,
+      total: compra.total
+    });
+
+  } catch (error) {
+    return res.status(400).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
 
 async function generarBoletoPDF({
   evento,
@@ -3641,6 +3797,96 @@ const rpsPublicos = perfilesRP
   }
 });
 
+
+app.post("/crear-pago-stripe", async (req, res) => {
+  try {
+    const {
+      ticket_id,
+      cantidad = 1,
+      codigo_promocional = null
+    } = req.body;
+
+    if (!ticket_id) {
+      return res.status(400).json({
+        success: false,
+        error: "ticket_id es requerido."
+      });
+    }
+
+    const compra = await calcularPromocion(
+      Number(ticket_id),
+      Number(cantidad),
+      codigo_promocional
+    );
+
+    const { ticket, total, promocion } = compra;
+
+    const { data: productora, error: productoraError } = await supabase
+      .from("cat_productoras")
+      .select("stripe_account_id")
+      .eq("id", ticket.id_productora)
+      .single();
+
+    if (productoraError || !productora?.stripe_account_id) {
+      return res.status(400).json({
+        success: false,
+        error: "La productora no tiene Stripe conectado."
+      });
+    }
+
+    const session = await stripe.checkout.sessions.create({
+      metadata: {
+        ticket_id: String(ticket.id),
+        evento_id: String(ticket.id_evento),
+        cantidad: String(compra.cantidad),
+        promo_id: promocion ? String(promocion.id) : "",
+        promo_codigo: promocion ? promocion.codigo : "",
+        subtotal: String(compra.subtotal),
+        descuento: String(compra.descuento)
+      },
+      payment_method_types: ["card"],
+      phone_number_collection: {
+        enabled: true
+      },
+      line_items: [
+        {
+          price_data: {
+            currency: "mxn",
+            product_data: {
+              name: `${ticket.tipo_ticket} (${compra.cantidad} boletos)`
+            },
+            unit_amount: Math.round(total * 100)
+          },
+          quantity: 1
+        }
+      ],
+      mode: "payment",
+      success_url: "https://www.cosmicpass.space/successful.html",
+      cancel_url: "https://www.cosmicpass.space/error.html",
+      payment_intent_data: {
+        application_fee_amount: 0,
+        transfer_data: {
+          destination: productora.stripe_account_id
+        }
+      }
+    });
+
+    return res.json({
+      success: true,
+      checkout_url: session.url
+    });
+
+  } catch (err) {
+    console.error("STRIPE ERROR:", err);
+
+    return res.status(400).json({
+      success: false,
+      error: err.message
+    });
+  }
+});
+
+/*
 app.post("/crear-pago-stripe", async (req, res) => {
 
   try {
@@ -3745,6 +3991,8 @@ if (productoraError || !productora?.stripe_account_id) {
   }
 
 });
+*/
+
 app.get("/mp/connect/:productoraId",async (req, res) => {
     try {
       const productoraSolicitada = Number(req.params.productoraId);
@@ -4692,6 +4940,7 @@ WhatsApp:
   }
 });
 
+/*
 app.post("/crear-pago-ticket", async (req, res) => {
   try {
 const {
@@ -4822,6 +5071,123 @@ external_reference: JSON.stringify({
     });
   }
 });
+*/
+
+app.post("/crear-pago-ticket", async (req, res) => {
+  try {
+    const {
+      ticket_id,
+      cantidad = 1,
+      nombre,
+      correo,
+      telefono,
+      codigo_promocional = null
+    } = req.body;
+
+    if (!ticket_id) {
+      return res.status(400).json({
+        success: false,
+        error: "ticket_id es requerido."
+      });
+    }
+
+    const compra = await calcularPromocion(
+      Number(ticket_id),
+      Number(cantidad),
+      codigo_promocional
+    );
+
+    const { ticket, total, promocion } = compra;
+
+    const ahora = new Date();
+
+    if (ticket.fecha_inicio && new Date(ticket.fecha_inicio) > ahora) {
+      return res.status(400).json({
+        success: false,
+        error: "Este ticket aún no está disponible."
+      });
+    }
+
+    if (ticket.fecha_fin && new Date(ticket.fecha_fin) < ahora) {
+      return res.status(400).json({
+        success: false,
+        error: "Este ticket ya expiró."
+      });
+    }
+
+    const { data: productora, error: errorProductora } = await supabase
+      .from("cat_productoras")
+      .select("mp_access_token")
+      .eq("id", ticket.id_productora)
+      .single();
+
+    if (errorProductora || !productora?.mp_access_token) {
+      return res.status(400).json({
+        success: false,
+        error: "La productora no tiene Mercado Pago conectado."
+      });
+    }
+
+    const mpClientProductora = new MercadoPagoConfig({
+      accessToken: productora.mp_access_token
+    });
+
+    const preference = new Preference(mpClientProductora);
+
+    const result = await preference.create({
+      body: {
+        items: [
+          {
+            title: `${ticket.tipo_ticket} (${compra.cantidad} boletos)`,
+            quantity: 1,
+            unit_price: total,
+            currency_id: "MXN"
+          }
+        ],
+        payment_methods: {
+          installments: 1
+        },
+        metadata: {
+          nombre: nombre || "",
+          correo: correo || "",
+          telefono: telefono || "",
+          ticket_id: String(ticket.id),
+          cantidad: String(compra.cantidad),
+          promo_id: promocion ? String(promocion.id) : "",
+          promo_codigo: promocion ? promocion.codigo : "",
+          subtotal: String(compra.subtotal),
+          descuento: String(compra.descuento)
+        },
+        notification_url: "https://www.cosmicpass.space/webhook-mp",
+        back_urls: {
+          success: "https://www.cosmicpass.space/successful.html",
+          failure: "https://www.cosmicpass.space/error.html",
+          pending: "https://www.cosmicpass.space"
+        },
+        auto_return: "approved",
+        external_reference: JSON.stringify({
+          ticket_id: ticket.id,
+          productora_id: ticket.id_productora,
+          cantidad: compra.cantidad,
+          promo_id: promocion ? promocion.id : null
+        })
+      }
+    });
+
+    return res.json({
+      success: true,
+      init_point: result.init_point
+    });
+
+  } catch (err) {
+    console.error("MP ERROR:", err);
+
+    return res.status(400).json({
+      success: false,
+      error: err.message
+    });
+  }
+});
 
 app.post("/webhook-mp", async (req, res) => {
   try {
@@ -4878,7 +5244,11 @@ app.post("/webhook-mp", async (req, res) => {
 
     const reference = JSON.parse(pago.external_reference);
     const ticketId = Number(reference.ticket_id);
-    const cantidad = Number(pago.additional_info?.items?.[0]?.quantity || 1);
+
+    const cantidad = Number(reference.cantidad || 1);
+
+    //const cantidad = Number(pago.additional_info?.items?.[0]?.quantity || 1);
+    
     const {                 // Obtener información del ticket
       data: ticketInfo,
       error: ticketError
