@@ -1005,39 +1005,42 @@ if (metodo === "mercado pago" || appliedPromotion) {
   const userModalSub = document.querySelector("#user-data-modal .ticket-sub");
   const userModalBtn = document.querySelector("#user-data-modal .btn-buy-final");
 
-// COMPRA CON CÓDIGO PROMOCIONAL O MERCADO PAGO
-if (appliedPromotion || metodo === "mercado pago") {
+// MERCADO PAGO O COMPRA CON PROMOCIÓN
+if (appliedPromotion || metodo === "Mercado pago") {
 
   pendingPaymentMethod = "mercado_pago";
 
+  // Cerrar modal de selección
+  closeTicketModal();
+
+  // Abrir formulario de datos
+  openUserDataModal();
+
   const modalDatos = document.getElementById("user-data-modal");
 
-  if (!modalDatos) {
-    console.error("No se encontró #user-data-modal");
-    return;
+  if (modalDatos) {
+
+    const titulo = modalDatos.querySelector("h2");
+    const subtitulo = modalDatos.querySelector(".ticket-sub");
+    const boton = modalDatos.querySelector(".btn-buy-final");
+
+    if (titulo) {
+      titulo.innerText = "Completa tus datos";
+    }
+
+    if (subtitulo) {
+      subtitulo.innerText = appliedPromotion
+        ? "Tu descuento fue aplicado. Completa tus datos para continuar con tu compra."
+        : "Necesitamos tus datos para procesar tu compra.";
+    }
+
+    if (boton) {
+      boton.innerText = "Continuar con mi compra";
+    }
+
   }
 
-  modalDatos.classList.add("active");
-
-  const userModalTitle = modalDatos.querySelector("h2");
-  const userModalSub = modalDatos.querySelector(".ticket-sub");
-  const userModalBtn = modalDatos.querySelector(".btn-buy-final");
-
-  if (userModalTitle) {
-    userModalTitle.innerText = "Completa tus datos";
-  }
-
-  if (userModalSub) {
-    userModalSub.innerText = appliedPromotion
-      ? "Tu promoción fue aplicada. Completa tus datos para continuar."
-      : "Necesitamos estos datos para procesar tu compra.";
-  }
-
-  if (userModalBtn) {
-    userModalBtn.innerText = "Continuar con mi compra";
-  }
-
-  console.log("Abriendo formulario:", {
+  console.log("Checkout iniciado:", {
     metodo,
     promocion: appliedPromotion,
     total: appliedPromotion?.total
@@ -1045,19 +1048,6 @@ if (appliedPromotion || metodo === "mercado pago") {
 
   return;
 }
-  if (userModalSub) {
-    userModalSub.innerText = appliedPromotion
-      ? "Tu promoción fue aplicada. Completa tus datos para continuar con tu compra."
-      : "Necesitamos estos datos para procesar tu compra.";
-  }
-
-  if (userModalBtn) {
-    userModalBtn.innerText = "Continuar con mi compra";
-  }
-
-  return;
-}
-
 if (metodo === "stripe") {
   try {
     const res = await fetch(
