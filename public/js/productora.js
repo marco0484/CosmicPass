@@ -995,10 +995,31 @@ if (Number(selectedTicket.precio) === 0 || metodo === "free access") {
   return;
 }
 
-if (metodo === "mercado pago") {
-  pendingPaymentMethod =
-    "mercado_pago";
+// MERCADO PAGO O COMPRA CON PROMOCIÓN
+if (metodo === "mercado pago" || appliedPromotion) {
+
+  pendingPaymentMethod = "mercado_pago";
+
   openUserDataModal();
+
+  const userModalTitle = document.querySelector("#user-data-modal h2");
+  const userModalSub = document.querySelector("#user-data-modal .ticket-sub");
+  const userModalBtn = document.querySelector("#user-data-modal .btn-buy-final");
+
+  if (userModalTitle) {
+    userModalTitle.innerText = "Completa tus datos";
+  }
+
+  if (userModalSub) {
+    userModalSub.innerText = appliedPromotion
+      ? "Tu promoción fue aplicada. Completa tus datos para continuar con tu compra."
+      : "Necesitamos estos datos para procesar tu compra.";
+  }
+
+  if (userModalBtn) {
+    userModalBtn.innerText = "Continuar con mi compra";
+  }
+
   return;
 }
 
