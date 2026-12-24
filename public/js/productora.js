@@ -945,8 +945,7 @@ if (emailInput) {
 
 }
 
-  const btnFinal = document.querySelector(".btn-buy-final");
-
+const btnFinal = document.querySelector("#ticket-modal .btn-buy-final");
   if (!btnFinal) return;
 
 btnFinal.addEventListener("click", async () => {
@@ -1006,10 +1005,46 @@ if (metodo === "mercado pago" || appliedPromotion) {
   const userModalSub = document.querySelector("#user-data-modal .ticket-sub");
   const userModalBtn = document.querySelector("#user-data-modal .btn-buy-final");
 
+// COMPRA CON CÓDIGO PROMOCIONAL O MERCADO PAGO
+if (appliedPromotion || metodo === "mercado pago") {
+
+  pendingPaymentMethod = "mercado_pago";
+
+  const modalDatos = document.getElementById("user-data-modal");
+
+  if (!modalDatos) {
+    console.error("No se encontró #user-data-modal");
+    return;
+  }
+
+  modalDatos.classList.add("active");
+
+  const userModalTitle = modalDatos.querySelector("h2");
+  const userModalSub = modalDatos.querySelector(".ticket-sub");
+  const userModalBtn = modalDatos.querySelector(".btn-buy-final");
+
   if (userModalTitle) {
     userModalTitle.innerText = "Completa tus datos";
   }
 
+  if (userModalSub) {
+    userModalSub.innerText = appliedPromotion
+      ? "Tu promoción fue aplicada. Completa tus datos para continuar."
+      : "Necesitamos estos datos para procesar tu compra.";
+  }
+
+  if (userModalBtn) {
+    userModalBtn.innerText = "Continuar con mi compra";
+  }
+
+  console.log("Abriendo formulario:", {
+    metodo,
+    promocion: appliedPromotion,
+    total: appliedPromotion?.total
+  });
+
+  return;
+}
   if (userModalSub) {
     userModalSub.innerText = appliedPromotion
       ? "Tu promoción fue aplicada. Completa tus datos para continuar con tu compra."
