@@ -53,6 +53,46 @@ function initNavbar() {
     });
   }
 }
+(() => {
+  const dashboard = document.querySelector('.access-dashboard');
+  if (!dashboard) return;
+
+  const counters = dashboard.querySelectorAll('.access-counter');
+  let started = false;
+
+  function animateCounters() {
+    if (started) return;
+    started = true;
+
+    counters.forEach(counter => {
+      const target = Number(counter.dataset.target);
+      const pad = Number(counter.dataset.pad || 0);
+      const duration = 1800;
+      const start = performance.now();
+
+      function update(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const ease = 1 - Math.pow(1 - progress, 4);
+        const value = Math.round(target * ease);
+
+        counter.textContent = value.toLocaleString('es-MX').padStart(pad, '0');
+
+        if (progress < 1) requestAnimationFrame(update);
+      }
+
+      requestAnimationFrame(update);
+    });
+  }
+
+  const observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      animateCounters();
+      observer.disconnect();
+    }
+  }, { threshold: 0.3 });
+
+  observer.observe(dashboard);
+})();
 
 function initBotones() {
   const btnHome = document.getElementById("btnHome");

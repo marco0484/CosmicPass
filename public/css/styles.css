@@ -6080,3 +6080,202 @@ body:has(.producer-hero) footer{
     height:45px;
   }
 }
+
+/* COSMIC PASS - PROFUNDIDAD VISUAL */
+.creators{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  padding:75px 25px;
+  margin:45px auto;
+  max-width:1200px;
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:24px;
+  background:
+    radial-gradient(ellipse at 15% 50%,rgba(0,229,255,.13),transparent 45%),
+    radial-gradient(ellipse at 90% 10%,rgba(0,100,255,.12),transparent 40%),
+    linear-gradient(135deg,#0b1426,#080b18);
+  box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.creators::before{
+  content:"";
+  position:absolute;
+  width:250px;
+  height:250px;
+  top:-130px;
+  right:-80px;
+  border-radius:50%;
+  background:rgba(0,229,255,.12);
+  filter:blur(65px);
+  z-index:-1;
+}
+.creators h2{
+  max-width:650px;
+  margin:0 auto 16px;
+  font-size:clamp(25px,3vw,38px);
+  line-height:1.15;
+  color:#fff;
+}
+.creators p{
+  color:#aab8cc;
+  line-height:1.8;
+}
+.metrics-section{
+  position:relative;
+  overflow:hidden;
+  background:
+    radial-gradient(ellipse at 85% 50%,rgba(0,229,255,.09),transparent 40%),
+    linear-gradient(180deg,#080d1b,#050816);
+  border-top:1px solid rgba(0,229,255,.08);
+  border-bottom:1px solid rgba(0,229,255,.08);
+}
+.metrics-left h2{
+  color:#fff;
+  line-height:1.12;
+  letter-spacing:-1.5px;
+}
+.metrics-sub{
+  color:#aab8cc;
+  line-height:1.8;
+}
+.live-dashboard{
+  position:relative;
+  overflow:hidden;
+  border:1px solid rgba(0,229,255,.2);
+  border-radius:20px;
+  background:linear-gradient(145deg,#111c30,#080e1c);
+  box-shadow:0 25px 60px rgba(0,0,0,.35),0 0 30px rgba(0,229,255,.06);
+}
+.dashboard-top{
+  padding:20px;
+  border-bottom:1px solid rgba(255,255,255,.07);
+}
+.dashboard-top>span{
+  color:#00e5ff;
+  letter-spacing:2px;
+  font-size:10px;
+  font-weight:800;
+}
+.dashboard-top strong{
+  display:block;
+  margin-top:7px;
+  color:#fff;
+  font-size:18px;
+}
+.dashboard-main>div{
+  padding:20px;
+  border:1px solid rgba(0,229,255,.12);
+  border-radius:14px;
+  background:rgba(0,229,255,.045);
+}
+.dashboard-main>div strong{
+  display:block;
+  margin:10px 0;
+  color:#fff;
+  font-size:clamp(23px,3vw,32px);
+}
+.dashboard-main>div small{
+  color:#48d9ad;
+}
+.dashboard-list>div{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  padding:13px 20px;
+  border-bottom:1px solid rgba(255,255,255,.055);
+}
+.dashboard-list>div span{
+  color:#9baac0;
+  font-size:12px;
+}
+.dashboard-list>div strong{
+  color:#e8faff;
+  font-size:13px;
+}
+.ecosystem-section{
+  position:relative;
+  background:
+    radial-gradient(ellipse at 50% 0%,rgba(0,229,255,.07),transparent 45%),
+    #070b17;
+}
+.ecosystem-kicker{
+  color:#00e5ff;
+}
+.ecosystem-header h2{
+  color:#fff;
+  letter-spacing:-1.5px;
+}
+.ecosystem-header p{
+  color:#aab8cc;
+}
+.ecosystem-card{
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(145deg,rgba(19,34,53,.95),rgba(8,14,27,.98));
+  border:1px solid rgba(0,229,255,.12);
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+}
+.ecosystem-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:2px;
+  background:linear-gradient(90deg,transparent,#00e5ff,transparent);
+  opacity:.5;
+}
+.ecosystem-card h3{
+  color:#fff;
+}
+.ecosystem-card p{
+  color:#aab8cc;
+}
+.ecosystem-card:hover{
+  transform:translateY(-5px);
+  border-color:rgba(0,229,255,.4);
+  background:linear-gradient(145deg,#13283c,#0a1425);
+  box-shadow:0 18px 40px rgba(0,0,0,.3),0 0 20px rgba(0,229,255,.07);
+}
+.ecosystem-icon{
+  background:rgba(0,229,255,.1);
+  border:1px solid rgba(0,229,255,.15);
+}
+@media(max-width:600px){
+  .creators{
+    margin:25px 14px;
+    padding:48px 20px;
+    border-radius:18px;
+  }
+  .dashboard-list>div{
+    padding:12px;
+  }
+}
+
+/* BOTÓN DESTACADO - CONOCER COSMIC PASS */
+.creators-actions .btn-secondary{
+  color:#03131c;
+  background:linear-gradient(135deg,#00e5ff,#65f3ff);
+  border:1px solid #8af7ff;
+  font-weight:800;
+  box-shadow:0 8px 28px rgba(0,229,255,.28);
+  position:relative;
+  overflow:hidden;
+}
+.creators-actions .btn-secondary:hover{
+  color:#020b12;
+  background:linear-gradient(135deg,#65f3ff,#00c8ed);
+  transform:translateY(-4px);
+  box-shadow:0 12px 35px rgba(0,229,255,.45);
+}
+.creators-actions .btn-secondary:focus-visible{
+  outline:3px solid #fff;
+  outline-offset:4px;
+}
+@media(max-width:600px){
+  .creators-actions .btn-secondary{
+    width:100%;
+    min-height:50px;
+  }
+}
