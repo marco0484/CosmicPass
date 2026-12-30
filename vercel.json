@@ -6,7 +6,7 @@
       "has": [
         {
           "type": "host",
-          "value": "^(?!www\\.)[^.]+\\.cosmicpass\\.space$"
+          "value": "^(?!www)[a-z0-9-]+\\.cosmicpass\\.space$"
         }
       ],
       "destination": "/productora.html"
