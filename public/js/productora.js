@@ -1,3 +1,5 @@
+
+/*
 const API = window.location.hostname === "localhost"
   || window.location.hostname === "127.0.0.1"
   ? "http://localhost:3000"
@@ -11,6 +13,41 @@ let pendingPaymentMethod = null;
 let appliedPromotion = null;
 const slug = window.location.pathname.split("/").pop();
 
+*/
+
+
+const hostname = window.location.hostname.toLowerCase();
+
+const API =
+  hostname === "localhost" || hostname === "127.0.0.1"
+    ? "http://localhost:3000"
+    : "https://www.cosmicpass.space";
+
+const baseDomain = "cosmicpass.space";
+const subdomain = hostname.endsWith("." + baseDomain)
+  ? hostname.slice(0, -(baseDomain.length + 1))
+  : "";
+
+const isProducerSubdomain = subdomain && subdomain !== "www";
+
+const slug = isProducerSubdomain
+  ? subdomain
+  : decodeURIComponent(
+      window.location.pathname.split("/").filter(Boolean).pop() || ""
+    );
+
+if (!slug) {
+  console.error("Slug de productora no encontrado");
+}
+
+let selectedTicket = null;
+let ticketQuantity = 1;
+let generatingTicket = false;
+let selectedEventId = null;
+let pendingPaymentMethod = null;
+let appliedPromotion = null;
+
+/* NEW */
 if (!slug) {
   console.error("Slug no encontrado");
 }

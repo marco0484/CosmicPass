@@ -1,0 +1,15 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "^(?!www\\.)[^.]+\\.cosmicpass\\.space$"
+        }
+      ],
+      "destination": "/productora.html"
+    }
+  ]
+}
