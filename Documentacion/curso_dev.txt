@@ -1,5 +1,8 @@
 Manual desarrollo web
 
+INDICE
+
+
 Componentes y despliegue básico:
 
 1.-HTML (Lo que ve el usuario)
@@ -13,3 +16,4 @@ Despliegue desde git, se ejecutan los siguientes comandos
 2. git add . (Agrega todos los cambios)
 3. git commit -m"Comentario personalizado" (Confirma el cambio y aparece junto con el comentario para identicarlo)
 3. git push (Sube los cambios a la nube)
+

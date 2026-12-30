@@ -26,14 +26,37 @@
   --glow:0 0 20px rgba(0,229,255,.12);
 }
 
-.logo img {
-  height: 45px;
-  width: 45px;
-  border-radius: 50%;      
-  object-fit: cover;       
-  transform: scale(1.1);   
-  transition: 0.3s ease;
+
+
+.logo img.cosmic-nav-logo{
+  display:block;
+  width:230px;
+  height:65px;
+  object-fit:contain;
+  object-position:center;
+  border-radius:0;
+  transform:none;
+  mix-blend-mode:screen;
+  filter:drop-shadow(0 0 7px rgba(0,210,255,.25));
+  -webkit-mask-image:radial-gradient(ellipse 85% 85% at center,#000 60%,transparent 100%);
+  mask-image:radial-gradient(ellipse 85% 85% at center,#000 60%,transparent 100%);
 }
+
+@media(max-width:900px){
+  .logo img.cosmic-nav-logo{
+    width:180px;
+    height:55px;
+  }
+}
+
+@media(max-width:600px){
+  .logo img.cosmic-nav-logo{
+    width:145px;
+    height:45px;
+  }
+}
+
+
 
 .logo img:hover {
   transform: scale(1.2);
@@ -6008,5 +6031,52 @@ body:has(.producer-hero) footer{
   .hero::after,
   .hero-brand-dot{
     animation:none;
+  }
+}
+
+
+/* ===== LOGOTIPO COSMIC PASS NAVBAR ===== */
+
+.logo{
+  display:flex;
+  align-items:center;
+  flex-shrink:0;
+  font-size:initial;
+}
+
+.logo a{
+  display:flex;
+  align-items:center;
+  text-decoration:none;
+}
+
+.cosmic-nav-logo{
+  display:block;
+  width:190px;
+  height:58px;
+  max-width:100%;
+  object-fit:contain;
+  object-position:left center;
+  transition:transform .3s ease,filter .3s ease;
+}
+
+.logo a:hover .cosmic-nav-logo{
+  transform:scale(1.03);
+  filter:drop-shadow(0 0 8px rgba(0,229,255,.3));
+}
+
+/* TABLET */
+@media(max-width:900px){
+  .cosmic-nav-logo{
+    width:165px;
+    height:52px;
+  }
+}
+
+/* MOVIL */
+@media(max-width:480px){
+  .cosmic-nav-logo{
+    width:135px;
+    height:45px;
   }
 }
