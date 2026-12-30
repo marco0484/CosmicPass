@@ -1,15 +1,14 @@
-
 {
-  "rewrites": [
+  "routes": [
     {
-      "source": "/",
+      "src": "^/$",
       "has": [
         {
           "type": "host",
           "value": "^(?!www)[a-z0-9-]+\\.cosmicpass\\.space$"
         }
       ],
-      "destination": "/productora.html"
+      "dest": "/productora.html"
     }
   ]
 }
