@@ -1,21 +1,3 @@
-
-/*
-const API = window.location.hostname === "localhost"
-  || window.location.hostname === "127.0.0.1"
-  ? "http://localhost:3000"
-  : "https://www.cosmicpass.space";
-
-let selectedTicket = null;
-let ticketQuantity = 1;
-let generatingTicket = false;
-let selectedEventId = null;
-let pendingPaymentMethod = null;
-let appliedPromotion = null;
-const slug = window.location.pathname.split("/").pop();
-
-*/
-
-
 const hostname = window.location.hostname.toLowerCase();
 
 const API =
@@ -47,7 +29,7 @@ let selectedEventId = null;
 let pendingPaymentMethod = null;
 let appliedPromotion = null;
 
-/* NEW */
+
 if (!slug) {
   console.error("Slug no encontrado");
 }
