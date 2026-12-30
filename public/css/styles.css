@@ -6279,3 +6279,171 @@ body:has(.producer-hero) footer{
     min-height:50px;
   }
 }
+
+
+/* ===== COSMIC PASS | EVENT CARDS INTERACTIVE ===== */
+
+.cards{
+  gap:24px;
+}
+
+.card{
+  padding:0;
+  isolation:isolate;
+  background:linear-gradient(145deg,#111c30,#080d19);
+  border:1px solid rgba(255,255,255,.09);
+  border-radius:22px;
+  box-shadow:0 12px 35px rgba(0,0,0,.28);
+  transition:transform .4s cubic-bezier(.2,.8,.2,1),border-color .35s ease,box-shadow .35s ease;
+}
+
+.card::before{
+  inset:0;
+  left:-120%;
+  z-index:2;
+  pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,rgba(0,229,255,.12) 50%,transparent 75%);
+  transition:left .7s ease;
+}
+
+.card:hover::before{
+  left:120%;
+}
+
+.card:hover{
+  transform:translateY(-8px);
+  border-color:rgba(0,229,255,.38);
+  box-shadow:0 22px 50px rgba(0,0,0,.42),0 0 28px rgba(0,229,255,.10);
+}
+
+.card-content{
+  position:relative;
+  z-index:1;
+  min-height:220px;
+  align-items:stretch;
+  gap:0;
+}
+
+.card-text{
+  flex:1;
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  padding:24px;
+}
+
+.card h3{
+  color:#fff;
+  font-size:19px;
+  line-height:1.35;
+}
+
+.card .by{
+  display:block;
+  margin:7px 0 0;
+  color:#8da4ba;
+  font-size:12px;
+  font-weight:500;
+}
+
+.card p{
+  color:#aab8cc;
+  font-size:13px;
+}
+
+.card p:nth-of-type(2){
+  color:#00e5ff;
+  font-size:21px;
+  font-weight:800;
+}
+
+.card-img-container{
+  width:155px;
+  min-height:220px;
+  aspect-ratio:auto;
+  padding:0;
+  border-radius:0;
+  background:rgba(0,229,255,.035);
+  box-shadow:none;
+  overflow:hidden;
+}
+
+.card-img-container img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  padding:8px;
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .4s ease;
+}
+
+.card:hover .card-img-container img{
+  transform:scale(1.07);
+  filter:brightness(1.08);
+}
+
+.card button{
+  position:relative;
+  z-index:3;
+  width:auto;
+  min-width:150px;
+  margin-top:10px;
+  padding:11px 18px;
+  border-radius:10px;
+  background:linear-gradient(135deg,#00e5ff,#00bcd4);
+  box-shadow:0 5px 18px rgba(0,229,255,.12);
+  transition:transform .25s ease,box-shadow .25s ease,filter .25s ease;
+}
+
+.card button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 9px 24px rgba(0,229,255,.28);
+  filter:brightness(1.1);
+}
+
+.card button:active{
+  transform:scale(.97);
+}
+
+.past-event-card{
+  opacity:.82;
+  filter:saturate(.75);
+}
+
+.past-event-card:hover{
+  opacity:1;
+  filter:saturate(1);
+}
+
+@media(max-width:600px){
+  .cards{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  .card-content{
+    min-height:175px;
+  }
+  .card-text{
+    padding:17px;
+  }
+  .card h3{
+    font-size:16px;
+  }
+  .card-img-container{
+    width:120px;
+    min-height:175px;
+  }
+  .card button{
+    min-width:0;
+    width:100%;
+    padding:10px 12px;
+    font-size:12px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce){
+  .card,.card::before,.card-img-container img,.card button{
+    transition:none!important;
+  }
+}

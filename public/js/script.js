@@ -246,8 +246,6 @@ function formatearRangoEvento(evento) {
   return `${inicio.toLocaleDateString("es-MX", opciones)} – ${fin.toLocaleDateString("es-MX", opciones)}`.toUpperCase();
 }
 
-
-
 function obtenerFechaEvento(fecha) {
     if (!fecha) return null;
 
